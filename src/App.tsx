@@ -156,7 +156,7 @@ function Header({ language, onLanguageChange, musicOn, onMusicToggle }: { langua
 
 function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) => string; onOpenReferrals: () => void; onOpenWallet: () => void }) {
   return <section className="page-section">
-    <div className="hero"><div className="overline"><span /> THE DAILY GRIND <span /></div>
+    <div className="hero"><div className="overline"><span /> {t('THE DAILY GRIND')} <span /></div>
       <h1>{t('MAKE YOUR')}<br /><em>{t('HOLDINGS')}</em><br />{t('WORK.')}</h1>
       <p>{t('Mine $ARNOLD every 24 hours. Stay active, stack rewards.')}</p>
     </div>
@@ -193,7 +193,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
     <button className="home-referral-cta" type="button" onClick={onOpenReferrals}>
       <span className="home-referral-icon"><Gift size={19} /></span>
       <span className="home-referral-copy"><b>{t('REFERRAL PROGRAM')}</b><small>{t('Invite friends · Track eligible and pending referrals')}</small></span>
-      <span className="home-referral-arrow">VER <span>›</span></span>
+      <span className="home-referral-arrow">{t('VIEW')} <span>›</span></span>
     </button>
     <div className="notice notice-large"><ShieldCheck size={17} /><span>{t('Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.')}</span></div>
     <div className="section-footnote">{t('Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD')}</div>
@@ -322,7 +322,7 @@ function ArnoldMarketChart({ t }: { t: (phrase: string) => string }) {
     <div className="market-panel-head"><div><div className="kicker">{t('ARNOLD MARKET')}</div><h2>$ARNOLD / USD</h2></div><span className="chart-preview-tag">{t('CHART PREVIEW')}</span></div>
     <div className="chart-price">$0.000030 <small>{t('INITIAL PRICE')}</small></div>
     <div className="chart-change">↗ {t('Illustrative upward trend with pullbacks')}</div>
-    <svg className="candle-chart" viewBox="0 0 410 100" role="img" aria-label="Illustrative candlestick chart starting at 0.00003 US dollars">
+    <svg className="candle-chart" viewBox="0 0 410 100" role="img" aria-label={t('Illustrative candlestick chart starting at 0.00003 US dollars')}>
       {[20,45,70,95].map(y => <line key={y} x1="0" y1={y} x2="410" y2={y} className="chart-gridline" />)}
       {candles.map(([x,o,c,h,l],i) => { const up=c<o; const top=Math.min(o,c); const height=Math.max(4,Math.abs(o-c)); return <g key={i} className={up?'candle-up':'candle-down'}><line x1={x} y1={h} x2={x} y2={l} /><rect x={x-4} y={top} width="8" height={height} rx="1" /></g> })}
     </svg>
@@ -491,7 +491,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
   const quoteTime = quote?.timestamp ? new Date(quote.timestamp).toLocaleTimeString() : ''
   return <section className="inner-page market-sale-page">
     <div className="market-buy-header">
-      <div className="market-buy-brand"><div className="market-buy-logo"><Flame size={25} fill="currentColor" /></div><div><b>ARNOLD</b><span>OFFICIAL TOKEN SALE</span></div></div>
+      <div className="market-buy-brand"><div className="market-buy-logo"><Flame size={25} fill="currentColor" /></div><div><b>ARNOLD</b><span>{t('OFFICIAL TOKEN SALE')}</span></div></div>
       <div className="market-live-price"><span className={quote ? 'market-live-dot' : 'market-live-dot market-live-dot-off'} />{quote ? '$' + phasePrice.toFixed(quote.active_phase === 1 ? 3 : 4) : '—'}<small>USD / ARNOLD</small></div>
     </div>
     <section className="market-buy-card">
@@ -519,13 +519,13 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
     </section>
     <div className="sale-inventory market-sale-inventory">
       <div><span>{t('TOTAL SALE ALLOCATION')}</span><b>200,000 <small>$ARNOLD</small></b></div>
-      <div><span>FASES</span><b>4</b></div>
+      <div><span>{t('PHASES')}</span><b>4</b></div>
     </div>
     <div className="market-phases-heading"><b>{t('SALE PHASES')}</b><span>{t('AUTOMATIC PROGRESSION')}</span></div>
     <div className="sale-phase-list">
       {phases.map((phase) => <article className={phase.number === activePhase ? 'sale-phase-card sale-phase-first' : 'sale-phase-card'} key={phase.number}>
         <div className="sale-phase-top"><span>FASE {phase.number}</span><small>{phase.number === activePhase ? 'FASE ACTUAL' : phase.number < activePhase ? 'FASE ANTERIOR' : phase.number === 4 ? 'FASE FINAL' : 'SIGUIENTE FASE'}</small></div>
-        <div className="sale-phase-price">{'$' + phase.price}<span>USD / ARNOLD</span></div>
+        <div className="sale-phase-price">{'$' + phase.price}<span>{t('USD / ARNOLD')}</span></div>
         <div className="sale-phase-allocation"><span>{t('PHASE ALLOCATION')}</span><b>{phase.amount} $ARNOLD</b></div>
       </article>)}
     </div>
@@ -712,7 +712,7 @@ export default function App() {
       {tab === 'market' && <MarketPage walletAddress={walletAddress} onConnect={connectWallet} tonConnect={tonConnect.current} />}
       {tab === 'p2p' && <P2PPage t={t} />}
     </div>
-    <nav className="bottom-nav" aria-label="Main navigation">
+    <nav className="bottom-nav" aria-label={t('Main navigation')}>
       {tabs.map(({ id, label, icon: Icon }) => <button key={id} className={tab === id ? 'selected' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id) }}>
         <Icon size={18} strokeWidth={tab === id ? 2.4 : 1.8} /><span>{t(label)}</span>
       </button>)}
