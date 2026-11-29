@@ -160,18 +160,6 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
       <h1>{t('MAKE YOUR')}<br /><em>{t('HOLDINGS')}</em><br />{t('WORK.')}</h1>
       <p>{t('Mine $ARNOLD every 24 hours. Stay active, stack rewards.')}</p>
     </div>
-    <section className="earnings-summary" aria-label={t('Earnings summary')}>
-      <div className="earnings-summary-head">
-        <div><div className="kicker">{t('YOUR REWARDS')}</div><h2><Coins size={19} /> {t('EARNINGS SUMMARY')}</h2></div>
-        <span className="earnings-live-label">{t('CONFIRMED')}</span>
-      </div>
-      <div className="earnings-total"><span>{t('TOTAL EARNED')}</span><strong>— <small>$ARNOLD</small></strong></div>
-      <div className="earnings-sources">
-        <div className="earnings-source"><span><ListChecks size={15} /> {t('TASK REWARDS')}</span><b>— <small>$ARNOLD</small></b></div>
-        <div className="earnings-source"><span><Pickaxe size={15} /> {t('MINING REWARDS')}</span><b>— <small>$ARNOLD</small></b></div>
-      </div>
-      <p className="earnings-note">{t('Only confirmed rewards will appear here. Earnings history is not connected yet.')}</p>
-    </section>
     <section className="mining-card">
       <div className="card-head"><div><div className="kicker">{t('MINING STATION')}</div><h2><Pickaxe size={20} /> {t('MINING SESSION')}</h2></div><div className="status"><span /> {t('NOT ACTIVE')}</div></div>
       <div className="timer-panel"><div className="timer-label">{t('MINING WILL OPEN SOON')}</div>
@@ -190,6 +178,18 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
       <article className="stat-card"><div className="stat-label"><Clock3 size={14} /> {t('CYCLE')}</div><div className="stat-number">24 <small>{t('HOURS')}</small></div><div className="stat-caption">{t('One manual cycle at a time')}</div></article>
     </section>
     <div className="community-counter"><span className="community-dot" /><div><b>10,200+</b><span>{t('COMMUNITY USERS · INITIAL BASELINE')}</span></div></div>
+    <section className="earnings-summary" aria-label={t('Earnings summary')}>
+      <div className="earnings-summary-head">
+        <div><div className="kicker">{t('YOUR REWARDS')}</div><h2><Coins size={19} /> {t('EARNINGS SUMMARY')}</h2></div>
+        <span className="earnings-live-label">{t('CONFIRMED')}</span>
+      </div>
+      <div className="earnings-total"><span>{t('TOTAL EARNED')}</span><strong>— <small>$ARNOLD</small></strong></div>
+      <div className="earnings-sources">
+        <div className="earnings-source"><span><ListChecks size={15} /> {t('TASK REWARDS')}</span><b>— <small>$ARNOLD</small></b></div>
+        <div className="earnings-source"><span><Pickaxe size={15} /> {t('MINING REWARDS')}</span><b>— <small>$ARNOLD</small></b></div>
+      </div>
+      <p className="earnings-note">{t('Only confirmed rewards will appear here. Earnings history is not connected yet.')}</p>
+    </section>
     <button className="home-referral-cta" type="button" onClick={onOpenReferrals}>
       <span className="home-referral-icon"><Gift size={19} /></span>
       <span className="home-referral-copy"><b>{t('REFERRAL PROGRAM')}</b><small>{t('Invite friends · Track eligible and pending referrals')}</small></span>
