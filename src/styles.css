@@ -544,3 +544,39 @@ body{background:#050914;color:#eef7ff}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Layout polish for the reordered Mining screen and existing navigation */
+.earnings-summary{margin-top:20px}
+.reward-line{
+  margin:12px 0 14px;padding:14px;
+  border:1px solid #45eaff40;border-radius:13px;
+  background:linear-gradient(120deg,#102b43,#111a30);
+  box-shadow:0 8px 22px #0005;
+}
+.community-counter{
+  border-color:#45eaff40;
+  background:linear-gradient(110deg,#10283e,#11162b);
+}
+.community-counter b{color:#79edff}
+.community-counter span{color:#a1b7d0}
+.community-dot{background:#45eaff;box-shadow:0 0 12px #45eaff}
+.home-referral-cta{
+  border-color:#a58affaa;
+  background:linear-gradient(105deg,#35205c,#182d50);
+  color:#e7ddff;
+  box-shadow:0 8px 24px #8e5cff25,inset 0 1px #ffffff16;
+}
+.home-referral-icon{
+  background:#a98aff24;color:#cbb7ff;
+  border:1px solid #a98aff66;
+}
+.home-referral-copy b{color:#f0eaff}
+.home-referral-copy small{color:#b7b2d4}
+.home-referral-arrow{color:#bdaaff}
+@media(max-width:390px){
+  .app-shell{padding-left:14px;padding-right:14px}
+  .home-referral-cta{gap:8px;padding:11px 9px}
+  .home-referral-copy small{font-size:8px}
+  .home-referral-arrow{font-size:8px}
+}
