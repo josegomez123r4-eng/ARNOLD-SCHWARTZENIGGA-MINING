@@ -356,8 +356,6 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
     ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent(referralCode)
     : ''
   const shareUrl = inviteUrl
-    ? 'https://t.me/share/url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent('🚀 Join ARNOLD SCHWARTZENIGGA MINING and start earning $ARNOLD!')
-    : ''
   useEffect(() => {
     const initData = WebApp.initData
     if (!initData || !telegramId) return
@@ -448,7 +446,26 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
     setSharing(true)
     setShareError('')
     try {
-      WebApp.openTelegramLink(shareUrl)
+      if (!WebApp.initData) throw new Error(t('Abre ARNOLD desde Telegram para compartir tu invitación.'))
+      const endpoint = 'https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'prepare_share', initData: WebApp.initData })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok || !data.id) {
+        throw new Error(data.detail || data.error || t('No se pudo preparar la imagen para compartir.'))
+      }
+      const telegram = WebApp as unknown as {
+        shareMessage?: (preparedMessageId: string, callback?: (result: string) => void) => void
+      }
+      if (typeof telegram.shareMessage !== 'function') {
+        throw new Error(t('Tu versión de Telegram no admite compartir mensajes preparados. Actualiza Telegram e inténtalo de nuevo.'))
+      }
+      telegram.shareMessage(String(data.id), (result) => {
+        if (result === 'error') setShareError(t('Telegram no pudo compartir la invitación.'))
+      })
     } catch (error) {
       setShareError(error instanceof Error ? error.message : t('No se pudo abrir el selector para compartir'))
     } finally {
