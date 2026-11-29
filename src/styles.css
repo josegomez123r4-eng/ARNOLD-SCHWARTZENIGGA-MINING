@@ -3265,3 +3265,93 @@ nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!import
   .mining-footer-claim{width:56px!important;min-width:56px!important;max-width:56px!important;font-size:6px!important}
   .market-sale-page button.sale-allocation-toggle>strong{font-size:29px!important}
 }
+
+
+/* Mobile Market header + GRAM unit: keep brand and unit on one line */
+.market-sale-page .market-buy-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(150px,auto)!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.market-sale-page .market-buy-brand{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  gap:10px!important;
+}
+.market-sale-page .market-buy-brand>div:last-child{
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+.market-sale-page .market-buy-brand b{
+  display:block!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  font-size:clamp(17px,4.8vw,23px)!important;
+  letter-spacing:.6px!important;
+  line-height:1.05!important;
+}
+.market-sale-page .market-buy-brand span{
+  display:block!important;
+  white-space:normal!important;
+  font-size:8px!important;
+  letter-spacing:1px!important;
+  line-height:1.25!important;
+}
+.market-sale-page .market-buy-logo{
+  flex:0 0 48px!important;
+  width:48px!important;
+  height:58px!important;
+}
+.market-sale-page .market-live-price{
+  min-width:0!important;
+  white-space:nowrap!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:10px 9px!important;
+  font-size:clamp(15px,4.3vw,19px)!important;
+}
+.market-sale-page .market-live-price small{
+  white-space:nowrap!important;
+  font-size:7px!important;
+  letter-spacing:.4px!important;
+}
+.market-sale-page .market-amount-input{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 62px!important;
+  align-items:center!important;
+  min-width:0!important;
+}
+.market-sale-page .market-amount-input input{
+  min-width:0!important;
+  width:100%!important;
+}
+.market-sale-page .market-amount-input>span{
+  display:block!important;
+  width:62px!important;
+  min-width:62px!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  text-align:center!important;
+  font-size:13px!important;
+  letter-spacing:0!important;
+  line-height:1!important;
+}
+@media(max-width:390px){
+  .market-sale-page .market-buy-header{
+    grid-template-columns:minmax(0,1fr) minmax(136px,auto)!important;
+    gap:7px!important;
+  }
+  .market-sale-page .market-buy-logo{
+    flex-basis:42px!important;width:42px!important;height:52px!important;
+  }
+  .market-sale-page .market-buy-brand{gap:7px!important}
+  .market-sale-page .market-buy-brand b{font-size:17px!important;letter-spacing:0!important}
+  .market-sale-page .market-live-price{padding:8px 6px!important;font-size:15px!important;gap:4px!important}
+  .market-sale-page .market-live-price small{font-size:6px!important}
+}
