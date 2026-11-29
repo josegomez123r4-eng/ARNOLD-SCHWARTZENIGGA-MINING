@@ -2208,3 +2208,33 @@ html,body{background:#090909;color:#f4f0e7}
 .inner-page p,.page-section p,.tasks-page p,.market-sale-page p,.p2p-page>p{
   font-family:'DM Sans',sans-serif!important;
 }
+
+
+/* Match sale allocation lettering to the luminous green purchase buttons */
+.market-sale-page .sale-inventory span,
+.market-sale-page .sale-inventory b,
+.market-sale-page .sale-inventory b small{
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  color:#07120a!important;
+  font-style:normal!important;
+  font-weight:900!important;
+  letter-spacing:.85px!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 1px 0 #ffffff78!important;
+}
+.market-sale-page .sale-inventory span{
+  font-size:clamp(12px,3.2vw,14px)!important;
+  text-transform:uppercase!important;
+}
+.market-sale-page .sale-inventory b{
+  font-size:clamp(36px,9vw,46px)!important;
+  line-height:1!important;
+  letter-spacing:-.6px!important;
+}
+.market-sale-page .sale-inventory b small{
+  font-size:13px!important;
+  letter-spacing:.7px!important;
+}
+.market-sale-page .sale-inventory>div:last-child{
+  color:#07120a!important;
+}
