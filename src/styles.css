@@ -1427,7 +1427,7 @@ section.inner-page:has(.wallet-connect-card){font-family:'Exo 2',sans-serif!impo
 .earnings-live-label{color:var(--ag)!important;border-color:#b7ff3c66!important;background:#b7ff3c14!important}
 .earnings-total,.earnings-source{border:0!important;border-bottom:1px solid #45eaff29!important;border-radius:0!important;background:transparent!important}
 .earnings-total>strong,.earnings-source>b{color:#8cefff!important;font-family:Orbitron,sans-serif!important}.earnings-source>span{color:#a8c1d1!important;font-family:Rajdhani,sans-serif!important}
-.mining-page-redesign>.stats,.mining-page-redesign>.home-referral-cta{display:none!important}
+.mining-page-redesign>.home-referral-cta{display:none!important}
 .ranking-entry-card{border:1px solid #a98aff77!important;border-radius:13px!important;background:linear-gradient(105deg,#37245b99,#0c192bcc)!important;box-shadow:0 0 20px #a98aff1f!important}
 .ranking-entry-copy b{color:#e8ddff!important;font-family:Orbitron,sans-serif!important}.ranking-entry-action{color:var(--ag)!important}
 
