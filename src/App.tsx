@@ -178,13 +178,13 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
         <div className="timer"><div><strong>24</strong><span>{t('HOURS')}</span></div><i>:</i><div><strong>00</strong><span>{t('MINUTES')}</span></div><i>:</i><div><strong>00</strong><span>{t('SECONDS')}</span></div></div>
         <div className="progress"><div style={{ width: '0%' }} /></div><div className="progress-meta"><span>0H</span><span>{t('NOT STARTED')}</span><span>24H</span></div>
       </div>
-      <div className="reward-line"><div className="reward-icon"><Zap size={19} /></div><div className="reward-desc"><b>{t('BASE CYCLE REWARD')}</b><span>{t('Initial reward before holding bonuses')}</span></div><div className="reward-value">+5<small>$ARNOLD</small></div></div>
       <div className="mining-action-buttons">
         <button className="primary-btn mining-start-btn" type="button" onClick={onOpenWallet}><Pickaxe size={17} /> {t('MINING')}</button>
         <button className="claim-btn" type="button" disabled><Gift size={17} /> {t('CLAIM')}</button>
       </div>
       <p className="helper">{t('Connect and verify your wallet with the one-time 0.10 TON payment to unlock mining. Claim becomes available when verified rewards can be claimed.')}</p>
     </section>
+      <div className="reward-line"><div className="reward-icon"><Zap size={19} /></div><div className="reward-desc"><b>{t('BASE CYCLE REWARD')}</b><span>{t('Initial reward before holding bonuses')}</span></div><div className="reward-value">+5<small>$ARNOLD</small></div></div>
     <section className="stats">
       <article className="stat-card featured"><div className="stat-label"><Coins size={14} /> {t('BASE REWARD')}</div><div className="stat-number">5 <small>$ARNOLD</small></div><div className="stat-caption">{t('Per completed 24-hour cycle')}</div></article>
       <article className="stat-card"><div className="stat-label"><Clock3 size={14} /> {t('CYCLE')}</div><div className="stat-number">24 <small>{t('HOURS')}</small></div><div className="stat-caption">{t('One manual cycle at a time')}</div></article>
@@ -314,21 +314,6 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
     </div>
     {error && <p className="balance-error" role="alert">{error}</p>}
     <div className="eligibility-panel"><div className="eligibility-title"><ShieldCheck size={18} /> <b>{t('ELIGIBILITY REQUIREMENTS')}</b></div><p>{t('An invitee becomes eligible only after confirming their wallet and completing the one-time 0.10 GRAM payment, securely verified on the blockchain.')}</p></div>
-  </section>
-}
-function ArnoldMarketChart({ t }: { t: (phrase: string) => string }) {
-  const candles = [[30,74,66,82,58],[48,66,72,78,58],[66,72,61,77,55],[84,61,57,68,49],[102,57,64,70,51],[120,64,52,68,45],[138,52,48,59,41],[156,48,56,62,43],[174,56,44,61,38],[192,44,49,55,35],[210,49,38,53,31],[228,38,42,48,28],[246,42,33,47,25],[264,33,39,44,27],[282,39,29,46,21],[300,29,34,40,18],[318,34,25,39,15],[336,25,30,36,12],[354,30,21,35,10],[372,21,25,31,8]] as const
-  return <section className="arnold-market-panel">
-    <div className="market-panel-head"><div><div className="kicker">{t('ARNOLD MARKET')}</div><h2>$ARNOLD / USD</h2></div><span className="chart-preview-tag">{t('CHART PREVIEW')}</span></div>
-    <div className="chart-price">$0.000030 <small>{t('INITIAL PRICE')}</small></div>
-    <div className="chart-change">↗ {t('Illustrative upward trend with pullbacks')}</div>
-    <svg className="candle-chart" viewBox="0 0 410 100" role="img" aria-label={t('Illustrative candlestick chart starting at 0.00003 US dollars')}>
-      {[20,45,70,95].map(y => <line key={y} x1="0" y1={y} x2="410" y2={y} className="chart-gridline" />)}
-      {candles.map(([x,o,c,h,l],i) => { const up=c<o; const top=Math.min(o,c); const height=Math.max(4,Math.abs(o-c)); return <g key={i} className={up?'candle-up':'candle-down'}><line x1={x} y1={h} x2={x} y2={l} /><rect x={x-4} y={top} width="8" height={height} rx="1" /></g> })}
-    </svg>
-    <div className="chart-axis"><span>{t('START')}</span><span>{t('PRICE MOVEMENT PREVIEW')}</span><span>{t('LATEST')}</span></div>
-    <div className="market-metrics"><div><span>{t('MARKET CAP')}</span><b>$1,000,000</b></div><div><span>{t('LIQUIDITY')}</span><b>$250,000 USDT</b></div></div>
-    <p className="chart-disclaimer">{t('Illustrative chart only. Candles and market figures are not connected to a live exchange or verified on-chain liquidity yet.')}</p>
   </section>
 }
 function WalletPage({ t, walletAddress, walletReady, onConnect, onDisconnect, onReconnect, onRefreshBalance, onVerifyPayment, walletAppName, paymentState, arnoldBalance, balanceLoading, balanceError }: { t: (phrase: string) => string; walletAddress: string | null; walletReady: boolean; onConnect: () => void; onDisconnect: () => void; onReconnect: () => void; onRefreshBalance: () => void; onVerifyPayment: () => void; walletAppName: string | null; paymentState: string; arnoldBalance: string | null; balanceLoading: boolean; balanceError: string | null }) {
