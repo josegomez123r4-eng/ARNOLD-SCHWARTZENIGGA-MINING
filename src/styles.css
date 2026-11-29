@@ -3192,3 +3192,17 @@ nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!import
  .mining-page-redesign .mining-footer-rate>b{font-size:12px!important}
  .mining-page-redesign .mining-dashboard-balance .coin-mark{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:22px!important}
 }
+
+
+/* Keep the 24-hour cycle detail inside the existing daily mining reward row */
+.mining-page-redesign .reward-desc{min-width:0!important}
+.mining-page-redesign .reward-cycle-label{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;
+ margin-top:5px!important;color:#91cbd4!important;font-size:10px!important;
+ font-weight:800!important;letter-spacing:.9px!important;line-height:1.2!important;
+ white-space:nowrap!important;
+}
+.mining-page-redesign .reward-cycle-label svg{color:#b8a0ff!important;flex:0 0 auto!important}
+@media(max-width:420px){
+ .mining-page-redesign .reward-cycle-label{font-size:9px!important;margin-top:4px!important}
+}
