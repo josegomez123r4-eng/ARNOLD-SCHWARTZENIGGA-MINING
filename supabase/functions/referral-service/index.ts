@@ -101,7 +101,7 @@ Deno.serve(async (req: Request) => {
         type: "photo",
         id: "arnold-ref-" + telegramId,
         photo_url: "https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa",
-        thumb_url: "https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa",
+        thumbnail_url: "https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa",
         title: "ARNOLD SCHWARTZENIGGA MINING",
         description: "Join ARNOLD and start your mining journey.",
         caption: "🚀 <b>ARNOLD SCHWARTZENIGGA MINING</b>\nJoin me and start earning $ARNOLD!",
