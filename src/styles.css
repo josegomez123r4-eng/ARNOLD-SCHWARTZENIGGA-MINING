@@ -1928,3 +1928,154 @@ html,body{background:#090909;color:#f4f0e7}
   .mining-page-redesign button:not(:disabled):hover{filter:brightness(1.12) drop-shadow(0 0 12px #b8ff75aa)!important;transform:translateY(-3px) perspective(500px) rotateX(-3deg)!important}
   @keyframes arnold-button-breathe{0%,100%{filter:drop-shadow(0 0 5px #b8ff5533)}50%{filter:drop-shadow(0 0 12px #35efff55)}}
 }
+
+
+/* GLOBAL CYBERPUNK UNIFICATION — Tasks, Referrals, Wallet, Market and P2P */
+:root{
+  --arnold-cyan:#35efff;
+  --arnold-lime:#b8ff55;
+  --arnold-violet:#a879ff;
+  --arnold-pink:#ff4fd8;
+}
+.inner-page,.page-section,.tasks-page,.market-sale-page,.p2p-page{
+  color:#effcff!important;
+}
+.inner-page h1,.page-section h1,.tasks-page h1,.market-sale-page h1,.p2p-page h1{
+  color:#f2fdff!important;
+  text-shadow:0 0 18px #35efff38,0 5px 22px #000!important;
+}
+.inner-page h1 span,.page-section h1 span,.tasks-page h1 span,.market-sale-page h1 span{
+  background:linear-gradient(100deg,#eaffff,#35efff 42%,#a879ff 78%,#b8ff75)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+.inner-page p,.page-section p,.tasks-page p,.market-sale-page p,.p2p-page>p{color:#a6bacb!important}
+.inner-page b,.page-section b,.tasks-page b,.market-sale-page b{color:#eafaff}
+.inner-page small,.page-section small,.tasks-page small,.market-sale-page small{color:#91aabd}
+
+/* Remove the old brown/gold panels and let content breathe */
+.feature-panel,.wallet-connect-card,.market-preview,.profile-card,
+.wallet-withdraw-section,.positions-panel,.arnold-market-panel,
+.referral-invite-card,.referral-earnings-card,.referral-list-panel,
+.tasks-page .feature-panel,.tasks-page .task-reward-card,
+.tasks-page .checkin-card,.market-buy-card,.market-sale-status,
+.market-sale-inventory,.staking-coming-card{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.feature-panel,.wallet-connect-card,.market-preview,.profile-card,
+.wallet-withdraw-section,.positions-panel,.arnold-market-panel,
+.referral-invite-card,.referral-earnings-card,.referral-list-panel,
+.tasks-page .feature-panel,.tasks-page .task-reward-card,
+.tasks-page .checkin-card,.market-buy-card,.market-sale-status,
+.market-sale-inventory,.staking-coming-card{
+  border-top:1px solid #35efff38!important;
+  border-bottom:1px solid #a879ff30!important;
+  padding-left:2px!important;padding-right:2px!important;
+}
+.feature-icon,.market-coin,.wallet-icon,.task-card-icon,
+.market-buy-logo,.p2p-emblem{
+  border:1px solid #35efff77!important;
+  background:radial-gradient(circle at 30% 20%,#35efff3a,#17243a 70%)!important;
+  color:#8ff7ff!important;
+  box-shadow:0 0 18px #35efff30,inset 0 0 14px #a879ff20!important;
+}
+.feature-panel b,.wallet-connect-card>b,.profile-card b,
+.referral-invite-heading,.referral-earnings-label,
+.market-buy-title,.market-phases-heading b,
+.wallet-withdraw-heading b,.referral-list-panel .eligibility-title{
+  color:#eafaff!important;text-shadow:0 0 12px #35efff22!important;
+}
+.feature-panel span,.wallet-connect-card>span,.profile-card span,
+.referral-link-help,.referral-earnings-breakdown span,
+.referral-list-person small,.wallet-withdraw-heading span{
+  color:#91aabd!important;
+}
+.profile-row,.wallet-withdraw-section .profile-row,
+.referral-list-row,.referral-earnings-breakdown>div,
+.market-quote-rows>div{
+  border-color:#35efff2d!important;color:#a9bdcc!important;
+}
+.profile-row b,.wallet-withdraw-section .profile-row b,
+.referral-list-person b,.referral-earnings-breakdown b,
+.market-quote-rows b{color:#dffcff!important}
+.referral-status{border:1px solid #35efff55!important;background:#10232d!important;color:#9defff!important}
+.referral-status.eligible{border-color:#b8ff5577!important;background:#142416!important;color:#caff91!important}
+.referral-status.pending{border-color:#a879ff77!important;background:#211832!important;color:#d8c3ff!important}
+.referral-earnings-total,.referral-earnings-total strong,
+.market-live-price,.market-live-price b{color:#b8ff75!important;text-shadow:0 0 14px #b8ff5544!important}
+.referral-lifetime-tag,.market-preparation-pill,.market-state,.coming-soon{
+  border:1px solid #a879ff77!important;border-radius:30px!important;
+  background:#201633!important;color:#d9c4ff!important;
+  box-shadow:0 0 14px #a879ff22!important;
+}
+.tasks-page .task-card-icon{color:#8ff7ff!important}
+.tasks-page .task-reward-card h2,.tasks-page .task-card-heading h2{color:#effcff!important}
+.tasks-page .task-reward-amount{color:#b8ff75!important;background:transparent!important;border:0!important}
+.tasks-page .task-reward-card p,.tasks-page .task-claim-row>span,.tasks-page .task-cooldown{color:#91aabd!important}
+.tasks-page .checkin-heading h2{color:#effcff!important}
+.tasks-page .checkin-heading>strong{color:#b8ff75!important}
+.tasks-page .checkin-day{border:1px solid #35efff44!important;background:transparent!important;color:#9ab5c6!important}
+.tasks-page .checkin-day.current,.tasks-page .checkin-day.completed{border-color:#b8ff55!important;background:#172819!important;color:#d8ffad!important;box-shadow:0 0 12px #b8ff5525!important}
+
+/* Neon 3D controls across every section */
+.inner-page button,.page-section button,.tasks-page button,
+.market-sale-page button,.wallet-withdraw-section button,
+.referral-invite-card button,.referral-earnings-card button,
+.referral-share-btn,.task-join-link,.checkin-claim-btn,
+.market-quick-amounts button,.market-connect-btn,.market-buy-btn,
+.market-recovery-btn,.wallet-switch-btn,.profile-action,.wallet-btn{
+  border:1px solid #b8ff75!important;border-radius:12px!important;
+  background:linear-gradient(180deg,#e5ffad 0%,#b8ff55 42%,#5cbd32 100%)!important;
+  color:#07120a!important;font-weight:900!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 9px 22px #8eff4c30,inset 0 2px 0 #ffffffbd,inset 0 -3px 6px #245d2c55!important;
+  text-shadow:0 1px #ffffff88!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.inner-page button:not(:disabled):active,.page-section button:not(:disabled):active,
+.tasks-page button:not(:disabled):active,.market-sale-page button:not(:disabled):active,
+.referral-share-btn:not(:disabled):active,.task-join-link:not(:disabled):active,
+.checkin-claim-btn:not(:disabled):active,.market-quick-amounts button:not(:disabled):active{
+  transform:translateY(4px)!important;box-shadow:0 1px 0 #397d27,0 2px 0 #173c1d,0 4px 12px #8eff4c25!important;
+}
+.inner-page button:disabled,.page-section button:disabled,.tasks-page button:disabled,
+.market-sale-page button:disabled,.wallet-withdraw-section button:disabled,
+.referral-earnings-card button:disabled,.market-buy-btn:disabled,
+.market-connect-btn:disabled,.market-recovery-btn:disabled{
+  border:1px solid #53636d!important;background:linear-gradient(180deg,#34414a,#1a252d)!important;
+  color:#91a5b0!important;box-shadow:0 2px 0 #10181d!important;text-shadow:none!important;
+}
+.market-quick-amounts button.active,.market-buy-btn-active{
+  border-color:#e5d4ff!important;
+  background:linear-gradient(180deg,#e7d7ff,#ad83ff 48%,#7046c9)!important;
+  color:#120a20!important;
+  box-shadow:0 2px 0 #50328f,0 5px 0 #28194b,0 0 22px #a879ff77,inset 0 2px #fff!important;
+}
+.market-amount-input,.referral-link-input{
+  border:1px solid #35efff66!important;border-radius:10px!important;
+  background:#0b1420!important;color:#effcff!important;
+  box-shadow:inset 0 0 16px #35efff0c,0 0 12px #35efff12!important;
+}
+.market-amount-input input{color:#effcff!important}
+.market-amount-input span{color:#8ff7ff!important}
+.market-quote-note,.market-buy-footnote,.section-footnote{color:#829bad!important}
+.market-live-dot{background:#b8ff55!important;box-shadow:0 0 12px #b8ff55!important}
+.market-live-dot-off{background:#a879ff!important;box-shadow:0 0 10px #a879ff!important}
+.market-sale-coin{filter:drop-shadow(0 0 16px #35efff55)}
+.market-phases-heading span{color:#91aabd!important}
+.wallet-switch-btn:disabled{opacity:.5!important}
+.p2p-emblem{border-radius:50%!important;transform:perspective(600px) rotateY(-10deg) rotateX(7deg);box-shadow:0 0 28px #35efff55,inset 0 0 24px #a879ff33!important}
+.p2p-page .coming-soon{color:#d9c4ff!important}
+.bottom-nav button:not(.selected){color:#819bad!important}
+.bottom-nav button.selected{color:#b8ff75!important}
+@media(prefers-reduced-motion:no-preference){
+  .inner-page button:not(:disabled),.page-section button:not(:disabled),
+  .tasks-page button:not(:disabled),.market-sale-page button:not(:disabled),
+  .referral-share-btn:not(:disabled),.task-join-link:not(:disabled),
+  .checkin-claim-btn:not(:disabled){
+    animation:arnold-section-button-glow 3.8s ease-in-out infinite;
+  }
+  @keyframes arnold-section-button-glow{
+    0%,100%{filter:drop-shadow(0 0 4px #35efff22)}
+    50%{filter:drop-shadow(0 0 11px #b8ff5560)}
+  }
+}
