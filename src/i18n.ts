@@ -21,6 +21,15 @@ export type LanguageCode = typeof languages[number]['code']
 
 const translations: Record<string, Record<string, string>> = {
   en: {
+    "VIEW": "VIEW",
+    "OFFICIAL TOKEN SALE": "OFFICIAL TOKEN SALE",
+    "CURRENT PHASE": "CURRENT PHASE",
+    "PREVIOUS PHASE": "PREVIOUS PHASE",
+    "Order": "Order",
+    "expires": "expires",
+    "Main navigation": "Main navigation",
+    "USD / ARNOLD": "USD / ARNOLD",
+
     "YOUR REWARDS": "YOUR REWARDS",
     "EARNINGS SUMMARY": "EARNINGS SUMMARY",
     "CONFIRMED": "CONFIRMED",
@@ -116,6 +125,17 @@ const translations: Record<string, Record<string, string>> = {
     "CLAIM": "CLAIM"
   },
   es: {
+    "VIEW": "VER",
+    "OFFICIAL TOKEN SALE": "VENTA OFICIAL DEL TOKEN",
+    "CURRENT PHASE": "FASE ACTUAL",
+    "PREVIOUS PHASE": "FASE ANTERIOR",
+    "FINAL PHASE": "FASE FINAL",
+    "NEXT PHASE": "SIGUIENTE FASE",
+    "Order": "Orden",
+    "expires": "vence",
+    "Main navigation": "Navegación principal",
+    "USD / ARNOLD": "USD / ARNOLD",
+
     "YOUR REWARDS": "TUS RECOMPENSAS",
     "EARNINGS SUMMARY": "RESUMEN DE GANANCIAS",
     "CONFIRMED": "CONFIRMADO",
