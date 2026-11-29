@@ -2393,3 +2393,249 @@ nav.bottom-nav button.bottom-nav-item:active{transform:translateY(1px)!important
   nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
   .mining-page-redesign .mining-top-options{min-width:92px!important;padding:7px 9px!important;font-size:10px!important}
 }
+
+
+/* ARNOLD definitive neon-game visual reference — mining home */
+:root{--arnold-cyan:#00eaff;--arnold-lime:#9dff00;--arnold-violet:#a12bff}
+body{
+  background:
+    radial-gradient(ellipse at 14% 38%,#153b1e55 0,transparent 38%),
+    radial-gradient(ellipse at 95% 48%,#27104b66 0,transparent 39%),
+    #030711!important;
+}
+.topbar{
+  height:86px!important;padding:0 10px!important;
+  border-bottom:1px solid #00eaff55!important;
+  background:linear-gradient(180deg,#050b18f5,#050a14e8)!important;
+  box-shadow:0 5px 22px #00eaff12!important;
+}
+.brand{gap:12px!important}
+.brand-logo{
+  width:62px!important;height:62px!important;object-fit:cover!important;
+  border:2px solid #00eaff!important;border-radius:17px!important;
+  box-shadow:0 0 10px #00eaffaa,0 0 25px #00eaff44!important;
+}
+.brand-name{
+  font:italic 1000 30px/0.9 'Orbitron','Rajdhani',sans-serif!important;
+  letter-spacing:1.2px!important;color:#f4fbff!important;
+  text-shadow:0 2px 0 #8295a8,0 0 15px #00eaff55!important;
+}
+.brand-sub{
+  color:#00efff!important;font:800 9px 'Rajdhani',sans-serif!important;
+  letter-spacing:1.5px!important;margin-top:5px!important;
+}
+.live-pill{display:none!important}
+.language-picker{
+  border:1px solid #8e6bff!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#17102e,#080d1b)!important;
+  box-shadow:0 0 14px #8e36ff44!important;
+}
+.language-picker select{color:#f5eaff!important;background:transparent!important}
+
+/* Top reward/profile/boost strip */
+.mining-page-redesign{position:relative!important;padding-top:8px!important}
+.mining-page-redesign .mining-top-strip{
+  display:grid!important;grid-template-columns:.86fr 1.08fr 1.2fr!important;
+  gap:8px!important;align-items:center!important;
+  padding:8px 0 14px!important;margin-bottom:13px!important;
+  border-bottom:1px solid #00eaff55!important;
+}
+.mining-page-redesign .mining-top-stat,
+.mining-page-redesign .mining-top-profile{
+  min-height:58px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.mining-page-redesign .mining-top-stat span{
+  color:#9dff00!important;font:900 18px 'Orbitron',sans-serif!important;
+  text-shadow:0 0 13px #9dff0088!important;
+}
+.mining-page-redesign .mining-top-stat small,
+.mining-page-redesign .mining-top-profile small{
+  color:#b4c4d8!important;font:700 9px 'Rajdhani',sans-serif!important;
+  letter-spacing:1.1px!important;
+}
+.mining-page-redesign .mining-top-profile{gap:10px!important}
+.mining-page-redesign .mining-profile-mark{
+  width:46px!important;height:46px!important;
+  border:2px solid #00eaff!important;
+  background:linear-gradient(145deg,#142d47,#07111f)!important;
+  color:#e9fbff!important;font:900 25px 'Orbitron',sans-serif!important;
+  box-shadow:0 0 12px #00eaff66!important;
+}
+.mining-page-redesign .mining-top-profile b{
+  color:#f5fbff!important;font:900 13px 'Orbitron',sans-serif!important;
+}
+.mining-page-redesign .mining-top-options{
+  min-height:48px!important;min-width:0!important;padding:8px 10px!important;
+  border:1px solid #e2baff!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#f0caff 0%,#b64dff 28%,#7215d5 68%,#390078 100%)!important;
+  color:#fff!important;font:1000 12px 'Rajdhani',sans-serif!important;
+  letter-spacing:1.1px!important;text-shadow:0 1px 3px #25004c!important;
+  box-shadow:0 3px 0 #4a078e,0 6px 0 #210044,0 0 14px #c15affcc,0 0 30px #922aff88,inset 0 2px 0 #ffffffdd!important;
+}
+.mining-page-redesign .mining-top-options svg{width:20px!important;height:20px!important;color:#fff!important;filter:drop-shadow(0 0 5px #ffe1ff)!important}
+
+/* Main mining panel: transparent stage, vivid green/cyan lighting */
+.mining-page-redesign .mining-dashboard-card{
+  padding:13px 10px 12px!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 48% 43%,#143c1c66 0,transparent 47%),
+    radial-gradient(ellipse at 98% 48%,#32105c44 0,transparent 42%),
+    transparent!important;box-shadow:none!important;
+}
+.mining-page-redesign .mining-dashboard-heading{
+  padding:5px 0 8px!important;border-bottom:1px solid #00eaff33!important;
+}
+.mining-page-redesign .mining-dashboard-kicker{
+  color:#8affff!important;font:900 12px 'Orbitron',sans-serif!important;
+  letter-spacing:1.6px!important;text-shadow:0 0 10px #00eaff88!important;
+}
+.mining-page-redesign .mining-dashboard-heading .status{
+  border:1px solid #9dff00aa!important;border-radius:999px!important;
+  background:#10220b!important;color:#caff85!important;
+  box-shadow:0 0 12px #9dff0044!important;
+  font:800 11px 'Rajdhani',sans-serif!important;letter-spacing:1px!important;
+}
+.mining-page-redesign .mining-dashboard-balance{margin:16px 0 5px!important;gap:12px!important}
+.mining-page-redesign .mining-dashboard-balance .coin-mark{
+  width:42px!important;height:42px!important;
+  background:radial-gradient(circle at 35% 25%,#efffa5,#9dff00 52%,#299b00)!important;
+  color:#061000!important;border:2px solid #caff70!important;
+  box-shadow:0 0 10px #9dff00,0 0 24px #9dff0088!important;
+  font:1000 25px 'Orbitron',sans-serif!important;
+}
+.mining-page-redesign .mining-dashboard-balance strong{
+  color:#f5fbff!important;font:1000 clamp(32px,8vw,43px) 'Orbitron',sans-serif!important;
+  text-shadow:0 0 18px #00eaff55!important;
+}
+.mining-page-redesign .mining-dashboard-balance small{
+  color:#8fffff!important;font:900 14px 'Orbitron',sans-serif!important;
+}
+
+/* Larger mascot portrait with bright green energy ring */
+.mining-page-redesign .mining-center-stage{padding:10px 0 15px!important}
+.mining-page-redesign .mining-avatar-orbit{
+  width:min(76vw,370px)!important;height:min(76vw,370px)!important;
+  min-width:260px!important;min-height:260px!important;
+  border:3px solid #9dff00!important;
+  background:radial-gradient(circle,#1b542066 0%,#071b16 62%,#030711 74%)!important;
+  box-shadow:0 0 0 7px #9dff0022,0 0 0 15px #00eaff12,0 0 28px #9dff00aa,0 0 55px #9dff0055,inset 0 0 35px #9dff0044!important;
+}
+.mining-page-redesign .mining-avatar-orbit:before,
+.mining-page-redesign .mining-avatar-orbit:after{
+  border-color:#00ffc888!important;box-shadow:0 0 12px #00ffc855!important;
+}
+.mining-page-redesign .mining-avatar-orbit:before{inset:8px!important}
+.mining-page-redesign .mining-avatar-orbit:after{inset:-14px 24px!important}
+.mining-page-redesign .mining-avatar-orbit .arnold-mascot{
+  width:94%!important;height:94%!important;
+}
+.mining-page-redesign .mining-avatar-caption{margin:13px 0 14px!important}
+.mining-page-redesign .mining-avatar-caption b{
+  color:#9dff00!important;font:1000 clamp(17px,4.5vw,23px) 'Orbitron',sans-serif!important;
+  letter-spacing:.7px!important;text-shadow:0 0 15px #9dff0088!important;
+}
+.mining-page-redesign .mining-avatar-caption small{
+  color:#f4fbff!important;font:700 13px 'Rajdhani',sans-serif!important;
+}
+
+/* Giant green beveled wallet verification / start button */
+.mining-page-redesign .mining-center-action{
+  width:100%!important;min-height:76px!important;padding:0 18px!important;
+  border:2px solid #d9ff9a!important;border-radius:25px!important;
+  background:linear-gradient(180deg,#e8ff9c 0%,#baff00 27%,#75ed00 65%,#32a900 100%)!important;
+  color:#071300!important;font:1000 clamp(16px,4.5vw,22px) 'Orbitron',sans-serif!important;
+  letter-spacing:1px!important;text-shadow:0 1px 0 #ffffff88!important;
+  box-shadow:0 3px 0 #267800,0 7px 0 #174900,0 0 17px #aaff00cc,0 0 34px #8cff0088,inset 0 3px 0 #ffffffdd,inset 0 -6px 12px #226c0088!important;
+}
+.mining-page-redesign .mining-center-action svg{
+  width:27px!important;height:27px!important;color:#071300!important;
+}
+.mining-page-redesign .mining-center-action:active{
+  transform:translateY(5px)!important;
+  box-shadow:0 1px 0 #267800,0 2px 0 #174900,0 0 18px #aaff00aa!important;
+}
+
+/* Timer / reward / claim strip */
+.mining-page-redesign .mining-dashboard-footer{
+  margin-top:12px!important;padding:13px 9px!important;
+  border:1px solid #00eaff66!important;border-radius:17px!important;
+  background:linear-gradient(110deg,#06121e,#080d19 55%,#17102a)!important;
+  box-shadow:0 0 16px #00eaff1c,inset 0 0 14px #00eaff0a!important;
+}
+.mining-page-redesign .mining-footer-metric>span{
+  color:#a9d7e8!important;font:800 10px 'Rajdhani',sans-serif!important;letter-spacing:1px!important;
+}
+.mining-page-redesign .mining-footer-metric>b{
+  color:#f4fbff!important;font:900 23px 'Orbitron',sans-serif!important;
+}
+.mining-page-redesign .mining-footer-rate b{
+  color:#9dff00!important;text-shadow:0 0 12px #9dff0066!important;
+}
+.mining-page-redesign .mining-footer-rate small{color:#b7c4d1!important}
+.mining-page-redesign .mining-footer-divider{background:#00eaff66!important}
+.mining-page-redesign .mining-footer-claim{
+  min-height:58px!important;padding:0 12px!important;
+  border:1px solid #657080!important;border-radius:15px!important;
+  background:linear-gradient(180deg,#303a49,#101725)!important;
+  color:#a8b5c6!important;font:900 10px 'Rajdhani',sans-serif!important;
+  box-shadow:0 3px 0 #080d16,inset 0 1px 0 #ffffff22!important;
+}
+.mining-page-redesign .mining-footer-claim.claim-ready{
+  border-color:#d8ff9a!important;background:linear-gradient(180deg,#e8ff9c,#75ed00 65%,#32a900)!important;
+  color:#071300!important;box-shadow:0 0 18px #9dff0088!important;
+}
+.mining-page-redesign .mining-cycle-earned,
+.mining-page-redesign .reward-line,
+.mining-page-redesign .mining-boost-row{
+  border-color:#00eaff33!important;
+}
+.mining-page-redesign .reward-line{background:linear-gradient(90deg,#07121f,#111127)!important}
+.mining-page-redesign .reward-desc b,.mining-page-redesign .mining-boost-row b{
+  color:#e9faff!important;font-family:'Orbitron',sans-serif!important;
+}
+.mining-page-redesign .reward-value{color:#9dff00!important;font-family:'Orbitron',sans-serif!important}
+.mining-page-redesign .helper{color:#9fb3c7!important}
+
+/* Bottom six-tab dock: selected tab always looks like the green Referrals button */
+nav.bottom-nav{
+  height:92px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+  width:min(100%,560px)!important;gap:4px!important;
+  background:linear-gradient(180deg,#06111df5,#030711fc)!important;
+  border:1px solid #00eaff55!important;border-bottom:0!important;
+  box-shadow:0 -7px 26px #00eaff22,0 0 24px #922aff18!important;
+}
+nav.bottom-nav button.bottom-nav-item{
+  flex:1 1 0!important;min-width:0!important;min-height:70px!important;
+  padding:5px 1px!important;margin:0!important;border:1px solid transparent!important;
+  border-radius:15px!important;background:transparent!important;
+  color:#9ab5cb!important;font:900 10px 'Rajdhani',sans-serif!important;
+  letter-spacing:.65px!important;gap:5px!important;
+}
+nav.bottom-nav button.bottom-nav-item svg{
+  width:27px!important;height:27px!important;color:inherit!important;
+}
+nav.bottom-nav button.bottom-nav-item.selected{
+  border:1px solid #d9ff9a!important;
+  background:linear-gradient(180deg,#e8ff9c 0%,#baff00 30%,#75ed00 70%,#32a900 100%)!important;
+  color:#071300!important;transform:translateY(-5px)!important;
+  box-shadow:0 3px 0 #267800,0 6px 0 #174900,0 0 17px #aaff00bb,0 0 30px #8cff0066,inset 0 2px 0 #ffffffdd!important;
+}
+nav.bottom-nav button.bottom-nav-item.selected svg,
+nav.bottom-nav button.bottom-nav-item.selected span{color:#071300!important}
+nav.bottom-nav button.referral-nav-item,
+nav.bottom-nav button.referral-nav-item.selected{color:inherit!important}
+@media(max-width:390px){
+  .topbar{height:78px!important}
+  .brand-logo{width:53px!important;height:53px!important}
+  .brand-name{font-size:25px!important}
+  .brand-sub{font-size:7px!important}
+  .mining-page-redesign .mining-top-strip{grid-template-columns:.78fr 1fr 1fr!important;gap:3px!important}
+  .mining-page-redesign .mining-top-stat span{font-size:14px!important}
+  .mining-page-redesign .mining-top-profile b{font-size:10px!important}
+  .mining-page-redesign .mining-top-options{font-size:10px!important;padding:7px!important}
+  .mining-page-redesign .mining-avatar-orbit{width:min(76vw,330px)!important;height:min(76vw,330px)!important}
+  nav.bottom-nav{padding-left:7px!important;padding-right:7px!important}
+  nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
+}
