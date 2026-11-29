@@ -3055,3 +3055,53 @@ nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!import
  .mining-page-redesign .mining-top-profile small{font-size:7px!important}
  .mining-page-redesign .mining-top-options{min-width:94px!important;font-size:9px!important}
 }
+
+
+/* Cleaner mining identity row: remove duplicate hourly reward and give brand room */
+.mining-page-redesign .mining-top-strip{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+  align-items:center!important;gap:14px!important;min-height:68px!important;
+  padding:8px 4px 13px!important;
+}
+.mining-page-redesign .mining-top-stat{display:none!important}
+.mining-page-redesign .mining-top-profile{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  width:auto!important;max-width:none!important;justify-self:auto!important;
+  justify-content:flex-start!important;align-items:center!important;gap:11px!important;
+}
+.mining-page-redesign .mining-top-profile>span:last-child{
+  display:flex!important;flex:0 1 auto!important;flex-direction:column!important;
+  min-width:0!important;width:auto!important;max-width:none!important;
+}
+.mining-page-redesign .mining-top-profile b{
+  white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+  font-size:clamp(16px,4.2vw,22px)!important;line-height:1.1!important;
+}
+.mining-page-redesign .mining-top-profile small{
+  white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+  font-size:clamp(8px,2vw,10px)!important;line-height:1.25!important;
+}
+.mining-page-redesign .mining-profile-mark{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  border-radius:50%!important;
+}
+.mining-page-redesign .mining-top-options{
+  flex:0 0 auto!important;width:auto!important;max-width:none!important;
+  min-width:116px!important;min-height:42px!important;padding:7px 15px!important;
+}
+@media(max-width:640px){
+ .mining-page-redesign .mining-top-strip{
+   display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+   align-items:center!important;gap:8px!important;min-height:58px!important;
+ }
+ .mining-page-redesign .mining-top-profile{flex:1 1 auto!important;min-width:0!important;gap:8px!important}
+ .mining-page-redesign .mining-top-profile b{font-size:clamp(14px,4vw,18px)!important}
+ .mining-page-redesign .mining-top-profile small{font-size:8px!important}
+ .mining-page-redesign .mining-profile-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
+ .mining-page-redesign .mining-top-options{min-width:104px!important;min-height:38px!important;padding:6px 10px!important;font-size:10px!important}
+}
+@media(max-width:360px){
+ .mining-page-redesign .mining-top-profile b{font-size:13px!important}
+ .mining-page-redesign .mining-top-profile small{font-size:7px!important;letter-spacing:.5px!important}
+ .mining-page-redesign .mining-top-options{min-width:92px!important;padding:5px 8px!important;font-size:9px!important}
+}
