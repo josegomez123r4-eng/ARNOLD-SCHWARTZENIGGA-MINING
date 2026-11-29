@@ -7,6 +7,8 @@ export type LanguageCode = typeof languages[number]['code']
 
 const translations: Record<string, Record<string, string>> = {
   en: {
+    "Disponible en": "Available in",
+    "Available in": "Available in",
     "PER HOUR": "PER HOUR",
     "MINING NETWORK": "MINING NETWORK",
     "YOUR ARNOLD BALANCE": "YOUR ARNOLD BALANCE",
@@ -328,6 +330,8 @@ const translations: Record<string, Record<string, string>> = {
 
   },
   es: {
+    "Disponible en": "Disponible en",
+    "Available in": "Disponible en",
     "PER HOUR": "POR HORA",
     "MINING NETWORK": "RED DE MINERÍA",
     "YOUR ARNOLD BALANCE": "TU SALDO DE ARNOLD",
