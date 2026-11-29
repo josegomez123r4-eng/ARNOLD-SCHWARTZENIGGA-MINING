@@ -160,7 +160,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
       <h1>{t('MAKE YOUR')}<br /><em>{t('HOLDINGS')}</em><br />{t('WORK.')}</h1>
       <p>{t('Mine $ARNOLD every 24 hours. Stay active, stack rewards.')}</p>
     </div>
-    <section className="earnings-summary" aria-label="Resumen de ganancias">
+    <section className="earnings-summary" aria-label={t('Earnings summary')}>
       <div className="earnings-summary-head">
         <div><div className="kicker">{t('YOUR REWARDS')}</div><h2><Coins size={19} /> {t('EARNINGS SUMMARY')}</h2></div>
         <span className="earnings-live-label">{t('CONFIRMED')}</span>
@@ -192,7 +192,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet }: { t: (phrase: string) 
     <div className="community-counter"><span className="community-dot" /><div><b>10,200+</b><span>{t('COMMUNITY USERS · INITIAL BASELINE')}</span></div></div>
     <button className="home-referral-cta" type="button" onClick={onOpenReferrals}>
       <span className="home-referral-icon"><Gift size={19} /></span>
-      <span className="home-referral-copy"><b>PROGRAMA DE REFERIDOS</b><small>Invita amigos · Consulta elegibles y pendientes</small></span>
+      <span className="home-referral-copy"><b>{t('REFERRAL PROGRAM')}</b><small>{t('Invite friends · Track eligible and pending referrals')}</small></span>
       <span className="home-referral-arrow">VER <span>›</span></span>
     </button>
     <div className="notice notice-large"><ShieldCheck size={17} /><span>{t('Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.')}</span></div>
@@ -242,7 +242,7 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
           })
           if (!syncResponse.ok) {
             const syncData = await syncResponse.json().catch(() => ({}))
-            throw new Error(syncData?.error || 'No se pudo registrar la invitación')
+            throw new Error(syncData?.error || t('Could not register the invitation'))
           }
         }
         const response = await fetch(endpoint, {
@@ -251,14 +251,14 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
           body: JSON.stringify({ action: 'stats', initData })
         })
         const data = await response.json()
-        if (!response.ok) throw new Error(data?.error || 'No se pudieron cargar los referidos')
+        if (!response.ok) throw new Error(data?.error || t('Could not load referrals'))
         if (!cancelled) setStats({
           total: Number(data.total || 0),
           eligible: Number(data.eligible || 0),
           ineligible: Number(data.ineligible || 0)
         })
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : 'No se pudieron cargar los referidos')
+        if (!cancelled) setError(e instanceof Error ? e.message : t('Could not load referrals'))
       } finally {
         if (!cancelled) setLoading(false)
       }
@@ -288,7 +288,7 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       window.setTimeout(() => setCopied(false), 2500)
     } catch {
       setCopied(false)
-      setCopyError('No se pudo copiar automáticamente. Mantén pulsado el enlace para copiarlo.')
+      setCopyError(t('Could not copy automatically. Press and hold the link to copy it.'))
     }
   }
   return <section className="inner-page">
@@ -298,22 +298,22 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       <div className="referral-invite-heading"><Gift size={18} /><b>{t('YOUR INVITE LINK')}</b></div>
       {inviteUrl ? <>
         <input className="referral-link-input" readOnly value={inviteUrl} onFocus={event => event.currentTarget.select()} aria-label={t('YOUR INVITE LINK')} />
-        <button className="primary-btn" type="button" onClick={() => { void copyInvite() }}>{copied ? '✓ ENLACE COPIADO' : 'COPIAR ENLACE'}</button>
-        <a className="referral-share-btn" href={shareUrl} target="_blank" rel="noreferrer"><Gift size={16} /> COMPARTIR POR TELEGRAM</a>
+        <button className="primary-btn" type="button" onClick={() => { void copyInvite() }}>{copied ? '✓ ' + t('LINK COPIED') : t('COPY LINK')}</button>
+        <a className="referral-share-btn" href={shareUrl} target="_blank" rel="noreferrer"><Gift size={16} /> {t('SHARE ON TELEGRAM')}</a>
         {copyError && <p className="balance-error" role="alert">{copyError}</p>}
-        <p className="referral-link-help">Cada amigo que abra este enlace desde Telegram quedará asociado a tu invitación.</p>
+        <p className="referral-link-help">{t('Each friend who opens this link in Telegram will be linked to your invitation.')}</p>
       </> : <>
-        <p className="referral-link-help">Abre la Mini App desde Telegram para generar tu enlace personal de invitación.</p>
-        <a className="referral-share-btn" href="https://t.me/ArnoldMiningOfficialBot" target="_blank" rel="noreferrer">ABRIR @ArnoldMiningOfficialBot</a>
+        <p className="referral-link-help">{t('Open the Mini App from Telegram to generate your personal invite link.')}</p>
+        <a className="referral-share-btn" href="https://t.me/ArnoldMiningOfficialBot" target="_blank" rel="noreferrer">{t('OPEN @ArnoldMiningOfficialBot')}</a>
       </>}
     </div>
     <div className="stats referral-stats">
-      <article className="stat-card"><div className="stat-label">TOTAL DE INVITADOS</div><div className="stat-number">{loading ? '…' : stats.total}</div><div className="stat-caption">Personas que se registraron con tu enlace</div></article>
-      <article className="stat-card"><div className="stat-label">ELEGIBLES</div><div className="stat-number">{loading ? '…' : stats.eligible}</div><div className="stat-caption">Billetera confirmada y tarifa verificada</div></article>
-      <article className="stat-card"><div className="stat-label">AÚN NO ELEGIBLES</div><div className="stat-number">{loading ? '…' : stats.ineligible}</div><div className="stat-caption">Pendientes de completar la verificación</div></article>
+      <article className="stat-card"><div className="stat-label">{t('TOTAL INVITED')}</div><div className="stat-number">{loading ? '…' : stats.total}</div><div className="stat-caption">{t('People who registered using your link')}</div></article>
+      <article className="stat-card"><div className="stat-label">{t('ELIGIBLE')}</div><div className="stat-number">{loading ? '…' : stats.eligible}</div><div className="stat-caption">{t('Wallet confirmed and fee verified')}</div></article>
+      <article className="stat-card"><div className="stat-label">{t('NOT YET ELIGIBLE')}</div><div className="stat-number">{loading ? '…' : stats.ineligible}</div><div className="stat-caption">{t('Pending verification completion')}</div></article>
     </div>
     {error && <p className="balance-error" role="alert">{error}</p>}
-    <div className="eligibility-panel"><div className="eligibility-title"><ShieldCheck size={18} /> <b>REQUISITOS DE ELEGIBILIDAD</b></div><p>Un invitado cuenta como elegible únicamente después de confirmar su billetera y completar el pago único de 0.10 GRAM, verificado de forma segura en la blockchain.</p></div>
+    <div className="eligibility-panel"><div className="eligibility-title"><ShieldCheck size={18} /> <b>{t('ELIGIBILITY REQUIREMENTS')}</b></div><p>{t('An invitee becomes eligible only after confirming their wallet and completing the one-time 0.10 GRAM payment, securely verified on the blockchain.')}</p></div>
   </section>
 }
 function ArnoldMarketChart({ t }: { t: (phrase: string) => string }) {
@@ -395,7 +395,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
   const saleRequest = async (body: Record<string, unknown>) => {
     const response = await fetch(saleEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     const data = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(data?.message || data?.error || 'No se pudo completar la operación')
+    if (!response.ok) throw new Error(data?.message || data?.error || t('Could not complete the operation'))
     return data
   }
   const verifyOrder = async () => {
@@ -404,9 +404,9 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
     setPurchaseError('')
     try {
       const result = await saleRequest({ action: 'verify_payment', initData: WebApp.initData, orderId: activeOrder.order_id })
-      setPurchaseMessage(result.message || (result.payment_status === 'paid' ? 'Pago confirmado. La entrega está siendo verificada.' : 'Pago aún pendiente de confirmación en TON.'))
+      setPurchaseMessage(result.message || (result.payment_status === 'paid' ? t('Payment confirmed. Delivery is being verified.') : t('Payment is still awaiting confirmation on TON.')))
     } catch (error) {
-      setPurchaseError(error instanceof Error ? error.message : 'No se pudo verificar el pago')
+      setPurchaseError(error instanceof Error ? error.message : t('Could not verify the payment'))
     } finally {
       setPurchaseBusy(false)
     }
@@ -414,10 +414,10 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
   const startPurchase = async () => {
     if (purchaseBusy) return
     if (!walletAddress) { onConnect(); return }
-    if (!tonConnect) { setPurchaseError('La conexión con TON Connect todavía no está lista.'); return }
-    if (!WebApp.initData) { setPurchaseError('Abre ARNOLD desde el bot oficial de Telegram para validar tu sesión.'); return }
+    if (!tonConnect) { setPurchaseError(t('TON Connect is not ready yet.')); return }
+    if (!WebApp.initData) { setPurchaseError(t('Open ARNOLD from the official Telegram bot to validate your session.')); return }
     if (!quote?.purchases_enabled) return
-    if (![0.1, 1, 3, 5, 10, 50].includes(grams)) { setPurchaseError('Selecciona uno de los paquetes disponibles: 0.10, 1, 3, 5, 10 o 50 GRAM.'); return }
+    if (![0.1, 1, 3, 5, 10, 50].includes(grams)) { setPurchaseError(t('Select one of the available packages: 0.10, 1, 3, 5, 10 or 50 GRAM.')); return }
     setPurchaseBusy(true)
     setPurchaseError('')
     setPurchaseMessage('')
@@ -444,11 +444,11 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
         messages: [{ address: order.recipient, amount: order.gram_nano, payload }]
       })
       setPaymentSubmitted(true)
-      setPurchaseMessage('Transferencia enviada. Estamos comprobando su confirmación en la red TON.')
+      setPurchaseMessage(t('Transfer sent. We are checking its confirmation on the TON network.'))
       const result = await saleRequest({ action: 'verify_payment', initData: WebApp.initData, orderId: order.order_id })
-      setPurchaseMessage(result.message || (result.payment_status === 'paid' ? 'Pago confirmado. La entrega está siendo verificada.' : 'Transferencia detectada o pendiente de indexación. Pulsa “Verificar pago” en unos instantes.'))
+      setPurchaseMessage(result.message || (result.payment_status === 'paid' ? t('Payment confirmed. Delivery is being verified.') : t('Transfer detected or awaiting indexing. Tap “Verify payment” in a moment.')))
     } catch (error) {
-      setPurchaseError(error instanceof Error ? error.message : 'No se pudo iniciar la compra')
+      setPurchaseError(error instanceof Error ? error.message : t('Could not start the purchase'))
     } finally {
       setPurchaseBusy(false)
     }
@@ -463,7 +463,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
           body: JSON.stringify({ action: 'quote' })
         })
         const data = await response.json()
-        if (!response.ok) throw new Error(data?.error || 'No se pudo obtener la cotización')
+        if (!response.ok) throw new Error(data?.error || t('Could not retrieve the quote'))
         if (!cancelled) {
           setQuote({
             ton_usd: String(data.ton_usd),
@@ -475,7 +475,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
           setQuoteError('')
         }
       } catch {
-        if (!cancelled) setQuoteError('Cotización en vivo no disponible. Inténtalo de nuevo más tarde.')
+        if (!cancelled) setQuoteError(t('Live quote unavailable. Please try again later.'))
       } finally {
         if (!cancelled) setQuoteLoading(false)
       }
@@ -495,48 +495,48 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
       <div className="market-live-price"><span className={quote ? 'market-live-dot' : 'market-live-dot market-live-dot-off'} />{quote ? '$' + phasePrice.toFixed(quote.active_phase === 1 ? 3 : 4) : '—'}<small>USD / ARNOLD</small></div>
     </div>
     <section className="market-buy-card">
-      <div className="market-buy-title"><span>COMPRA $ARNOLD</span><small>{quote ? 'FASE ' + activePhase + ' ACTIVA' : 'VENTA EN PREPARACIÓN'}</small></div>
-      <label className="market-amount-label" htmlFor="arnold-gram-amount">Cantidad en GRAM · Elige un paquete</label>
+      <div className="market-buy-title"><span>{t('BUY $ARNOLD')}</span><small>{quote ? t('PHASE') + ' ' + activePhase + ' ' + t('ACTIVE') : t('SALE PREPARATION')}</small></div>
+      <label className="market-amount-label" htmlFor="arnold-gram-amount">{t('Amount in GRAM · Choose a package')}</label>
       <div className="market-amount-input"><input id="arnold-gram-amount" type="number" min="0.1" max="50" step="0.1" value={grams} onChange={event => setGrams(Math.max(0.1, Math.min(50, Math.round((Number(event.target.value) || 0.1) * 10) / 10)))} /><span>GRAM</span></div>
       <div className="market-quick-amounts">{[0.1,1,3,5,10,50].map(amount => <button type="button" key={amount} className={grams === amount ? 'active' : ''} onClick={() => setGrams(amount)}>{amount}</button>)}</div>
       <div className="market-quote-rows">
-        <div><span>Pagas</span><b>{grams} GRAM</b></div>
-        <div><span>Precio de GRAM</span><b>{quote ? '$' + tonUsd.toFixed(4) + ' USD' : '—'}</b></div>
-        <div><span>Precio de ARNOLD</span><b>{quote ? '$' + phasePrice.toFixed(4) + ' USD' : '—'}</b></div>
-        <div className="market-receive-row"><span>Recibirías aproximadamente</span><b>{quote ? Math.floor(estimatedTokens).toLocaleString() + ' $ARNOLD' : '—'}</b></div>
+        <div><span>{t('You pay')}</span><b>{grams} GRAM</b></div>
+        <div><span>{t('GRAM price')}</span><b>{quote ? '$' + tonUsd.toFixed(4) + ' USD' : '—'}</b></div>
+        <div><span>{t('ARNOLD price')}</span><b>{quote ? '$' + phasePrice.toFixed(4) + ' USD' : '—'}</b></div>
+        <div className="market-receive-row"><span>{t('You will receive approximately')}</span><b>{quote ? Math.floor(estimatedTokens).toLocaleString() + ' $ARNOLD' : '—'}</b></div>
       </div>
-      <p className="market-quote-note">{quoteLoading ? 'Consultando cotización…' : quote ? 'Cotización actualizada ' + quoteTime + '. El importe final se confirma al crear la orden.' : quoteError}</p>
+      <p className="market-quote-note">{quoteLoading ? t('Loading quote…') : quote ? t('Quote updated') + ' ' + quoteTime + '. ' + t('The final amount is confirmed when the order is created.') : quoteError}</p>
       <button className="market-connect-btn" type="button" onClick={onConnect} disabled={!!walletAddress}>
-        <Wallet size={18} /> {walletAddress ? 'BILLETERA CONECTADA' : 'CONECTAR BILLETERA'}
+        <Wallet size={18} /> {walletAddress ? t('WALLET CONNECTED') : t('CONNECT WALLET')}
       </button>
       <button className={quote?.purchases_enabled && !purchaseBusy ? 'market-buy-btn market-buy-btn-active' : 'market-buy-btn'} type="button" disabled={!quote?.purchases_enabled || quoteLoading || purchaseBusy} onClick={() => { if (activeOrder && paymentSubmitted) void verifyOrder(); else void startPurchase() }}>
-        <ShoppingBag size={17} /> {purchaseBusy ? 'PROCESANDO…' : activeOrder && paymentSubmitted ? 'VERIFICAR PAGO' : activeOrder ? 'CONTINUAR PAGO' : quote?.purchases_enabled ? 'BUY $ARNOLD' : 'COMPRAS TODAVÍA CERRADAS'}
+        <ShoppingBag size={17} /> {purchaseBusy ? t('PROCESSING…') : activeOrder && paymentSubmitted ? t('VERIFY PAYMENT') : activeOrder ? t('CONTINUE PAYMENT') : quote?.purchases_enabled ? 'BUY $ARNOLD' : t('PURCHASES NOT OPEN YET')}
       </button>
       {purchaseMessage && <p className="market-quote-note" role="status">{purchaseMessage}</p>}
       {purchaseError && <p className="market-quote-note" role="alert">{purchaseError}</p>}
       {activeOrder && <p className="market-buy-footnote">Orden {activeOrder.order_id.slice(0, 8)} · {activeOrder.arnold_amount} $ARNOLD · vence {new Date(activeOrder.expires_at).toLocaleTimeString()}.</p>}
-      <p className="market-buy-footnote">{walletAddress ? 'Billetera conectada. La compra solo solicitará la cantidad exacta que confirmes en tu wallet.' : 'Conecta tu billetera TON para poder comprar cuando la venta esté abierta.'}</p>
+      <p className="market-buy-footnote">{walletAddress ? t('Wallet connected. The purchase will request only the exact amount you confirm in your wallet.') : t('Connect your TON wallet to buy when the sale opens.')}</p>
     </section>
     <div className="sale-inventory market-sale-inventory">
-      <div><span>ASIGNACIÓN TOTAL DE VENTA</span><b>200,000 <small>$ARNOLD</small></b></div>
+      <div><span>{t('TOTAL SALE ALLOCATION')}</span><b>200,000 <small>$ARNOLD</small></b></div>
       <div><span>FASES</span><b>4</b></div>
     </div>
-    <div className="market-phases-heading"><b>FASES DE LA VENTA</b><span>PROGRESIÓN AUTOMÁTICA</span></div>
+    <div className="market-phases-heading"><b>{t('SALE PHASES')}</b><span>{t('AUTOMATIC PROGRESSION')}</span></div>
     <div className="sale-phase-list">
       {phases.map((phase) => <article className={phase.number === activePhase ? 'sale-phase-card sale-phase-first' : 'sale-phase-card'} key={phase.number}>
         <div className="sale-phase-top"><span>FASE {phase.number}</span><small>{phase.number === activePhase ? 'FASE ACTUAL' : phase.number < activePhase ? 'FASE ANTERIOR' : phase.number === 4 ? 'FASE FINAL' : 'SIGUIENTE FASE'}</small></div>
         <div className="sale-phase-price">{'$' + phase.price}<span>USD / ARNOLD</span></div>
-        <div className="sale-phase-allocation"><span>ASIGNACIÓN DE FASE</span><b>{phase.amount} $ARNOLD</b></div>
+        <div className="sale-phase-allocation"><span>{t('PHASE ALLOCATION')}</span><b>{phase.amount} $ARNOLD</b></div>
       </article>)}
     </div>
     <div className="listing-estimate">
-      <div className="listing-estimate-label">PRECIO ESTIMADO DE LISTADO</div>
+      <div className="listing-estimate-label">{t('ESTIMATED LISTING PRICE')}</div>
       <strong>$0.01 <small>USD</small></strong>
       <b>STON.fi</b>
-      <p>Referencia estimada, no representa un precio garantizado ni una promesa de listado.</p>
+      <p>{t('Estimated reference only; this is not a guaranteed price or a listing promise.')}</p>
     </div>
-    <div className="sale-automation-note"><ShieldCheck size={17} /><p>La siguiente fase se activará automáticamente cuando se vendan y confirmen los 50,000 tokens de la fase actual.</p></div>
-    <div className="sale-security-note"><ShieldCheck size={15} /><span>La compra se inicia únicamente desde una orden activa y requiere confirmación de pago en la red antes de entregar los $ARNOLD.</span></div>
+    <div className="sale-automation-note"><ShieldCheck size={17} /><p>{t('The next phase will activate automatically once all 50,000 tokens in the current phase are sold and confirmed.')}</p></div>
+    <div className="sale-security-note"><ShieldCheck size={15} /><span>{t('A purchase can only start from an active order and requires on-chain payment confirmation before $ARNOLD is delivered.')}</span></div>
   </section>
 }
 function P2PPage({ t }: { t: (phrase: string) => string }) {
