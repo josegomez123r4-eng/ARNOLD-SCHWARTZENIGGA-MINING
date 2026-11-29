@@ -2639,3 +2639,174 @@ nav.bottom-nav button.referral-nav-item.selected{color:inherit!important}
   nav.bottom-nav{padding-left:7px!important;padding-right:7px!important}
   nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
 }
+
+
+/* === ARNOLD signature cyberpunk skin: match the approved reference image === */
+:root{--arnold-cyan:#35efff;--arnold-lime:#9dff00;--arnold-violet:#9b35ff;--arnold-ink:#030713}
+body,.app-shell{background:#030713!important;color:#eaf8ff!important}
+.topbar{
+  min-height:76px!important;padding:9px 14px!important;
+  border-bottom:1px solid #35efff55!important;
+  background:linear-gradient(100deg,#030713f5,#090d20f5 60%,#07051b)!important;
+  box-shadow:0 5px 25px #00d9ff16!important;
+}
+.brand{gap:12px!important}
+.brand-logo{
+  width:54px!important;height:54px!important;border:1px solid #35efff!important;
+  border-radius:15px!important;background:#050b18!important;
+  box-shadow:0 0 12px #35efff88,0 0 25px #35efff44!important;
+}
+.brand-name{
+  color:#f5fbff!important;font-family:'Orbitron','Rajdhani',sans-serif!important;
+  font-size:clamp(22px,6vw,29px)!important;font-weight:900!important;
+  font-style:italic!important;letter-spacing:1.7px!important;
+  text-shadow:0 0 15px #35efff55!important;
+}
+.brand-sub{color:#35efff!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.5px!important}
+.header-actions .language-picker,.language-picker{
+  border:1px solid #35efff66!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#111a31,#080d1b)!important;
+  box-shadow:0 0 12px #35efff22!important;color:#eaf8ff!important;
+}
+.header-actions select,.language-picker select{color:#eaf8ff!important;background:transparent!important}
+.content{background:radial-gradient(ellipse at 15% 32%,#8bff0010,transparent 35%),radial-gradient(ellipse at 95% 65%,#8b35ff13,transparent 38%)!important}
+.page-section,.inner-page{
+  color:#eaf8ff!important;
+  --section-accent:var(--arnold-cyan);
+}
+.inner-page h1,.page-section h1,.inner-page h2,.page-section h2{
+  color:#f4fbff!important;text-shadow:0 0 15px #35efff55!important;
+}
+.inner-page h1 span,.inner-page h1 em,.page-section h1 em{color:var(--arnold-lime)!important}
+.mining-page-redesign{gap:13px!important;padding:13px 0 18px!important}
+.mining-top-strip{
+  min-height:66px!important;padding:7px 4px 13px!important;
+  border-bottom:1px solid #35efff55!important;
+  display:grid!important;grid-template-columns:1fr 1.25fr auto!important;
+  align-items:center!important;gap:9px!important;
+}
+.mining-top-stat span{color:var(--arnold-lime)!important;font-size:16px!important;text-shadow:0 0 12px #9dff0077!important}
+.mining-top-stat small,.mining-top-profile small{color:#9bb2c1!important;font-size:8px!important;letter-spacing:1px!important}
+.mining-top-profile{gap:9px!important}
+.mining-profile-mark{
+  width:43px!important;height:43px!important;border:1.5px solid var(--arnold-cyan)!important;
+  background:radial-gradient(circle,#153c50,#06111e)!important;color:#eaffff!important;
+  font-size:19px!important;box-shadow:0 0 16px #35efff66!important;
+}
+.mining-top-profile b{color:#f5fbff!important;font-size:12px!important;letter-spacing:1.2px!important}
+.mining-page-redesign .mining-top-options{
+  position:relative!important;min-width:112px!important;min-height:48px!important;padding:8px 13px!important;
+  border:1px solid #e8c6ff!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#f0d4ff 0%,#b75aff 30%,#7923df 68%,#3e087e 100%)!important;
+  color:#fff!important;font-family:'Rajdhani',sans-serif!important;font-size:13px!important;
+  font-weight:1000!important;letter-spacing:1px!important;text-shadow:0 1px 3px #250044!important;
+  box-shadow:0 2px 0 #4b168b,0 5px 0 #250744,0 0 15px #bb62ffbb,0 0 30px #8c36ff77,inset 0 2px 0 #ffffffed!important;
+}
+.mining-page-redesign .mining-top-options svg{color:#fff!important;filter:drop-shadow(0 0 5px #fff)!important}
+.mining-dashboard-card{
+  padding:16px 12px 12px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+.mining-dashboard-heading{padding:0 0 8px!important}
+.mining-dashboard-kicker{
+  color:var(--arnold-lime)!important;font-family:'Rajdhani',sans-serif!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:1.7px!important;
+  text-shadow:0 0 13px #9dff0077!important;
+}
+.mining-dashboard-heading .status{
+  border:1px solid #9dff0088!important;border-radius:999px!important;
+  background:#101d13!important;color:#c9ff8a!important;
+  padding:7px 12px!important;font-size:9px!important;letter-spacing:1px!important;
+  box-shadow:0 0 12px #9dff0033!important;
+}
+.mining-dashboard-balance{justify-content:center!important;gap:10px!important;padding:12px 0!important}
+.mining-dashboard-balance .coin-mark{
+  border:2px solid var(--arnold-lime)!important;background:radial-gradient(circle,#caff5c,#39c900)!important;
+  color:#06120a!important;box-shadow:0 0 12px #9dff00,0 0 25px #9dff0077!important;
+}
+.mining-dashboard-balance strong{color:#f5fbff!important;font-family:'Orbitron',sans-serif!important;text-shadow:0 0 12px #35efff66!important}
+.mining-dashboard-balance small{color:#9cfbff!important;font-family:'Orbitron',sans-serif!important}
+.mining-center-stage{gap:8px!important}
+.mining-avatar-orbit{
+  width:min(72vw,390px)!important;height:min(72vw,390px)!important;
+  min-width:250px!important;min-height:250px!important;
+  border:2px solid #9dff00!important;
+  background:radial-gradient(circle,#0b1a20 0%,#07101a 67%,#030713 100%)!important;
+  box-shadow:0 0 0 7px #9dff0018,0 0 0 15px #35efff12,0 0 24px #9dff00bb,0 0 48px #00ff6a55,inset 0 0 30px #9dff0033!important;
+}
+.mining-avatar-orbit:before,.mining-avatar-orbit:after{border-color:#35efff88!important}
+.mining-avatar-orbit .orbit-glow{background:radial-gradient(circle,#9dff0044,transparent 68%)!important}
+.mining-avatar-caption b{
+  color:var(--arnold-lime)!important;font-family:'Rajdhani',sans-serif!important;
+  font-size:clamp(19px,5.5vw,27px)!important;font-weight:1000!important;
+  letter-spacing:1px!important;text-shadow:0 0 14px #9dff00aa!important;
+}
+.mining-avatar-caption small{color:#d9f5ff!important;font-size:12px!important}
+.primary-btn,.mining-center-action{
+  min-height:68px!important;width:100%!important;border:1px solid #e5ffb7!important;
+  border-radius:22px!important;
+  background:linear-gradient(180deg,#eaffb5 0%,#b9ff26 22%,#6bfa00 62%,#27a900 100%)!important;
+  color:#031006!important;font-family:'Rajdhani',sans-serif!important;
+  font-size:clamp(15px,4.2vw,21px)!important;font-weight:1000!important;letter-spacing:1.2px!important;
+  text-shadow:0 1px 0 #ffffffa8!important;
+  box-shadow:0 3px 0 #287c00,0 7px 0 #123c09,0 0 18px #9dff00aa,0 0 36px #52ff0066,inset 0 3px 0 #ffffffd9,inset 0 -5px 10px #17590066!important;
+}
+.primary-btn svg,.mining-center-action svg{color:#031006!important}
+.primary-btn:disabled{background:linear-gradient(180deg,#313b49,#101722)!important;color:#8796a6!important;border-color:#506071!important;box-shadow:none!important}
+.mining-dashboard-footer{
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,.72fr) auto!important;
+  border:1px solid #35efff55!important;border-radius:16px!important;
+  background:linear-gradient(110deg,#071321,#0c0b20)!important;
+  box-shadow:0 0 16px #35efff20,inset 0 1px #ffffff12!important;
+}
+.mining-footer-metric>span,.mining-footer-rate small{color:#9bb4c5!important}
+.mining-footer-metric>b{color:#f2fbff!important}
+.mining-footer-rate b{color:var(--arnold-lime)!important;text-shadow:0 0 12px #9dff0066!important}
+.mining-footer-divider{background:#35efff66!important}
+.mining-footer-claim{
+  border:1px solid #718194!important;border-radius:13px!important;
+  background:linear-gradient(180deg,#3a4554,#111a28)!important;color:#9baaba!important;
+}
+.mining-footer-claim.claim-ready{
+  background:linear-gradient(180deg,#eaffb5,#6bfa00)!important;color:#031006!important;
+  border-color:#e5ffb7!important;box-shadow:0 0 18px #9dff0088!important;
+}
+nav.bottom-nav{
+  height:82px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,#06101df5,#030713fa)!important;
+  border-top:1px solid #35efff77!important;
+  box-shadow:0 -7px 25px #00d9ff22!important;
+}
+nav.bottom-nav button.bottom-nav-item{
+  flex:1 1 0!important;min-width:0!important;min-height:66px!important;
+  margin:0 2px!important;padding:6px 1px!important;border:1px solid transparent!important;
+  border-radius:14px!important;background:transparent!important;color:#a0b6c8!important;
+  font-family:'Rajdhani',sans-serif!important;font-size:10px!important;
+  font-weight:900!important;letter-spacing:.65px!important;
+}
+nav.bottom-nav button.bottom-nav-item svg{width:25px!important;height:25px!important}
+nav.bottom-nav button.bottom-nav-item.selected{
+  border:1px solid #e5ffb7!important;
+  background:linear-gradient(180deg,#eaffb5 0%,#b9ff26 24%,#6bfa00 65%,#27a900 100%)!important;
+  color:#031006!important;transform:translateY(-5px)!important;
+  box-shadow:0 2px 0 #287c00,0 5px 0 #123c09,0 0 20px #9dff00bb,inset 0 2px 0 #ffffffdd!important;
+}
+nav.bottom-nav button.bottom-nav-item.selected svg,
+nav.bottom-nav button.bottom-nav-item.selected span{color:#031006!important}
+nav.bottom-nav button.referral-nav-item{color:#a0b6c8!important}
+nav.bottom-nav button.referral-nav-item.selected{color:#031006!important}
+.inner-page .primary-btn,.page-section .primary-btn{border-radius:18px!important}
+.inner-page .profile-card,.inner-page .empty-state,.inner-page .wallet-panel,
+.inner-page .task-card,.inner-page .referral-card,.inner-page .market-card{
+  border-color:#35efff44!important;background:linear-gradient(145deg,#0b1727,#090d1b)!important;
+  box-shadow:0 0 18px #35efff12,inset 0 1px #ffffff10!important;
+}
+.inner-page button:not(.primary-btn),.page-section button:not(.primary-btn):not(.mining-top-options){
+  border-color:#35efff55!important;
+}
+@media(max-width:380px){
+  .mining-avatar-orbit{width:68vw!important;height:68vw!important;min-width:225px!important;min-height:225px!important}
+  .mining-dashboard-footer{gap:6px!important;padding:8px 6px!important}
+  .mining-footer-claim{min-width:58px!important;padding:0 5px!important}
+  nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
+}
