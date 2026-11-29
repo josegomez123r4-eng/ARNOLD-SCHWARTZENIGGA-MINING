@@ -243,28 +243,28 @@ const translations: Record<string, Record<string, string>> = {
     'Connect your TON wallet to view your $ARNOLD balance.':'Conecta tu billetera TON para ver tu saldo de $ARNOLD.',
     'Unable to load token balance. Please try again.':'No se pudo cargar el saldo del token. Inténtalo de nuevo.',
     'WITHDRAW':'RETIRAR','DRAW.':'.',
-    'WITHDRAW YOUR REWARDS':'RETIRA TUS RECOMPENSAS','WITHDRAWAL REQUIREMENTS':'REQUISITOS DE RETIRO','Meet the wallet balance and minimum withdrawal requirements before requesting a withdrawal.':'Cumple los requisitos de saldo en la billetera y de retiro mínimo antes de solicitar un retiro.',
+    'WITHDRAW YOUR REWARDS':'RETIRA TUS RECOMPENSAS','Meet the wallet balance and minimum withdrawal requirements before requesting a withdrawal.':'Cumple los requisitos de saldo en la billetera y de retiro mínimo antes de solicitar un retiro.',
     'Minimum balance in connected wallet':'Saldo mínimo en la billetera conectada','Minimum withdrawal amount':'Monto mínimo de retiro','Withdrawal fee':'Comisión de retiro','The 1,000 $ARNOLD wallet balance is an eligibility requirement and is not deducted from your withdrawal.':'Los 1,000 $ARNOLD en la billetera son un requisito de elegibilidad y no se descuentan de tu retiro.',
-    'EXAMPLE':'EJEMPLO','Fee (5%)':'Comisión (5%)','You receive':'Recibes','WITHDRAWALS COMING SOON':'RETIROS PRÓXIMAMENTE','Withdrawals will remain disabled until secure on-chain transaction validation is implemented.':'Los retiros permanecerán desactivados hasta implementar la validación segura de transacciones en la cadena.',
+    'EXAMPLE':'EJEMPLO','Fee (5%)':'Comisión (5%)','You receive':'Recibes','Withdrawals will remain disabled until secure on-chain transaction validation is implemented.':'Los retiros permanecerán desactivados hasta implementar la validación segura de transacciones en la cadena.',
     'REFERRAL ELIGIBILITY':'ELEGIBILIDAD DE REFERIDOS','A referral only becomes eligible after connecting and verifying a TON wallet.':'Un referido solo será elegible después de conectar y verificar una billetera TON.','Each TON wallet can verify only one account. Unverified referrals do not generate rewards.':'Cada billetera TON podrá verificar una sola cuenta. Los referidos sin verificar no generarán recompensas.','Wallet proof and duplicate-wallet checks will be enforced by the secure verification system.':'La prueba de propiedad de la billetera y la detección de billeteras duplicadas serán aplicadas por el sistema de verificación seguro.',
 
     'YOUR TON ACCOUNT':'TU CUENTA TON','YOUR':'TU','WALLET.':'BILLETERA.','TON WALLET':'BILLETERA TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Conecta tu billetera TON para verificar tus $ARNOLD y acceder a las funciones disponibles.','WALLET CONNECT COMING SOON':'CONEXIÓN DE BILLETERA PRÓXIMAMENTE','Minimum balance for withdrawals':'Saldo mínimo para retiros','Minimum withdrawal':'Retiro mínimo','One-time verification':'Verificación única','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'El pago de verificación y los retiros no estarán habilitados hasta implementar la validación de transacciones en la cadena.',
-    'OFFICIAL ARNOLD STORE':'TIENDA OFICIAL ARNOLD','THE':'EL','MARKET.':'MERCADO.','BUY $ARNOLD DIRECTLY':'COMPRA $ARNOLD DIRECTAMENTE','Official token listings, purchase amounts and prices will be displayed here.':'Aquí se mostrarán los listados oficiales del token, las cantidades de compra y los precios.','Official token · TON':'Token oficial · TON','NOT LISTED':'NO LISTADO','OFFICIAL MARKET COMING SOON':'MERCADO OFICIAL PRÓXIMAMENTE','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'El administrador publicará aquí las cantidades y los precios del token. Las compras se abrirán cuando el contrato de venta en TON esté desplegado y probado.',
+    'OFFICIAL ARNOLD STORE':'TIENDA OFICIAL ARNOLD','THE':'EL','BUY $ARNOLD DIRECTLY':'COMPRA $ARNOLD DIRECTAMENTE','Official token listings, purchase amounts and prices will be displayed here.':'Aquí se mostrarán los listados oficiales del token, las cantidades de compra y los precios.','Official token · TON':'Token oficial · TON','NOT LISTED':'NO LISTADO','OFFICIAL MARKET COMING SOON':'MERCADO OFICIAL PRÓXIMAMENTE','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'El administrador publicará aquí las cantidades y los precios del token. Las compras se abrirán cuando el contrato de venta en TON esté desplegado y probado.',
     'PEER-TO-PEER TRADING':'COMERCIO ENTRE USUARIOS','COMING SOON':'PRÓXIMAMENTE','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Intercambia $ARNOLD directamente con otros miembros de la comunidad. Los anuncios y las órdenes entre usuarios llegarán en la próxima fase.','P2P TRADING IS NOT ACTIVE':'EL COMERCIO P2P NO ESTÁ ACTIVO','EARLY BUILD · LIVE FEATURES DISABLED':'VERSIÓN INICIAL · FUNCIONES DESACTIVADAS','Select language':'Seleccionar idioma','MUSIC ON':'MÚSICA ACTIVADA','MUSIC OFF':'MÚSICA DESACTIVADA','CONNECT TON WALLET':'CONECTAR BILLETERA TON','DISCONNECT WALLET':'DESCONECTAR BILLETERA','LOADING WALLET CONNECT':'CARGANDO CONEXIÓN','CONNECTED ADDRESS':'DIRECCIÓN CONECTADA',
     'WALLET VERIFICATION':'VERIFICACIÓN DE BILLETERA','One-time payment':'Pago único','Verification fee':'Tarifa de verificación','Pay 0.10 GRAM from your connected wallet to complete the verification request.':'Paga 0.10 GRAM desde tu billetera conectada para completar la solicitud de verificación.','WAITING FOR WALLET':'ESPERANDO LA BILLETERA','PAY 0.10 GRAM':'PAGAR 0.10 GRAM','Payment submitted. Verification will be completed after on-chain confirmation.':'Pago enviado. La verificación se completará después de confirmar la transacción en la cadena.','Payment was cancelled in your wallet.':'Cancelaste el pago en tu billetera.','Payment could not be sent. Please reconnect and try again.':'No se pudo enviar el pago. Vuelve a conectar tu billetera e inténtalo de nuevo.','PAYMENT DESTINATION':'BILLETERA RECEPTORA',
     'OFFICIAL ARNOLD TOKEN SALE':'VENTA OFICIAL DEL TOKEN ARNOLD',
     'BUY $ARNOLD IN FOUR PHASES':'COMPRA $ARNOLD EN CUATRO FASES',
     'Four sale phases with automatic price progression after each phase is sold out.':'Cuatro fases de venta con aumento automático del precio al agotarse cada fase.',
-    'SALE PREPARATION':'VENTA EN PREPARACIÓN',
+    
     'NOT OPEN YET':'AÚN NO ABIERTA',
     'TOTAL SALE ALLOCATION':'ASIGNACIÓN TOTAL DE VENTA',
     'PHASES':'FASES',
-    'PHASE':'FASE',
+    
     'CURRENT CONFIGURATION':'CONFIGURACIÓN INICIAL',
-    'NEXT PHASE':'SIGUIENTE FASE',
-    'FINAL PHASE':'FASE FINAL',
+    
+    
     'AVAILABLE TOKENS':'TOKENS DISPONIBLES',
-    'ESTIMATED LISTING PRICE':'PRECIO DE LISTADO ESTIMADO',
+    
     'STON.fi':'STON.fi',
     'Estimated reference only. This is not a guaranteed listing or future market price.':'Referencia estimada únicamente. No garantiza el listado ni el precio futuro de mercado.',
     'The next phase will activate automatically only after all 50,000 tokens in the current phase have been sold and confirmed on-chain.':'La siguiente fase se activará automáticamente solo cuando los 50,000 tokens de la fase actual se hayan vendido y confirmado en la blockchain.',
@@ -272,147 +272,136 @@ const translations: Record<string, Record<string, string>> = {
   },
   id: {
     Mining:'Penambangan',Tasks:'Tugas',Referrals:'Referral',Wallet:'Dompet',Market:'Pasar',P2P:'P2P',
-    'THE DAILY GRIND':'TAMBANG HARIAN','MAKE YOUR':'BUAT ASETMU',HOLDINGS:'KEPEMILIKAN', 'WORK.':'BEKERJA.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Tambang $ARNOLD setiap 24 jam. Tetap aktif dan kumpulkan hadiah.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Penambangan belum aktif. Hadiah dan kelayakan dompet Anda akan diverifikasi dengan aman sebelum siklus pertama dimulai.',
-    'BASE REWARD':'HADIAH DASAR','Per completed 24-hour cycle':'Untuk setiap siklus 24 jam yang selesai','CYCLE':'SIKLUS','HOURS':'JAM','MINUTES':'MENIT','SECONDS':'DETIK','One manual cycle at a time':'Satu siklus manual setiap kali',
-    'MINING STATION':'STASIUN TAMBANG','MINING SESSION':'SESI PENAMBANGAN','NOT ACTIVE':'BELUM AKTIF','MINING WILL OPEN SOON':'PENAMBANGAN SEGERA DIBUKA','NOT STARTED':'BELUM DIMULAI','BASE CYCLE REWARD':'HADIAH DASAR SIKLUS','Initial reward before holding bonuses':'Hadiah awal sebelum bonus kepemilikan','MINING COMING SOON':'PENAMBANGAN SEGERA HADIR','Mining remains disabled until all security checks are completed.':'Penambangan tetap dinonaktifkan hingga semua pemeriksaan keamanan selesai.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Total suplai: 1.000.000 $ARNOLD · Alokasi penambangan: 500.000 $ARNOLD',
-    'EARN MORE $ARNOLD':'DAPATKAN LEBIH BANYAK $ARNOLD','DAILY':'TUGAS','TASKS.':'HARIAN.','REWARD TASKS':'TUGAS BERHADIAH','Complete activities to earn additional rewards.':'Selesaikan aktivitas untuk mendapatkan hadiah tambahan.','TASKS COMING SOON':'TUGAS SEGERA HADIR','Available tasks and their rewards will be published here.':'Tugas yang tersedia dan hadiahnya akan ditampilkan di sini.',
-    'GROW THE COMMUNITY':'KEMBANGKAN KOMUNITAS','INVITE.':'UNDANG.','EARN.':'HASILKAN.','5% LIFETIME REFERRAL REWARD':'HADIAH REFERAL 5% SEUMUR HIDUP','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Dapatkan 5% dari hadiah penambangan yang dihasilkan referal langsung Anda, sesuai cadangan referal.','YOUR REFERRALS':'REFERAL ANDA','PENDING REWARDS':'HADIAH TERTUNDA','Telegram account required':'Memerlukan akun Telegram','REFERRAL DASHBOARD SOON':'DASHBOARD REFERAL SEGERA HADIR','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Tautan undangan pribadi dan riwayat referal Anda akan muncul di sini setelah verifikasi Telegram terhubung.',
-    'YOUR TON ACCOUNT':'AKUN TON ANDA','YOUR':'DOMPET','WALLET.':'ANDA.','TON WALLET':'DOMPET TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Hubungkan dompet TON untuk memverifikasi kepemilikan $ARNOLD dan mengakses fitur yang tersedia.','WALLET CONNECT COMING SOON':'KONEKSI DOMPET SEGERA HADIR','Minimum balance for withdrawals':'Saldo minimum untuk penarikan','Minimum withdrawal':'Penarikan minimum','One-time verification':'Verifikasi satu kali','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Pembayaran verifikasi dan penarikan belum diaktifkan hingga validasi transaksi on-chain diterapkan.',
-    'OFFICIAL ARNOLD STORE':'TOKO RESMI ARNOLD','THE':'PASAR','MARKET.':'RESMI.','BUY $ARNOLD DIRECTLY':'BELI $ARNOLD LANGSUNG','Official token listings, purchase amounts and prices will be displayed here.':'Daftar token resmi, jumlah pembelian, dan harga akan ditampilkan di sini.','Official token · TON':'Token resmi · TON','NOT LISTED':'BELUM TERDAFTAR','OFFICIAL MARKET COMING SOON':'PASAR RESMI SEGERA HADIR','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'Administrator akan menerbitkan jumlah dan harga token di sini. Pembelian dibuka setelah kontrak penjualan TON diterapkan dan diuji.',
-    'PEER-TO-PEER TRADING':'PERDAGANGAN ANTAR PENGGUNA','COMING SOON':'SEGERA HADIR','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Perdagangkan $ARNOLD langsung dengan anggota komunitas lain. Daftar penawaran dan pesanan antar pengguna hadir pada tahap berikutnya.','P2P TRADING IS NOT ACTIVE':'PERDAGANGAN P2P BELUM AKTIF','EARLY BUILD · LIVE FEATURES DISABLED':'VERSI AWAL · FITUR DINONAKTIFKAN','Select language':'Pilih bahasa'
-  },
+    HOLDINGS:'KEPEMILIKAN', 
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   ru: {
     Mining:'Майнинг',Tasks:'Задания',Referrals:'Рефералы',Wallet:'Кошелёк',Market:'Маркет',P2P:'P2P',
-    'THE DAILY GRIND':'ЕЖЕДНЕВНЫЙ МАЙНИНГ','MAKE YOUR':'ПУСТЬ ВАШИ',HOLDINGS:'АКТИВЫ', 'WORK.':'РАБОТАЮТ.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Майните $ARNOLD каждые 24 часа. Будьте активны и копите награды.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Майнинг пока не активен. Ваши награды и право участия кошелька будут безопасно проверены до первого цикла.',
-    'BASE REWARD':'БАЗОВАЯ НАГРАДА','Per completed 24-hour cycle':'За каждый завершённый 24-часовой цикл','CYCLE':'ЦИКЛ','HOURS':'ЧАСЫ','MINUTES':'МИНУТЫ','SECONDS':'СЕКУНДЫ','One manual cycle at a time':'Только один ручной цикл за раз',
-    'MINING STATION':'СТАНЦИЯ МАЙНИНГА','MINING SESSION':'СЕАНС МАЙНИНГА','NOT ACTIVE':'НЕ АКТИВЕН','MINING WILL OPEN SOON':'МАЙНИНГ СКОРО ОТКРОЕТСЯ','NOT STARTED':'НЕ НАЧАТ','BASE CYCLE REWARD':'БАЗОВАЯ НАГРАДА ЦИКЛА','Initial reward before holding bonuses':'Начальная награда до бонусов за баланс','MINING COMING SOON':'МАЙНИНГ СКОРО','Mining remains disabled until all security checks are completed.':'Майнинг будет отключён до завершения всех проверок безопасности.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Общее предложение: 1 000 000 $ARNOLD · Резерв майнинга: 500 000 $ARNOLD',
-    'EARN MORE $ARNOLD':'ЗАРАБАТЫВАЙТЕ БОЛЬШЕ $ARNOLD','DAILY':'ЕЖЕДНЕВНЫЕ','TASKS.':'ЗАДАНИЯ.','REWARD TASKS':'ЗАДАНИЯ С НАГРАДАМИ','Complete activities to earn additional rewards.':'Выполняйте задания, чтобы получать дополнительные награды.','TASKS COMING SOON':'ЗАДАНИЯ СКОРО','Available tasks and their rewards will be published here.':'Доступные задания и награды будут опубликованы здесь.',
-    'GROW THE COMMUNITY':'РАЗВИВАЙТЕ СООБЩЕСТВО','INVITE.':'ПРИГЛАШАЙТЕ.','EARN.':'ЗАРАБАТЫВАЙТЕ.','5% LIFETIME REFERRAL REWARD':'5% ПОЖИЗНЕННОГО РЕФЕРАЛЬНОГО БОНУСА','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Получайте 5% от подходящих наград майнинга ваших прямых рефералов в пределах реферального резерва.','YOUR REFERRALS':'ВАШИ РЕФЕРАЛЫ','PENDING REWARDS':'ОЖИДАЮЩИЕ НАГРАДЫ','Telegram account required':'Требуется аккаунт Telegram','REFERRAL DASHBOARD SOON':'ПАНЕЛЬ РЕФЕРАЛОВ СКОРО','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Ваша персональная ссылка и история рефералов появятся после подключения проверки Telegram.',
-    'YOUR TON ACCOUNT':'ВАШ АККАУНТ TON','YOUR':'ВАШ','WALLET.':'КОШЕЛЁК.','TON WALLET':'КОШЕЛЁК TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Подключите кошелёк TON, чтобы подтвердить баланс $ARNOLD и получить доступ к функциям.','WALLET CONNECT COMING SOON':'ПОДКЛЮЧЕНИЕ КОШЕЛЬКА СКОРО','Minimum balance for withdrawals':'Минимальный баланс для вывода','Minimum withdrawal':'Минимальный вывод','One-time verification':'Одноразовая проверка','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Платёж проверки и вывод средств будут доступны после внедрения проверки транзакций в блокчейне.',
-    'OFFICIAL ARNOLD STORE':'ОФИЦИАЛЬНЫЙ МАГАЗИН ARNOLD','THE':'','MARKET.':'МАРКЕТ.','BUY $ARNOLD DIRECTLY':'КУПИТЬ $ARNOLD НАПРЯМУЮ','Official token listings, purchase amounts and prices will be displayed here.':'Здесь будут отображаться официальные предложения токена, объёмы покупки и цены.','Official token · TON':'Официальный токен · TON','NOT LISTED':'НЕ РАЗМЕЩЁН','OFFICIAL MARKET COMING SOON':'ОФИЦИАЛЬНЫЙ МАРКЕТ СКОРО','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'Администратор опубликует здесь количество токенов и цены. Покупки откроются после развёртывания и тестирования контракта продажи TON.',
-    'PEER-TO-PEER TRADING':'P2P-ТОРГОВЛЯ','COMING SOON':'СКОРО','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Торгуйте $ARNOLD напрямую с участниками сообщества. Объявления и P2P-заказы появятся на следующем этапе.','P2P TRADING IS NOT ACTIVE':'P2P-ТОРГОВЛЯ НЕ АКТИВНА','EARLY BUILD · LIVE FEATURES DISABLED':'РАННЯЯ ВЕРСИЯ · ФУНКЦИИ ОТКЛЮЧЕНЫ','Select language':'Выбрать язык'
-  },
+    HOLDINGS:'АКТИВЫ', 
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   ko: {
     Mining:'채굴',Tasks:'작업',Referrals:'추천',Wallet:'지갑',Market:'마켓',P2P:'P2P',
-    'THE DAILY GRIND':'매일 채굴','MAKE YOUR':'보유 자산을','HOLDINGS':'활용해','WORK.':'보상을 받으세요.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'24시간마다 $ARNOLD를 채굴하세요. 꾸준히 참여하고 보상을 모으세요.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'아직 채굴이 활성화되지 않았습니다. 첫 주기가 시작되기 전에 보상과 지갑 자격을 안전하게 확인합니다.',
-    'BASE REWARD':'기본 보상','Per completed 24-hour cycle':'24시간 주기 완료 시','CYCLE':'주기','HOURS':'시간','MINUTES':'분','SECONDS':'초','One manual cycle at a time':'한 번에 하나의 수동 주기',
-    'MINING STATION':'채굴 스테이션','MINING SESSION':'채굴 세션','NOT ACTIVE':'비활성','MINING WILL OPEN SOON':'채굴이 곧 시작됩니다','NOT STARTED':'시작 전','BASE CYCLE REWARD':'주기 기본 보상','Initial reward before holding bonuses':'보유량 보너스 적용 전 기본 보상','MINING COMING SOON':'채굴 준비 중','Mining remains disabled until all security checks are completed.':'모든 보안 검사가 완료될 때까지 채굴은 비활성화됩니다.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'총 공급량: 1,000,000 $ARNOLD · 채굴 할당량: 500,000 $ARNOLD',
-    'EARN MORE $ARNOLD':'$ARNOLD 더 받기','DAILY':'일일','TASKS.':'미션.','REWARD TASKS':'보상 미션','Complete activities to earn additional rewards.':'활동을 완료하고 추가 보상을 받으세요.','TASKS COMING SOON':'미션 준비 중','Available tasks and their rewards will be published here.':'이곳에 이용 가능한 미션과 보상이 표시됩니다.',
-    'GROW THE COMMUNITY':'커뮤니티 성장','INVITE.':'초대하고','EARN.':'보상받기.','5% LIFETIME REFERRAL REWARD':'평생 추천 보상 5%','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'추천한 사용자가 생성한 적격 채굴 보상의 5%를 추천 보유량 한도 내에서 받으세요.','YOUR REFERRALS':'내 추천','PENDING REWARDS':'대기 중인 보상','Telegram account required':'Telegram 계정 필요','REFERRAL DASHBOARD SOON':'추천 대시보드 준비 중','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Telegram 인증 연결 후 개인 초대 링크와 추천 내역이 표시됩니다.',
-    'YOUR TON ACCOUNT':'내 TON 계정','YOUR':'내','WALLET.':'지갑.','TON WALLET':'TON 지갑','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'TON 지갑을 연결하여 $ARNOLD 보유량을 확인하고 기능을 이용하세요.','WALLET CONNECT COMING SOON':'지갑 연결 준비 중','Minimum balance for withdrawals':'출금 최소 잔액','Minimum withdrawal':'최소 출금량','One-time verification':'최초 1회 인증','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'온체인 거래 검증이 구현될 때까지 인증 결제와 출금은 비활성화됩니다.',
-    'OFFICIAL ARNOLD STORE':'ARNOLD 공식 상점','THE':'공식','MARKET.':'마켓.','BUY $ARNOLD DIRECTLY':'$ARNOLD 바로 구매','Official token listings, purchase amounts and prices will be displayed here.':'공식 토큰 목록, 구매 수량 및 가격이 여기에 표시됩니다.','Official token · TON':'공식 토큰 · TON','NOT LISTED':'미등록','OFFICIAL MARKET COMING SOON':'공식 마켓 준비 중','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'관리자가 토큰 수량과 가격을 게시합니다. TON 판매 컨트랙트 배포와 테스트 후 구매가 열립니다.',
-    'PEER-TO-PEER TRADING':'개인 간 거래','COMING SOON':'출시 예정','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'커뮤니티 회원과 $ARNOLD를 직접 거래하세요. 사용자 등록과 P2P 주문은 다음 단계에서 제공됩니다.','P2P TRADING IS NOT ACTIVE':'P2P 거래 비활성','EARLY BUILD · LIVE FEATURES DISABLED':'초기 버전 · 기능 비활성화','Select language':'언어 선택'
-  },
+    'HOLDINGS':'활용해',
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   'zh-CN': {
     Mining:'挖矿',Tasks:'任务',Referrals:'推荐',Wallet:'钱包',Market:'市场',P2P:'点对点',
-    'THE DAILY GRIND':'每日挖矿','MAKE YOUR':'让你的','HOLDINGS':'持有资产','WORK.':'发挥价值。',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'每 24 小时挖取 $ARNOLD。保持活跃，累积奖励。',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'挖矿尚未开放。首个周期开始前，我们将安全验证您的奖励和钱包资格。',
-    'BASE REWARD':'基础奖励','Per completed 24-hour cycle':'每完成一个 24 小时周期','CYCLE':'周期','HOURS':'小时','MINUTES':'分钟','SECONDS':'秒','One manual cycle at a time':'每次手动进行一个周期',
-    'MINING STATION':'挖矿中心','MINING SESSION':'挖矿会话','NOT ACTIVE':'未启用','MINING WILL OPEN SOON':'挖矿即将开放','NOT STARTED':'尚未开始','BASE CYCLE REWARD':'周期基础奖励','Initial reward before holding bonuses':'持仓奖励加成前的初始奖励','MINING COMING SOON':'挖矿即将开放','Mining remains disabled until all security checks are completed.':'完成所有安全检查前，挖矿功能将保持关闭。','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'总供应量：1,000,000 $ARNOLD · 挖矿分配：500,000 $ARNOLD',
-    'EARN MORE $ARNOLD':'赚取更多 $ARNOLD','DAILY':'每日','TASKS.':'任务。','REWARD TASKS':'奖励任务','Complete activities to earn additional rewards.':'完成活动即可获得额外奖励。','TASKS COMING SOON':'任务即将推出','Available tasks and their rewards will be published here.':'可参与的任务及奖励将在此发布。',
-    'GROW THE COMMUNITY':'壮大社区','INVITE.':'邀请好友。','EARN.':'赚取奖励。','5% LIFETIME REFERRAL REWARD':'终身推荐奖励 5%','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'根据推荐储备，赚取直接推荐用户合格挖矿奖励的 5%。','YOUR REFERRALS':'我的推荐','PENDING REWARDS':'待领取奖励','Telegram account required':'需要 Telegram 账户','REFERRAL DASHBOARD SOON':'推荐面板即将推出','Your personal invite link and referral history will appear here after Telegram verification is connected.':'连接 Telegram 验证后，您的专属邀请链接和推荐记录将在此显示。',
-    'YOUR TON ACCOUNT':'您的 TON 账户','YOUR':'我的','WALLET.':'钱包。','TON WALLET':'TON 钱包','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'连接 TON 钱包以验证 $ARNOLD 持仓并使用相关功能。','WALLET CONNECT COMING SOON':'钱包连接即将推出','Minimum balance for withdrawals':'提现最低余额','Minimum withdrawal':'最低提现额','One-time verification':'一次性验证','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'链上交易验证功能完成前，验证付款和提现功能不会启用。',
-    'OFFICIAL ARNOLD STORE':'ARNOLD 官方商店','THE':'官方','MARKET.':'市场。','BUY $ARNOLD DIRECTLY':'直接购买 $ARNOLD','Official token listings, purchase amounts and prices will be displayed here.':'此处将显示官方代币列表、购买数量和价格。','Official token · TON':'官方代币 · TON','NOT LISTED':'尚未上架','OFFICIAL MARKET COMING SOON':'官方市场即将推出','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'管理员将在此发布代币数量和价格。TON 销售合约部署并测试后才会开放购买。',
-    'PEER-TO-PEER TRADING':'点对点交易','COMING SOON':'即将推出','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'与社区成员直接交易 $ARNOLD。用户挂单和点对点订单将在下一阶段推出。','P2P TRADING IS NOT ACTIVE':'点对点交易尚未启用','EARLY BUILD · LIVE FEATURES DISABLED':'早期版本 · 功能尚未启用','Select language':'选择语言'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   'zh-TW': {
     Mining:'挖礦',Tasks:'任務',Referrals:'推薦',Wallet:'錢包',Market:'市場',P2P:'點對點',
-    'THE DAILY GRIND':'每日挖礦','MAKE YOUR':'讓你的','HOLDINGS':'持有資產','WORK.':'發揮價值。',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'每 24 小時挖取 $ARNOLD。保持活躍，累積獎勵。',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'挖礦尚未開放。首個週期開始前，我們將安全驗證您的獎勵和錢包資格。',
-    'BASE REWARD':'基本獎勵','Per completed 24-hour cycle':'每完成一個 24 小時週期','CYCLE':'週期','HOURS':'小時','MINUTES':'分鐘','SECONDS':'秒','One manual cycle at a time':'每次手動進行一個週期',
-    'MINING STATION':'挖礦中心','MINING SESSION':'挖礦時段','NOT ACTIVE':'未啟用','MINING WILL OPEN SOON':'挖礦即將開放','NOT STARTED':'尚未開始','BASE CYCLE REWARD':'週期基本獎勵','Initial reward before holding bonuses':'持倉獎勵加成前的初始獎勵','MINING COMING SOON':'挖礦即將開放','Mining remains disabled until all security checks are completed.':'完成所有安全檢查前，挖礦功能將保持關閉。','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'總供應量：1,000,000 $ARNOLD · 挖礦分配：500,000 $ARNOLD',
-    'EARN MORE $ARNOLD':'賺取更多 $ARNOLD','DAILY':'每日','TASKS.':'任務。','REWARD TASKS':'獎勵任務','Complete activities to earn additional rewards.':'完成活動即可獲得額外獎勵。','TASKS COMING SOON':'任務即將推出','Available tasks and their rewards will be published here.':'可參與的任務及獎勵將在此發布。',
-    'GROW THE COMMUNITY':'壯大社群','INVITE.':'邀請好友。','EARN.':'賺取獎勵。','5% LIFETIME REFERRAL REWARD':'終身推薦獎勵 5%','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'依推薦儲備，賺取直接推薦用戶合格挖礦獎勵的 5%。','YOUR REFERRALS':'我的推薦','PENDING REWARDS':'待領取獎勵','Telegram account required':'需要 Telegram 帳戶','REFERRAL DASHBOARD SOON':'推薦面板即將推出','Your personal invite link and referral history will appear here after Telegram verification is connected.':'連接 Telegram 驗證後，您的專屬邀請連結和推薦紀錄將在此顯示。',
-    'YOUR TON ACCOUNT':'您的 TON 帳戶','YOUR':'我的','WALLET.':'錢包。','TON WALLET':'TON 錢包','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'連接 TON 錢包以驗證 $ARNOLD 持倉並使用相關功能。','WALLET CONNECT COMING SOON':'錢包連接即將推出','Minimum balance for withdrawals':'提領最低餘額','Minimum withdrawal':'最低提領額','One-time verification':'一次性驗證','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'鏈上交易驗證功能完成前，驗證付款和提領功能不會啟用。',
-    'OFFICIAL ARNOLD STORE':'ARNOLD 官方商店','THE':'官方','MARKET.':'市場。','BUY $ARNOLD DIRECTLY':'直接購買 $ARNOLD','Official token listings, purchase amounts and prices will be displayed here.':'此處將顯示官方代幣列表、購買數量和價格。','Official token · TON':'官方代幣 · TON','NOT LISTED':'尚未上架','OFFICIAL MARKET COMING SOON':'官方市場即將推出','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'管理員將在此發布代幣數量和價格。TON 銷售合約部署並測試後才會開放購買。',
-    'PEER-TO-PEER TRADING':'點對點交易','COMING SOON':'即將推出','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'與社群成員直接交易 $ARNOLD。用戶掛單和點對點訂單將在下一階段推出。','P2P TRADING IS NOT ACTIVE':'點對點交易尚未啟用','EARLY BUILD · LIVE FEATURES DISABLED':'早期版本 · 功能尚未啟用','Select language':'選擇語言'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   pt: {
     Mining:'Mineração',Tasks:'Tarefas',Referrals:'Indicações',Wallet:'Carteira',Market:'Mercado',P2P:'P2P',
-    'THE DAILY GRIND':'MINERAÇÃO DIÁRIA','MAKE YOUR':'FAÇA SEUS','HOLDINGS':'ATIVOS','WORK.':'TRABALHAREM.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Minere $ARNOLD a cada 24 horas. Mantenha-se ativo e acumule recompensas.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'A mineração ainda não está ativa. Suas recompensas e a elegibilidade da carteira serão verificadas com segurança antes do primeiro ciclo.',
-    'BASE REWARD':'RECOMPENSA BASE','Per completed 24-hour cycle':'Por ciclo de 24 horas concluído','CYCLE':'CICLO','HOURS':'HORAS','MINUTES':'MINUTOS','SECONDS':'SEGUNDOS','One manual cycle at a time':'Um ciclo manual por vez',
-    'MINING STATION':'ESTAÇÃO DE MINERAÇÃO','MINING SESSION':'SESSÃO DE MINERAÇÃO','NOT ACTIVE':'INATIVO','MINING WILL OPEN SOON':'MINERAÇÃO EM BREVE','NOT STARTED':'NÃO INICIADO','BASE CYCLE REWARD':'RECOMPENSA BASE DO CICLO','Initial reward before holding bonuses':'Recompensa inicial antes dos bônus por saldo','MINING COMING SOON':'MINERAÇÃO EM BREVE','Mining remains disabled until all security checks are completed.':'A mineração continuará desativada até que todas as verificações de segurança sejam concluídas.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Oferta total: 1.000.000 $ARNOLD · Alocação para mineração: 500.000 $ARNOLD',
-    'EARN MORE $ARNOLD':'GANHE MAIS $ARNOLD','DAILY':'TAREFAS','TASKS.':'DIÁRIAS.','REWARD TASKS':'TAREFAS COM RECOMPENSA','Complete activities to earn additional rewards.':'Conclua atividades para ganhar recompensas adicionais.','TASKS COMING SOON':'TAREFAS EM BREVE','Available tasks and their rewards will be published here.':'As tarefas disponíveis e suas recompensas serão publicadas aqui.',
-    'GROW THE COMMUNITY':'EXPANDA A COMUNIDADE','INVITE.':'CONVIDE.','EARN.':'GANHE.','5% LIFETIME REFERRAL REWARD':'5% DE RECOMPENSA VITALÍCIA POR INDICAÇÃO','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Ganhe 5% das recompensas de mineração elegíveis geradas por suas indicações diretas, sujeito à reserva de indicações.','YOUR REFERRALS':'SUAS INDICAÇÕES','PENDING REWARDS':'RECOMPENSAS PENDENTES','Telegram account required':'Conta do Telegram necessária','REFERRAL DASHBOARD SOON':'PAINEL DE INDICAÇÕES EM BREVE','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Seu link pessoal de convite e histórico de indicações aparecerão aqui após a conexão da verificação do Telegram.',
-    'YOUR TON ACCOUNT':'SUA CONTA TON','YOUR':'SUA','WALLET.':'CARTEIRA.','TON WALLET':'CARTEIRA TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Conecte sua carteira TON para verificar seus $ARNOLD e acessar os recursos disponíveis.','WALLET CONNECT COMING SOON':'CONEXÃO DA CARTEIRA EM BREVE','Minimum balance for withdrawals':'Saldo mínimo para saques','Minimum withdrawal':'Saque mínimo','One-time verification':'Verificação única','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'O pagamento de verificação e os saques não serão habilitados até que a validação de transações on-chain seja implementada.',
-    'OFFICIAL ARNOLD STORE':'LOJA OFICIAL ARNOLD','THE':'O','MARKET.':'MERCADO.','BUY $ARNOLD DIRECTLY':'COMPRE $ARNOLD DIRETAMENTE','Official token listings, purchase amounts and prices will be displayed here.':'As listagens oficiais do token, quantidades de compra e preços serão exibidos aqui.','Official token · TON':'Token oficial · TON','NOT LISTED':'NÃO LISTADO','OFFICIAL MARKET COMING SOON':'MERCADO OFICIAL EM BREVE','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'O administrador publicará aqui as quantidades e os preços do token. As compras serão abertas após a implantação e os testes do contrato de venda TON.',
-    'PEER-TO-PEER TRADING':'NEGOCIAÇÃO ENTRE USUÁRIOS','COMING SOON':'EM BREVE','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Negocie $ARNOLD diretamente com outros membros da comunidade. Anúncios e ordens P2P chegarão na próxima fase.','P2P TRADING IS NOT ACTIVE':'NEGOCIAÇÃO P2P INATIVA','EARLY BUILD · LIVE FEATURES DISABLED':'VERSÃO INICIAL · RECURSOS DESATIVADOS','Select language':'Selecionar idioma'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   fr: {
     Mining:'Minage',Tasks:'Tâches',Referrals:'Parrainage',Wallet:'Portefeuille',Market:'Marché',P2P:'P2P',
-    'THE DAILY GRIND':'MINAGE QUOTIDIEN','MAKE YOUR':'FAITES TRAVAILLER','HOLDINGS':'VOS ACTIFS','WORK.':'POUR VOUS.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Minez $ARNOLD toutes les 24 heures. Restez actif et accumulez des récompenses.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Le minage n’est pas encore actif. Vos récompenses et l’éligibilité de votre portefeuille seront vérifiées en toute sécurité avant le premier cycle.',
-    'BASE REWARD':'RÉCOMPENSE DE BASE','Per completed 24-hour cycle':'Par cycle de 24 heures terminé','CYCLE':'CYCLE','HOURS':'HEURES','MINUTES':'MINUTES','SECONDS':'SECONDES','One manual cycle at a time':'Un seul cycle manuel à la fois',
-    'MINING STATION':'STATION DE MINAGE','MINING SESSION':'SESSION DE MINAGE','NOT ACTIVE':'INACTIF','MINING WILL OPEN SOON':'LE MINAGE OUVRIRA BIENTÔT','NOT STARTED':'NON DÉMARRÉ','BASE CYCLE REWARD':'RÉCOMPENSE DE BASE DU CYCLE','Initial reward before holding bonuses':'Récompense initiale avant les bonus de détention','MINING COMING SOON':'MINAGE BIENTÔT DISPONIBLE','Mining remains disabled until all security checks are completed.':'Le minage restera désactivé jusqu’à la fin de toutes les vérifications de sécurité.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Offre totale : 1 000 000 $ARNOLD · Allocation minage : 500 000 $ARNOLD',
-    'EARN MORE $ARNOLD':'GAGNEZ PLUS DE $ARNOLD','DAILY':'TÂCHES','TASKS.':'QUOTIDIENNES.','REWARD TASKS':'TÂCHES RÉMUNÉRÉES','Complete activities to earn additional rewards.':'Effectuez des activités pour gagner des récompenses supplémentaires.','TASKS COMING SOON':'TÂCHES BIENTÔT DISPONIBLES','Available tasks and their rewards will be published here.':'Les tâches disponibles et leurs récompenses seront publiées ici.',
-    'GROW THE COMMUNITY':'DÉVELOPPEZ LA COMMUNAUTÉ','INVITE.':'INVITEZ.','EARN.':'GAGNEZ.','5% LIFETIME REFERRAL REWARD':'5 % DE RÉCOMPENSE À VIE PAR PARRAINAGE','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Gagnez 5 % des récompenses de minage éligibles générées par vos filleuls directs, dans la limite de la réserve de parrainage.','YOUR REFERRALS':'VOS FILLEULS','PENDING REWARDS':'RÉCOMPENSES EN ATTENTE','Telegram account required':'Compte Telegram requis','REFERRAL DASHBOARD SOON':'TABLEAU DE PARRAINAGE BIENTÔT','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Votre lien d’invitation et votre historique de parrainage apparaîtront ici après la connexion de la vérification Telegram.',
-    'YOUR TON ACCOUNT':'VOTRE COMPTE TON','YOUR':'VOTRE','WALLET.':'PORTEFEUILLE.','TON WALLET':'PORTEFEUILLE TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Connectez votre portefeuille TON pour vérifier vos $ARNOLD et accéder aux fonctionnalités disponibles.','WALLET CONNECT COMING SOON':'CONNEXION DU PORTEFEUILLE BIENTÔT','Minimum balance for withdrawals':'Solde minimum pour les retraits','Minimum withdrawal':'Retrait minimum','One-time verification':'Vérification unique','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Le paiement de vérification et les retraits seront activés après la mise en place de la validation des transactions sur la chaîne.',
-    'OFFICIAL ARNOLD STORE':'BOUTIQUE OFFICIELLE ARNOLD','THE':'LE','MARKET.':'MARCHÉ.','BUY $ARNOLD DIRECTLY':'ACHETER $ARNOLD DIRECTEMENT','Official token listings, purchase amounts and prices will be displayed here.':'Les annonces officielles du jeton, les quantités d’achat et les prix seront affichés ici.','Official token · TON':'Jeton officiel · TON','NOT LISTED':'NON RÉPERTORIÉ','OFFICIAL MARKET COMING SOON':'MARCHÉ OFFICIEL BIENTÔT','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'L’administrateur publiera ici les quantités et les prix du jeton. Les achats ouvriront après le déploiement et les tests du contrat de vente TON.',
-    'PEER-TO-PEER TRADING':'ÉCHANGE ENTRE PARTICULIERS','COMING SOON':'BIENTÔT','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Échangez $ARNOLD directement avec les membres de la communauté. Les annonces et les ordres P2P arriveront lors de la prochaine phase.','P2P TRADING IS NOT ACTIVE':'LE TRADING P2P EST INACTIF','EARLY BUILD · LIVE FEATURES DISABLED':'VERSION INITIALE · FONCTIONS DÉSACTIVÉES','Select language':'Choisir la langue'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   de: {
     Mining:'Mining',Tasks:'Aufgaben',Referrals:'Empfehlungen',Wallet:'Wallet',Market:'Markt',P2P:'P2P',
-    'THE DAILY GRIND':'TÄGLICHES MINING','MAKE YOUR':'LASS DEINE','HOLDINGS':'BESTÄNDE','WORK.':'ARBEITEN.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Schürfe alle 24 Stunden $ARNOLD. Bleib aktiv und sammle Belohnungen.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Mining ist noch nicht aktiv. Deine Belohnungen und Wallet-Berechtigung werden vor dem ersten Zyklus sicher geprüft.',
-    'BASE REWARD':'GRUNDBELOHNUNG','Per completed 24-hour cycle':'Pro abgeschlossenem 24-Stunden-Zyklus','CYCLE':'ZYKLUS','HOURS':'STUNDEN','MINUTES':'MINUTEN','SECONDS':'SEKUNDEN','One manual cycle at a time':'Immer nur ein manueller Zyklus',
-    'MINING STATION':'MINING-STATION','MINING SESSION':'MINING-SITZUNG','NOT ACTIVE':'NICHT AKTIV','MINING WILL OPEN SOON':'MINING STARTET BALD','NOT STARTED':'NICHT GESTARTET','BASE CYCLE REWARD':'GRUNDBELOHNUNG PRO ZYKLUS','Initial reward before holding bonuses':'Anfangsbelohnung vor Bestandsboni','MINING COMING SOON':'MINING FOLGT BALD','Mining remains disabled until all security checks are completed.':'Mining bleibt deaktiviert, bis alle Sicherheitsprüfungen abgeschlossen sind.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Gesamtangebot: 1.000.000 $ARNOLD · Mining-Anteil: 500.000 $ARNOLD',
-    'EARN MORE $ARNOLD':'MEHR $ARNOLD VERDIENEN','DAILY':'TÄGLICHE','TASKS.':'AUFGABEN.','REWARD TASKS':'BELOHNTE AUFGABEN','Complete activities to earn additional rewards.':'Erledige Aktivitäten und erhalte zusätzliche Belohnungen.','TASKS COMING SOON':'AUFGABEN FOLGEN BALD','Available tasks and their rewards will be published here.':'Verfügbare Aufgaben und Belohnungen werden hier veröffentlicht.',
-    'GROW THE COMMUNITY':'BAUE DIE COMMUNITY AUS','INVITE.':'EINLADEN.','EARN.':'VERDIENEN.','5% LIFETIME REFERRAL REWARD':'5 % LEBENSLANGE EMPFEHLUNGSBELOHNUNG','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Erhalte 5 % der berechtigten Mining-Belohnungen deiner direkten Empfehlungen, begrenzt durch die Empfehlungsreserve.','YOUR REFERRALS':'DEINE EMPFEHLUNGEN','PENDING REWARDS':'AUSSTEHENDE BELOHNUNGEN','Telegram account required':'Telegram-Konto erforderlich','REFERRAL DASHBOARD SOON':'EMPFEHLUNGSÜBERSICHT FOLGT BALD','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Dein persönlicher Einladungslink und Verlauf erscheinen hier, sobald die Telegram-Verifizierung verbunden ist.',
-    'YOUR TON ACCOUNT':'DEIN TON-KONTO','YOUR':'DEINE','WALLET.':'WALLET.','TON WALLET':'TON-WALLET','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Verbinde deine TON-Wallet, um deine $ARNOLD-Bestände zu prüfen und Funktionen freizuschalten.','WALLET CONNECT COMING SOON':'WALLET-VERBINDUNG FOLGT BALD','Minimum balance for withdrawals':'Mindestguthaben für Auszahlungen','Minimum withdrawal':'Mindestauszahlung','One-time verification':'Einmalige Verifizierung','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Verifizierungszahlung und Auszahlungen werden erst nach Implementierung der On-Chain-Transaktionsprüfung aktiviert.',
-    'OFFICIAL ARNOLD STORE':'OFFIZIELLER ARNOLD-SHOP','THE':'DER','MARKET.':'MARKT.','BUY $ARNOLD DIRECTLY':'$ARNOLD DIREKT KAUFEN','Official token listings, purchase amounts and prices will be displayed here.':'Offizielle Token-Angebote, Kaufmengen und Preise werden hier angezeigt.','Official token · TON':'Offizieller Token · TON','NOT LISTED':'NICHT GELISTET','OFFICIAL MARKET COMING SOON':'OFFIZIELLER MARKT FOLGT BALD','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'Der Administrator veröffentlicht hier Token-Mengen und Preise. Käufe starten erst nach Bereitstellung und Test des TON-Verkaufsvertrags.',
-    'PEER-TO-PEER TRADING':'PEER-TO-PEER-HANDEL','COMING SOON':'DEMNÄCHST','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Handle $ARNOLD direkt mit anderen Community-Mitgliedern. Angebote und P2P-Aufträge folgen in der nächsten Phase.','P2P TRADING IS NOT ACTIVE':'P2P-HANDEL IST NICHT AKTIV','EARLY BUILD · LIVE FEATURES DISABLED':'FRÜHE VERSION · FUNKTIONEN DEAKTIVIERT','Select language':'Sprache auswählen'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   tr: {
     Mining:'Madencilik',Tasks:'Görevler',Referrals:'Referanslar',Wallet:'Cüzdan',Market:'Pazar',P2P:'P2P',
-    'THE DAILY GRIND':'GÜNLÜK MADENCİLİK','MAKE YOUR':'VARLIKLARINIZI','HOLDINGS':'ÇALIŞTIRIN','WORK.':'ÇALIŞSIN.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Her 24 saatte bir $ARNOLD kazın. Aktif kalın, ödülleri biriktirin.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Madencilik henüz etkin değil. İlk döngüden önce ödülleriniz ve cüzdan uygunluğunuz güvenli şekilde doğrulanacaktır.',
-    'BASE REWARD':'TEMEL ÖDÜL','Per completed 24-hour cycle':'Tamamlanan her 24 saatlik döngü için','CYCLE':'DÖNGÜ','HOURS':'SAAT','MINUTES':'DAKİKA','SECONDS':'SANİYE','One manual cycle at a time':'Her seferinde bir manuel döngü',
-    'MINING STATION':'MADENCİLİK İSTASYONU','MINING SESSION':'MADENCİLİK OTURUMU','NOT ACTIVE':'ETKİN DEĞİL','MINING WILL OPEN SOON':'MADENCİLİK YAKINDA AÇILACAK','NOT STARTED':'BAŞLAMADI','BASE CYCLE REWARD':'TEMEL DÖNGÜ ÖDÜLÜ','Initial reward before holding bonuses':'Bakiye bonuslarından önceki başlangıç ödülü','MINING COMING SOON':'MADENCİLİK YAKINDA','Mining remains disabled until all security checks are completed.':'Tüm güvenlik kontrolleri tamamlanana kadar madencilik devre dışı kalacaktır.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Toplam arz: 1.000.000 $ARNOLD · Madencilik payı: 500.000 $ARNOLD',
-    'EARN MORE $ARNOLD':'DAHA FAZLA $ARNOLD KAZAN','DAILY':'GÜNLÜK','TASKS.':'GÖREVLER.','REWARD TASKS':'ÖDÜLLÜ GÖREVLER','Complete activities to earn additional rewards.':'Ek ödüller kazanmak için etkinlikleri tamamlayın.','TASKS COMING SOON':'GÖREVLER YAKINDA','Available tasks and their rewards will be published here.':'Mevcut görevler ve ödülleri burada yayınlanacaktır.',
-    'GROW THE COMMUNITY':'TOPLULUĞU BÜYÜT','INVITE.':'DAVET ET.','EARN.':'KAZAN.','5% LIFETIME REFERRAL REWARD':'ÖMÜR BOYU %5 REFERANS ÖDÜLÜ','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Referans rezervine bağlı olarak doğrudan davetlerinizin uygun madencilik ödüllerinin %5’ini kazanın.','YOUR REFERRALS':'REFERANSLARINIZ','PENDING REWARDS':'BEKLEYEN ÖDÜLLER','Telegram account required':'Telegram hesabı gerekli','REFERRAL DASHBOARD SOON':'REFERANS PANELİ YAKINDA','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Telegram doğrulaması bağlandığında kişisel davet bağlantınız ve geçmişiniz burada görünecektir.',
-    'YOUR TON ACCOUNT':'TON HESABINIZ','YOUR':'SİZİN','WALLET.':'CÜZDANINIZ.','TON WALLET':'TON CÜZDANI','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'$ARNOLD bakiyenizi doğrulamak ve uygun özelliklere erişmek için TON cüzdanınızı bağlayın.','WALLET CONNECT COMING SOON':'CÜZDAN BAĞLANTISI YAKINDA','Minimum balance for withdrawals':'Çekim için minimum bakiye','Minimum withdrawal':'Minimum çekim','One-time verification':'Tek seferlik doğrulama','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Zincir üstü işlem doğrulaması uygulanana kadar doğrulama ödemesi ve çekimler etkin olmayacaktır.',
-    'OFFICIAL ARNOLD STORE':'RESMİ ARNOLD MAĞAZASI','THE':'RESMİ','MARKET.':'PAZAR.','BUY $ARNOLD DIRECTLY':'$ARNOLD DOĞRUDAN SATIN AL','Official token listings, purchase amounts and prices will be displayed here.':'Resmî token listeleri, satın alma miktarları ve fiyatlar burada gösterilecektir.','Official token · TON':'Resmî token · TON','NOT LISTED':'LİSTELENMEDİ','OFFICIAL MARKET COMING SOON':'RESMİ PAZAR YAKINDA','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'Yönetici token miktarlarını ve fiyatlarını burada yayınlayacaktır. Satışlar TON sözleşmesi dağıtılıp test edildikten sonra açılacaktır.',
-    'PEER-TO-PEER TRADING':'KULLANICILAR ARASI TİCARET','COMING SOON':'YAKINDA','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'$ARNOLD’u diğer topluluk üyeleriyle doğrudan takas edin. İlanlar ve P2P emirleri sonraki aşamada gelecek.','P2P TRADING IS NOT ACTIVE':'P2P TİCARETİ ETKİN DEĞİL','EARLY BUILD · LIVE FEATURES DISABLED':'İLK SÜRÜM · ÖZELLİKLER DEVRE DIŞI','Select language':'Dil seçin'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   vi: {
     Mining:'Đào coin',Tasks:'Nhiệm vụ',Referrals:'Giới thiệu',Wallet:'Ví',Market:'Thị trường',P2P:'P2P',
-    'THE DAILY GRIND':'ĐÀO COIN HẰNG NGÀY','MAKE YOUR':'HÃY ĐỂ TÀI SẢN','HOLDINGS':'CỦA BẠN','WORK.':'SINH LỜI.',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'Đào $ARNOLD mỗi 24 giờ. Duy trì hoạt động và tích lũy phần thưởng.',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'Tính năng đào coin chưa hoạt động. Phần thưởng và điều kiện ví sẽ được xác minh an toàn trước chu kỳ đầu tiên.',
-    'BASE REWARD':'PHẦN THƯỞNG CƠ BẢN','Per completed 24-hour cycle':'Cho mỗi chu kỳ 24 giờ hoàn tất','CYCLE':'CHU KỲ','HOURS':'GIỜ','MINUTES':'PHÚT','SECONDS':'GIÂY','One manual cycle at a time':'Mỗi lần chỉ một chu kỳ thủ công',
-    'MINING STATION':'TRẠM ĐÀO COIN','MINING SESSION':'PHIÊN ĐÀO COIN','NOT ACTIVE':'CHƯA HOẠT ĐỘNG','MINING WILL OPEN SOON':'SẮP MỞ ĐÀO COIN','NOT STARTED':'CHƯA BẮT ĐẦU','BASE CYCLE REWARD':'PHẦN THƯỞNG CƠ BẢN MỖI CHU KỲ','Initial reward before holding bonuses':'Phần thưởng ban đầu trước thưởng theo số dư','MINING COMING SOON':'SẮP MỞ ĐÀO COIN','Mining remains disabled until all security checks are completed.':'Tính năng đào coin vẫn bị tắt cho đến khi hoàn tất mọi kiểm tra bảo mật.','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'Tổng cung: 1.000.000 $ARNOLD · Phân bổ đào coin: 500.000 $ARNOLD',
-    'EARN MORE $ARNOLD':'KIẾM THÊM $ARNOLD','DAILY':'NHIỆM VỤ','TASKS.':'HẰNG NGÀY.','REWARD TASKS':'NHIỆM VỤ CÓ THƯỞNG','Complete activities to earn additional rewards.':'Hoàn thành hoạt động để nhận thêm phần thưởng.','TASKS COMING SOON':'NHIỆM VỤ SẮP RA MẮT','Available tasks and their rewards will be published here.':'Các nhiệm vụ và phần thưởng sẽ được đăng tại đây.',
-    'GROW THE COMMUNITY':'PHÁT TRIỂN CỘNG ĐỒNG','INVITE.':'MỜI BẠN.','EARN.':'NHẬN THƯỞNG.','5% LIFETIME REFERRAL REWARD':'THƯỞNG GIỚI THIỆU 5% TRỌN ĐỜI','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'Nhận 5% phần thưởng đào coin đủ điều kiện từ người bạn giới thiệu trực tiếp, tùy quỹ giới thiệu.','YOUR REFERRALS':'LƯỢT GIỚI THIỆU CỦA BẠN','PENDING REWARDS':'PHẦN THƯỞNG ĐANG CHỜ','Telegram account required':'Cần có tài khoản Telegram','REFERRAL DASHBOARD SOON':'BẢNG ĐIỀU KHIỂN GIỚI THIỆU SẮP RA MẮT','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Liên kết mời và lịch sử giới thiệu sẽ xuất hiện sau khi kết nối xác minh Telegram.',
-    'YOUR TON ACCOUNT':'TÀI KHOẢN TON CỦA BẠN','YOUR':'VÍ','WALLET.':'CỦA BẠN.','TON WALLET':'VÍ TON','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'Kết nối ví TON để xác minh số dư $ARNOLD và truy cập các tính năng đủ điều kiện.','WALLET CONNECT COMING SOON':'SẮP KẾT NỐI VÍ','Minimum balance for withdrawals':'Số dư tối thiểu để rút','Minimum withdrawal':'Mức rút tối thiểu','One-time verification':'Xác minh một lần','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'Thanh toán xác minh và rút tiền chưa được bật cho đến khi triển khai xác thực giao dịch on-chain.',
-    'OFFICIAL ARNOLD STORE':'CỬA HÀNG ARNOLD CHÍNH THỨC','THE':'THỊ','MARKET.':'TRƯỜNG.','BUY $ARNOLD DIRECTLY':'MUA $ARNOLD TRỰC TIẾP','Official token listings, purchase amounts and prices will be displayed here.':'Danh sách token chính thức, số lượng mua và giá sẽ hiển thị tại đây.','Official token · TON':'Token chính thức · TON','NOT LISTED':'CHƯA NIÊM YẾT','OFFICIAL MARKET COMING SOON':'CHỢ CHÍNH THỨC SẮP RA MẮT','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'Quản trị viên sẽ công bố số lượng và giá token tại đây. Mua bán chỉ mở sau khi hợp đồng bán TON được triển khai và kiểm thử.',
-    'PEER-TO-PEER TRADING':'GIAO DỊCH NGANG HÀNG','COMING SOON':'SẮP RA MẮT','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'Giao dịch $ARNOLD trực tiếp với thành viên cộng đồng. Tin đăng và lệnh P2P sẽ có trong giai đoạn tiếp theo.','P2P TRADING IS NOT ACTIVE':'GIAO DỊCH P2P CHƯA HOẠT ĐỘNG','EARLY BUILD · LIVE FEATURES DISABLED':'BẢN ĐẦU · TÍNH NĂNG ĐÃ TẮT','Select language':'Chọn ngôn ngữ'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   hi: {
     Mining:'माइनिंग',Tasks:'कार्य',Referrals:'रेफ़रल',Wallet:'वॉलेट',Market:'बाज़ार',P2P:'पी2पी',
-    'THE DAILY GRIND':'दैनिक माइनिंग','MAKE YOUR':'अपनी होल्डिंग्स को','HOLDINGS':'काम पर लगाएँ','WORK.':'और कमाएँ।',
-    'Mine $ARNOLD every 24 hours. Stay active, stack rewards.':'हर 24 घंटे में $ARNOLD माइन करें। सक्रिय रहें और इनाम जमा करें।',
-    'Mining is not active yet. Your rewards and wallet eligibility will be verified securely before the first cycle begins.':'माइनिंग अभी सक्रिय नहीं है। पहले चक्र से पहले आपके इनाम और वॉलेट की पात्रता सुरक्षित रूप से सत्यापित की जाएगी।',
-    'BASE REWARD':'मूल इनाम','Per completed 24-hour cycle':'हर पूरे 24 घंटे के चक्र पर','CYCLE':'चक्र','HOURS':'घंटे','MINUTES':'मिनट','SECONDS':'सेकंड','One manual cycle at a time':'एक बार में एक मैन्युअल चक्र',
-    'MINING STATION':'माइनिंग स्टेशन','MINING SESSION':'माइनिंग सत्र','NOT ACTIVE':'सक्रिय नहीं','MINING WILL OPEN SOON':'माइनिंग जल्द शुरू होगी','NOT STARTED':'शुरू नहीं हुआ','BASE CYCLE REWARD':'चक्र का मूल इनाम','Initial reward before holding bonuses':'होल्डिंग बोनस से पहले शुरुआती इनाम','MINING COMING SOON':'माइनिंग जल्द आ रही है','Mining remains disabled until all security checks are completed.':'सभी सुरक्षा जाँच पूरी होने तक माइनिंग बंद रहेगी।','Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD':'कुल सप्लाई: 1,000,000 $ARNOLD · माइनिंग आवंटन: 500,000 $ARNOLD',
-    'EARN MORE $ARNOLD':'अधिक $ARNOLD कमाएँ','DAILY':'दैनिक','TASKS.':'कार्य।','REWARD TASKS':'इनाम वाले कार्य','Complete activities to earn additional rewards.':'अतिरिक्त इनाम पाने के लिए गतिविधियाँ पूरी करें।','TASKS COMING SOON':'कार्य जल्द आ रहे हैं','Available tasks and their rewards will be published here.':'उपलब्ध कार्य और उनके इनाम यहाँ प्रकाशित होंगे।',
-    'GROW THE COMMUNITY':'समुदाय बढ़ाएँ','INVITE.':'आमंत्रित करें।','EARN.':'कमाएँ।','5% LIFETIME REFERRAL REWARD':'जीवनभर 5% रेफ़रल इनाम','Earn 5% of eligible mining rewards generated by your direct referrals, subject to the referral reserve.':'रेफ़रल रिज़र्व के अधीन, अपने सीधे रेफ़रल से मिलने वाले पात्र माइनिंग इनाम का 5% पाएँ।','YOUR REFERRALS':'आपके रेफ़रल','PENDING REWARDS':'लंबित इनाम','Telegram account required':'Telegram खाता आवश्यक','REFERRAL DASHBOARD SOON':'रेफ़रल डैशबोर्ड जल्द आएगा','Your personal invite link and referral history will appear here after Telegram verification is connected.':'Telegram सत्यापन जुड़ने के बाद आपका व्यक्तिगत आमंत्रण लिंक और रेफ़रल इतिहास यहाँ दिखेगा।',
-    'YOUR TON ACCOUNT':'आपका TON खाता','YOUR':'आपका','WALLET.':'वॉलेट।','TON WALLET':'TON वॉलेट','Connect your TON wallet to verify $ARNOLD holdings and access eligible features.':'$ARNOLD होल्डिंग सत्यापित करने और सुविधाओं का उपयोग करने के लिए TON वॉलेट जोड़ें।','WALLET CONNECT COMING SOON':'वॉलेट कनेक्शन जल्द आएगा','Minimum balance for withdrawals':'निकासी के लिए न्यूनतम बैलेंस','Minimum withdrawal':'न्यूनतम निकासी','One-time verification':'एक बार का सत्यापन','The verification payment and withdrawals are not enabled until on-chain transaction validation is implemented.':'ऑन-चेन लेनदेन सत्यापन लागू होने तक सत्यापन भुगतान और निकासी सक्षम नहीं होंगी।',
-    'OFFICIAL ARNOLD STORE':'आधिकारिक ARNOLD स्टोर','THE':'बाज़ार','MARKET.':'आधिकारिक।','BUY $ARNOLD DIRECTLY':'सीधे $ARNOLD खरीदें','Official token listings, purchase amounts and prices will be displayed here.':'आधिकारिक टोकन सूची, खरीद मात्रा और कीमतें यहाँ दिखाई जाएँगी।','Official token · TON':'आधिकारिक टोकन · TON','NOT LISTED':'सूचीबद्ध नहीं','OFFICIAL MARKET COMING SOON':'आधिकारिक बाज़ार जल्द आएगा','The administrator will publish token quantities and prices here. Purchases will open only after the TON sale contract is deployed and tested.':'प्रशासक यहाँ टोकन मात्रा और कीमतें प्रकाशित करेगा। TON बिक्री अनुबंध तैनात और परीक्षण होने के बाद ही खरीद शुरू होगी।',
-    'PEER-TO-PEER TRADING':'पीयर-टू-पीयर ट्रेडिंग','COMING SOON':'जल्द आ रहा है','Trade $ARNOLD directly with other community members. User listings and peer-to-peer orders will arrive in the next phase.':'समुदाय के अन्य सदस्यों के साथ सीधे $ARNOLD ट्रेड करें। लिस्टिंग और P2P ऑर्डर अगले चरण में आएँगे।','P2P TRADING IS NOT ACTIVE':'P2P ट्रेडिंग सक्रिय नहीं है','EARLY BUILD · LIVE FEATURES DISABLED':'प्रारंभिक संस्करण · सुविधाएँ बंद हैं','Select language':'भाषा चुनें'
-  },
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    },
   ar: {
     Mining:'التعدين',Tasks:'المهام',Referrals:'الإحالات',Wallet:'المحفظة',Market:'السوق',P2P:'تداول مباشر',
     'THE DAILY GRIND':'التعدين اليومي','MAKE YOUR':'اجعل أصولك','HOLDINGS':'المحتفظ بها','WORK.':'تعمل لصالحك.',
