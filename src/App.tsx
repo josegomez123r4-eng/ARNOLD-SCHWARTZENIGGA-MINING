@@ -341,6 +341,8 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const startParam = WebApp.initDataUnsafe?.start_param
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState('')
+  const [sharing, setSharing] = useState(false)
+  const [shareError, setShareError] = useState('')
   const [stats, setStats] = useState({ total: 0, eligible: 0, ineligible: 0 })
   const [referrals, setReferrals] = useState<Array<{ telegram_user_id: string; name: string; eligible: boolean; status: string; verified_at: string | null }>>([])
   const [loading, setLoading] = useState(false)
@@ -349,12 +351,11 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const [claiming, setClaiming] = useState(false)
   const [claimMessage, setClaimMessage] = useState('')
   const [claimError, setClaimError] = useState('')
-  const inviteUrl = telegramId
-    ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent('ref_' + String(telegramId))
+  const referralCode = telegramId ? 'ref_' + String(telegramId) : ''
+  const inviteUrl = referralCode
+    ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent(referralCode)
     : ''
   const shareUrl = inviteUrl
-    ? 'https://t.me/share/url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent('Join ARNOLD and start earning $ARNOLD.')
-    : ''
   useEffect(() => {
     const initData = WebApp.initData
     if (!initData || !telegramId) return
@@ -440,6 +441,37 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       setClaimError(e instanceof Error ? e.message : t('No se pudo registrar la solicitud.'))
     } finally { setClaiming(false) }
   }
+  const sendInvite = async () => {
+    if (!shareUrl || sharing) return
+    setSharing(true)
+    setShareError('')
+    try {
+      if (!WebApp.initData) throw new Error(t('Abre ARNOLD desde Telegram para compartir tu invitación.'))
+      const endpoint = 'https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'prepare_share', initData: WebApp.initData })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok || !data.id) {
+        throw new Error(data.detail || data.error || t('No se pudo preparar la imagen para compartir.'))
+      }
+      const telegram = WebApp as unknown as {
+        shareMessage?: (preparedMessageId: string, callback?: (sent: boolean) => void) => void
+      }
+      if (typeof telegram.shareMessage !== 'function') {
+        throw new Error(t('Tu versión de Telegram no admite compartir mensajes preparados. Actualiza Telegram e inténtalo de nuevo.'))
+      }
+      telegram.shareMessage(String(data.id), (sent) => {
+        if (!sent) setShareError(t('No se compartió la invitación. Puedes intentarlo de nuevo.'))
+      })
+    } catch (error) {
+      setShareError(error instanceof Error ? error.message : t('No se pudo abrir el selector para compartir'))
+    } finally {
+      setSharing(false)
+    }
+  }
   const copyInvite = async () => {
     if (!inviteUrl) return
     setCopyError('')
@@ -473,7 +505,8 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       {inviteUrl ? <>
         <input className="referral-link-input" readOnly value={inviteUrl} onFocus={event => event.currentTarget.select()} aria-label={t('YOUR INVITE LINK')} />
         <button className="primary-btn" type="button" onClick={() => { void copyInvite() }}>{copied ? '✓ ' + t('ENLACE COPIADO') : t('COPIAR ENLACE')}</button>
-        <a className="referral-share-btn" href={shareUrl} target="_blank" rel="noreferrer"><Gift size={16} /> {t('COMPARTIR POR TELEGRAM')}</a>
+        <button className="referral-share-btn" type="button" disabled={sharing} onClick={() => { void sendInvite() }}><Gift size={16} /> {sharing ? t("ENVIANDO…") : t("COMPARTIR POR TELEGRAM")}</button>
+        {shareError && <p className="balance-error" role="alert">{shareError}</p>}
         {copyError && <p className="balance-error" role="alert">{copyError}</p>}
         <p className="referral-link-help">{t('Cada amigo que abra este enlace desde Telegram quedará asociado a tu invitación.')}</p>
       </> : <>

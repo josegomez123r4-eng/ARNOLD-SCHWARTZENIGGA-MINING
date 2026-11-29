@@ -91,6 +91,44 @@ Deno.serve(async (req: Request) => {
     }
     const action = String(body.action ?? "");
 
+    if (action === "prepare_share") {
+      const numericUserId = Number(telegramId);
+      if (!Number.isSafeInteger(numericUserId) || numericUserId <= 0) {
+        return json(422, { error: "INVALID_TELEGRAM_USER_ID" });
+      }
+      const referralLink = "https://t.me/ArnoldMiningOfficialBot?startapp=" + encodeURIComponent("ref_" + telegramId);
+      const preparedResult = {
+        type: "photo",
+        id: "arnold-ref-" + telegramId,
+        photo_url: "https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa",
+        thumbnail_url: "https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa",
+        title: "ARNOLD SCHWARTZENIGGA MINING",
+        description: "Join ARNOLD and start your mining journey.",
+        caption: "🚀 <b>ARNOLD SCHWARTZENIGGA MINING</b>\nJoin me and start earning $ARNOLD!",
+        parse_mode: "HTML",
+        reply_markup: {
+          inline_keyboard: [[{ text: "🚀 PLAY ARNOLD", url: referralLink }]]
+        }
+      };
+      const telegramResponse = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/savePreparedInlineMessage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: numericUserId,
+          result: preparedResult,
+          allow_user_chats: true,
+          allow_group_chats: true,
+          allow_channel_chats: true
+        })
+      });
+      const telegramData = await telegramResponse.json().catch(() => ({}));
+      if (!telegramResponse.ok || !telegramData.ok || !telegramData.result?.id) {
+        console.error("Telegram prepared referral share failed", telegramData);
+        return json(502, { error: "TELEGRAM_SHARE_PREPARATION_FAILED", detail: telegramData.description ?? "Telegram did not return a prepared message." });
+      }
+      return json(200, { ok: true, id: String(telegramData.result.id), expiresAt: telegramData.result.expiration_date ?? null });
+    }
+
     if (action === "sync") {
       // Attribution is accepted ONLY from Telegram's HMAC-verified initData.
       // clientStartParam is a diagnostic hint; it is never used as the inviter ID.
