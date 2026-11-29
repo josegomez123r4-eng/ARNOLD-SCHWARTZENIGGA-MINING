@@ -358,7 +358,6 @@ function WalletPage({ t, walletAddress, walletReady, onConnect, onDisconnect, on
       <div className="staking-coming-label">{t('COMING SOON')}</div>
       <p className="helper helper-left">{t('Staking pools, lock periods and reward rates will be announced before launch.')}</p>
     </section>
-    <ArnoldMarketChart t={t} />
     <section className="positions-panel">
       <div className="wallet-withdraw-heading"><ListChecks size={19} /><div><b>{t('USER POSITIONS')}</b><span>{t('Wallet ranking')}</span></div></div>
       <div className="positions-table-wrap"><table className="positions-table"><thead><tr><th>{t('RANK')}</th><th>{t('WALLET')}</th><th>$ARNOLD</th></tr></thead><tbody><tr><td>—</td><td>{walletAddress ? walletAddress.slice(0,7)+'…'+walletAddress.slice(-5) : t('NOT CONNECTED')}</td><td>{arnoldBalance ?? '—'}</td></tr></tbody></table></div>
