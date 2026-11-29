@@ -1666,3 +1666,125 @@ html,body{background:#090909;color:#f4f0e7}
   .mining-avatar-orbit{animation:arnold-cyber-pulse 4s ease-in-out infinite}
   @keyframes arnold-cyber-pulse{0%,100%{filter:drop-shadow(0 0 0 #35efff00)}50%{filter:drop-shadow(0 0 12px #35efff55)}}
 }
+
+
+/* CYBERPUNK DEPTH + OPEN LAYOUT: remove the boxed/bubble treatment around Mining modules */
+.mining-page-redesign .mining-dashboard-card,
+.mining-page-redesign .earnings-summary,
+.mining-page-redesign .stats .stat-card,
+.mining-page-redesign .ranking-entry-card{
+  border-color:transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mining-page-redesign .mining-dashboard-card{
+  padding:14px 3px 12px!important;
+  overflow:visible!important;
+  border-top:1px solid #35efff35!important;
+  border-bottom:1px solid #35efff35!important;
+  background:linear-gradient(90deg,transparent,#35efff0a 18%,#a879ff0a 82%,transparent)!important;
+}
+.mining-page-redesign .earnings-summary{
+  padding:14px 3px!important;
+  border-top:1px solid #a879ff55!important;
+  border-bottom:1px solid #a879ff55!important;
+  background:linear-gradient(90deg,transparent,#a879ff0b 18%,#35efff08 82%,transparent)!important;
+}
+.mining-page-redesign .stats .stat-card{
+  min-height:0!important;
+  padding:12px 5px!important;
+  border-right:1px solid #35efff35!important;
+  background:transparent!important;
+}
+.mining-page-redesign .stats .stat-card:last-child{border-right:0!important}
+.mining-page-redesign .stats .stat-card.featured{
+  border-color:transparent!important;
+  border-right:1px solid #b8ff5555!important;
+  background:linear-gradient(180deg,#b8ff550c,transparent)!important;
+}
+.mining-page-redesign .ranking-entry-card{
+  padding:13px 4px!important;
+  border-top:1px solid #35efff44!important;
+  border-bottom:1px solid #35efff44!important;
+  background:linear-gradient(90deg,transparent,#35efff0b 20%,#a879ff0b 80%,transparent)!important;
+}
+.mining-page-redesign .ranking-entry-card:hover{
+  transform:translateY(-2px)!important;
+  filter:drop-shadow(0 0 12px #35efff44)!important;
+}
+.mining-page-redesign .mining-dashboard-footer{
+  border:0!important;
+  border-top:1px solid #35efff55!important;
+  border-bottom:1px solid #35efff55!important;
+  border-radius:0!important;
+  background:linear-gradient(90deg,transparent,#10202b88 22%,#11142688 78%,transparent)!important;
+  box-shadow:none!important;
+  padding:12px 5px!important;
+}
+.mining-page-redesign .mining-top-stat,
+.mining-page-redesign .mining-top-profile,
+.mining-page-redesign .mining-top-options{
+  border-color:transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mining-page-redesign .mining-top-strip{
+  border-top:1px solid #35efff33!important;
+  border-bottom:1px solid #35efff33!important;
+  padding:7px 0!important;
+  background:linear-gradient(90deg,transparent,#35efff08,transparent)!important;
+}
+.mining-page-redesign .mining-avatar-orbit{
+  transform-style:preserve-3d;
+  perspective:900px;
+  animation:arnold-cyber-float 5.5s ease-in-out infinite,arnold-cyber-pulse 4s ease-in-out infinite!important;
+}
+.mining-page-redesign .mining-avatar-orbit .arnold-mascot{
+  transform:translateZ(22px) rotateY(-5deg);
+  filter:drop-shadow(0 12px 15px #0009);
+}
+.mining-page-redesign .mining-avatar-orbit:before{
+  transform:translateZ(-12px) rotateX(68deg)!important;
+  border-color:#35efff77!important;
+  box-shadow:0 0 18px #35efff33;
+}
+.mining-page-redesign .mining-avatar-orbit:after{
+  inset:-13px 8px!important;
+  transform:translateZ(12px) rotateY(58deg) rotateZ(-24deg)!important;
+  border-color:#a879ff99!important;
+  box-shadow:0 0 20px #a879ff33;
+}
+.mining-page-redesign .mining-dashboard-card .mining-dashboard-balance strong{
+  animation:arnold-energy-glow 3.2s ease-in-out infinite;
+}
+.mining-page-redesign .mining-center-action{
+  transform:translateZ(0);
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;
+}
+.mining-page-redesign .mining-center-action:not(:disabled):hover{
+  transform:translateY(-3px) scale(1.025);
+  filter:brightness(1.12) drop-shadow(0 0 15px #b8ff5577);
+}
+.mining-page-redesign .earnings-source{
+  border:0!important;
+  border-bottom:1px solid #a879ff28!important;
+  border-radius:0!important;
+  background:transparent!important;
+  padding:10px 4px!important;
+}
+.mining-page-redesign .earnings-source:last-child{border-bottom:0!important}
+.mining-page-redesign .ranking-entry-copy b{letter-spacing:.5px}
+@keyframes arnold-cyber-float{
+  0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg)}
+  50%{transform:translateY(-7px) rotateX(2deg) rotateY(-3deg)}
+}
+@keyframes arnold-energy-glow{
+  0%,100%{text-shadow:0 0 13px #35efff44}
+  50%{text-shadow:0 0 23px #35efff99,0 0 34px #a879ff55}
+}
+@media(prefers-reduced-motion:reduce){
+  .mining-page-redesign .mining-avatar-orbit,
+  .mining-page-redesign .mining-dashboard-balance strong{animation:none!important}
+}
