@@ -574,3 +574,290 @@ body{background:#050505}
 .tasks-banner-wrap{width:100%;margin:0 auto 16px;overflow:hidden;border:1px solid #ffad3952;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#58300f55,transparent 72%),#090806;box-shadow:0 12px 30px #0008;line-height:0}
 .tasks-banner-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center}
 .checkin-card{margin:0 0 16px}
+
+
+/* ARNOLD visual refresh — presentation-only overrides for the stable app markup */
+:root{
+  --arnold-cyan:#45eaff;
+  --arnold-blue:#168dff;
+  --arnold-purple:#9b5cff;
+  --arnold-ink:#070b16;
+  --arnold-panel:#10182a;
+  --arnold-muted:#9aabc5;
+}
+body{background:#050914;color:#eef7ff}
+.app-shell{
+  background:
+    radial-gradient(ellipse at 50% 0%,#142b50 0%,#0b1427 34%,#070b16 72%,#050914 100%);
+  border-color:#45eaff18;
+}
+.glow{opacity:.2;filter:blur(95px)}
+.glow-a{background:#168dff}
+.glow-b{background:#9b5cff}
+.topbar{border-bottom-color:#45eaff2c}
+.brand-symbol{
+  border:1px solid #45eaffaa;
+  border-radius:13px;
+  color:#65f0ff;
+  background:linear-gradient(145deg,#45eaff24,#168dff18);
+  box-shadow:0 0 22px #45eaff25,inset 0 0 14px #45eaff12;
+}
+.brand-name{color:#f4fbff;text-shadow:0 0 18px #45eaff38;letter-spacing:1.8px}
+.brand-sub{color:#83b8d8}
+.live-pill{
+  border-color:#45eaff55;
+  background:#0c1b30;
+  color:#9deeff;
+}
+.live-pill span,.status span{background:#45eaff;box-shadow:0 0 10px #45eaff}
+.hero{position:relative}
+.overline{color:#6cecff;text-shadow:0 0 12px #168dff55}
+.overline span{background:#45eaff88}
+.hero h1,.inner-page h1{text-shadow:0 5px 28px #000}
+.hero h1 em,.inner-page h1 span{
+  color:#65eaff;
+  background:linear-gradient(100deg,#e8fdff 0%,#45eaff 48%,#8b72ff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 13px #168dff55);
+}
+.hero p{color:#a9bad2}
+.stat-card,.feature-panel,.wallet-connect-card,.market-preview,.profile-card{
+  border-color:#45eaff30;
+  background:linear-gradient(145deg,#14213a,#0c1323 78%);
+  box-shadow:inset 0 1px #ffffff0b,0 10px 28px #0006;
+}
+.stat-card.featured{
+  border-color:#45eaff99;
+  background:linear-gradient(145deg,#173b58,#111c35 78%);
+  box-shadow:0 0 25px #168dff20,inset 0 1px #ffffff18;
+}
+.stat-label{color:#b3c9df}
+.stat-label svg,.card-head h2 svg,.notice svg{color:#57eaff}
+.stat-number{color:#f1fbff;text-shadow:0 0 16px #45eaff24}
+.stat-number small,.reward-value,.profile-row b{color:#67eaff}
+.stat-caption{color:#91a6c1}
+.mining-card{
+  position:relative;
+  border:1px solid #45eaff88;
+  border-radius:19px;
+  background:radial-gradient(ellipse at 50% 0%,#16476a88,transparent 52%),linear-gradient(155deg,#14233b,#0a1020 70%);
+  box-shadow:0 18px 55px #0009,0 0 30px #168dff1c,inset 0 1px #ffffff18;
+}
+.card-head h2{color:#f0fbff}
+.kicker,.timer-label{color:#70eaff}
+.status{background:#0b1b30;border-color:#45eaff44;color:#b7d9ee}
+.status.active{border-color:#45eaff99;color:#6cecff}
+.status.ready{border-color:#48d99a;color:#7ce8b1}
+.timer-panel{
+  background:radial-gradient(ellipse at 50% 0%,#123a5a 0%,#091321 72%);
+  border-color:#45eaff35;
+  box-shadow:inset 0 0 25px #168dff12;
+}
+.timer strong{color:#f1fbff;text-shadow:0 0 18px #45eaff45}
+.timer i{color:#55eaff}
+.progress{background:#1b2c46}
+.progress div{background:linear-gradient(90deg,#168dff,#45eaff,#b18aff);box-shadow:0 0 11px #45eaff88}
+.reward-icon,.wallet-icon,.feature-icon,.market-coin,.profile-avatar{
+  background:linear-gradient(145deg,#45eaff24,#8d5cff20);
+  color:#68eaff;border:1px solid #45eaff44;
+  box-shadow:0 0 16px #168dff15;
+}
+.reward-desc b,.wallet-text b{color:#eaf8ff}
+.reward-desc span,.wallet-text span{color:#9db0ca}
+.primary-btn{
+  border:1px solid #9bf5ff;
+  border-radius:12px;
+  background:linear-gradient(105deg,#168dff,#45dfff 58%,#a4a0ff);
+  color:#06111f;
+  box-shadow:0 7px 25px #168dff35,inset 0 1px #ffffffa8;
+  font-weight:900;
+}
+.primary-btn:disabled{
+  border-color:#425875;
+  background:linear-gradient(100deg,#263750,#1a263b);
+  color:#8297b1;box-shadow:none;
+}
+.claim-btn{
+  border:1px solid #9b76ff88;
+  background:linear-gradient(100deg,#21183c,#151d38);
+  color:#c5b0ff;border-radius:12px;
+}
+.helper,.section-footnote{color:#8ea4c0}
+.notice{color:#9aacc5}
+.notice-large{
+  border-color:#45eaff44;
+  background:linear-gradient(100deg,#102b43,#171638);
+  color:#c0d8ed;
+}
+.bottom-nav{
+  background:#080f20f2;
+  border-top:1px solid #45eaff35;
+  box-shadow:0 -10px 35px #0009;
+}
+.bottom-nav button{
+  border:1px solid transparent;
+  border-radius:11px;
+  color:#8094b2;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.bottom-nav button.selected{
+  color:#72edff;
+  border-color:#45eaff66;
+  background:linear-gradient(180deg,#45eaff1c,#168dff0c);
+  text-shadow:0 0 11px #45eaff55;
+}
+.bottom-nav button.selected svg{filter:drop-shadow(0 0 7px #45eaff88)}
+.bottom-nav button.referral-nav-item,
+.bottom-nav button.referral-nav-item.selected{
+  color:inherit;background:inherit;border-color:inherit;box-shadow:none;
+}
+.bottom-nav button.referral-nav-item.selected{color:#72edff}
+.inner-page{padding-top:35px}
+.empty-state{
+  border-color:#45eaff77;
+  background:radial-gradient(ellipse at 50% 0%,#16476a55,transparent 75%);
+  color:#69eaff;
+}
+.empty-state b{color:#f0fbff}
+.empty-state span{color:#a1b5cf}
+.market-preview,.wallet-panel,.wallet-connect-card,.feature-panel{
+  border-color:#45eaff3d;
+  background:linear-gradient(145deg,#14213a,#0b1323);
+}
+.market-token b{color:#f0fbff}
+.market-token span,.market-state{color:#9bb1cc}
+.p2p-emblem{
+  border-color:#45eaff88;
+  background:linear-gradient(145deg,#153c5c,#171638);
+  color:#68eaff;box-shadow:0 0 30px #168dff25;
+}
+.coming-soon{
+  border-color:#a184ff;
+  background:linear-gradient(100deg,#35205e,#1c2850);
+  color:#d6c5ff;box-shadow:0 0 18px #9b5cff24;
+}
+.profile-row{border-bottom-color:#45eaff20;color:#9bb0ca}
+.language-picker,.music-toggle{
+  border-color:#45eaff50;background:#0d1b30;color:#8ceeff;
+}
+.language-picker select{color:#8ceeff}
+.referral-invite-card,.earnings-summary,.eligibility-panel,
+.wallet-withdraw-section,.verification-payment-card,.arnold-balance-card,
+.arnold-market-panel,.positions-panel,.staking-coming-card{
+  border-color:#45eaff45;
+  background:radial-gradient(ellipse at 0 0,#16476a55,transparent 68%),linear-gradient(145deg,#14213a,#0b1323);
+  box-shadow:0 12px 30px #0006;
+}
+.referral-invite-heading,.eligibility-title,.wallet-withdraw-heading{color:#73eaff}
+.referral-link-input{border-color:#45eaff55;background:#070d19;color:#dffaff}
+.referral-share-btn{
+  border-color:#9b76ff99;
+  background:linear-gradient(100deg,#39235f,#202c57);
+  color:#e2d7ff;
+}
+.earnings-total,.earnings-source,.market-metrics>div{
+  border-color:#45eaff30;background:#080f1d;
+}
+.earnings-total>strong,.earnings-source>b,.balance-amount{color:#8cefff}
+.market-buy-card,.market-buy-header,.market-sale-status,.sale-inventory,
+.sale-phase-card,.listing-estimate,.sale-automation-note{
+  border-color:#45eaff48;
+  background:radial-gradient(ellipse at 0 0,#16476a44,transparent 68%),linear-gradient(145deg,#14213a,#0b1323);
+}
+.market-buy-brand b,.market-buy-title>span,.market-phases-heading b{color:#e9faff}
+.market-live-price,.market-amount-input,.market-quote-rows>div{
+  background:#080f1d;border-color:#45eaff35;color:#c5d9ed;
+}
+.market-amount-input input{color:#f0fbff}
+.market-quick-amounts button{
+  border-color:#45eaff30;background:#14213a;color:#b9d6ea;
+}
+.market-quick-amounts button.active{
+  border-color:#45eaff;background:linear-gradient(110deg,#1266a7,#168dff);
+  color:#fff;box-shadow:0 5px 15px #168dff30;
+}
+.market-connect-btn,.market-buy-btn-active{
+  border-color:#9bf5ff;background:linear-gradient(100deg,#168dff,#45dfff);
+  color:#06111f;
+}
+.market-buy-btn{border-color:#ffffff22;background:#17233a;color:#9bb0ca}
+.market-sale-page .sale-phase-first{border-color:#45eaff99}
+.listing-estimate>strong,.sale-inventory b,.sale-phase-price{color:#8cefff}
+.sale-automation-note p,.sale-security-note{color:#a6bad2}
+@media(max-width:370px){
+  .brand-name{font-size:20px;letter-spacing:1.2px}
+  .bottom-nav{padding-left:7px;padding-right:7px}
+  .bottom-nav button{font-size:6.5px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+
+/* Layout polish for the reordered Mining screen and existing navigation */
+.earnings-summary{margin-top:20px}
+.reward-line{
+  margin:12px 0 14px;padding:14px;
+  border:1px solid #45eaff40;border-radius:13px;
+  background:linear-gradient(120deg,#102b43,#111a30);
+  box-shadow:0 8px 22px #0005;
+}
+.community-counter{
+  border-color:#45eaff40;
+  background:linear-gradient(110deg,#10283e,#11162b);
+}
+.community-counter b{color:#79edff}
+.community-counter span{color:#a1b7d0}
+.community-dot{background:#45eaff;box-shadow:0 0 12px #45eaff}
+.home-referral-cta{
+  border-color:#a58affaa;
+  background:linear-gradient(105deg,#35205c,#182d50);
+  color:#e7ddff;
+  box-shadow:0 8px 24px #8e5cff25,inset 0 1px #ffffff16;
+}
+.home-referral-icon{
+  background:#a98aff24;color:#cbb7ff;
+  border:1px solid #a98aff66;
+}
+.home-referral-copy b{color:#f0eaff}
+.home-referral-copy small{color:#b7b2d4}
+.home-referral-arrow{color:#bdaaff}
+@media(max-width:390px){
+  .app-shell{padding-left:14px;padding-right:14px}
+  .home-referral-cta{gap:8px;padding:11px 9px}
+  .home-referral-copy small{font-size:8px}
+  .home-referral-arrow{font-size:8px}
+}
+
+
+/* BOOST STORE — visual-only adaptation to the approved cyan / violet interface */
+.mining-boost-row{
+  border-color:#45eaff55;
+  background:linear-gradient(110deg,#102a43,#11152c 72%);
+  box-shadow:inset 0 1px #ffffff0b,0 0 18px #168dff18;
+}
+.mining-boost-row b{color:#dffaff}
+.mining-boost-row span{color:#9aabc5}
+.mining-boost-row button{
+  border-color:#45eaffaa;
+  background:linear-gradient(110deg,#168dff,#9b5cff);
+  color:#fff;
+  box-shadow:0 0 18px #168dff38;
+}
+.boost-modal{
+  border-color:#45eaff99;
+  background:radial-gradient(ellipse at 50% 0%,#173b58,#11182a 65%);
+  box-shadow:0 24px 80px #000d,0 0 35px #168dff25;
+}
+.boost-modal-close{border-color:#45eaff55;background:#10213a;color:#dffaff}
+.boost-modal-icon{border-color:#45eaff88;background:#168dff24;color:#65eaff}
+.boost-modal h2{color:#dffaff}
+.boost-modal>p{color:#a9bad2}
+.boost-options article{border-color:#45eaff55;background:linear-gradient(145deg,#14213a,#0c1323)}
+.boost-options article>b{color:#9deeff}
+.boost-options article>strong{color:#65eaff}
+.boost-options article>span{color:#a9bad2}
+.boost-options article>small{color:#9b8ac5}
+.boost-safety-note{border-color:#9b5cff66;background:#211a38;color:#d9c9ff}
+.boost-coming-btn{border-color:#45eaff66;background:#12213a;color:#9deeff}
