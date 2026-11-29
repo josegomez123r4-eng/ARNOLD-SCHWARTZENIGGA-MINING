@@ -151,11 +151,6 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
   const progressPercent = cycle ? Math.min(100, Math.max(0, elapsed / duration * 100)) : 0
   const displayHourlyReward = cycle ? hourlyReward : nextDailyReward / 24
   return <section className="page-section mining-page-redesign">
-    <div className="mining-top-strip">
-      
-      <div className="mining-top-profile"><span className="mining-profile-mark">A</span><span><b>ARNOLD</b><small>{t('MINING NETWORK')}</small></span></div>
-      <button className="mining-top-options" type="button" onClick={() => setBoostOpen(true)}><Zap size={15}/><span>{t('BOOST')}</span></button>
-    </div>
     <section className="mining-card mining-dashboard-card">
       <div className="mining-dashboard-heading">
         <span className="mining-dashboard-kicker">{t('YOUR ARNOLD BALANCE')}</span>
