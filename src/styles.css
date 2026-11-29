@@ -2959,3 +2959,56 @@ nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!import
  .mining-page-redesign .mining-top-stat span{font-size:12px!important}
  .mining-page-redesign .mining-top-options{font-size:9px!important;padding:6px 7px!important}
 }
+
+
+/* Final fix for the mining header: reserve a real, unbroken center brand column */
+.mining-page-redesign .mining-top-strip{
+  grid-template-columns:minmax(0,1fr) minmax(220px,auto) minmax(0,1fr)!important;
+  gap:clamp(10px,1.8vw,22px)!important;
+  align-items:center!important;
+}
+.mining-page-redesign .mining-top-stat{justify-self:start!important}
+.mining-page-redesign .mining-top-profile{
+  justify-self:center!important;width:max-content!important;max-width:100%!important;
+  min-width:220px!important;flex-wrap:nowrap!important;
+  justify-content:flex-start!important;gap:10px!important;
+}
+.mining-page-redesign .mining-top-profile>span:last-child{
+  flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+}
+.mining-page-redesign .mining-top-profile b{
+  display:block!important;width:auto!important;max-width:none!important;
+  white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+  font-size:clamp(15px,1.55vw,22px)!important;line-height:1.1!important;letter-spacing:1px!important;
+}
+.mining-page-redesign .mining-top-profile small{
+  display:block!important;width:auto!important;max-width:none!important;
+  white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+  font-size:clamp(8px,.9vw,11px)!important;line-height:1.25!important;letter-spacing:.8px!important;
+}
+.mining-page-redesign .mining-page-redesign .mining-top-options,
+.mining-page-redesign .mining-top-options{
+  justify-self:end!important;width:100%!important;max-width:205px!important;
+  white-space:nowrap!important;
+}
+@media(max-width:640px){
+ .mining-page-redesign .mining-top-strip{
+   grid-template-columns:minmax(0,1fr) minmax(112px,.85fr)!important;
+   grid-template-areas:"reward boost" "profile profile"!important;
+   row-gap:10px!important;column-gap:9px!important;
+ }
+ .mining-page-redesign .mining-top-stat{grid-area:reward!important}
+ .mining-page-redesign .mining-top-options{grid-area:boost!important;max-width:155px!important}
+ .mining-page-redesign .mining-top-profile{
+   grid-area:profile!important;min-width:0!important;width:max-content!important;
+   max-width:100%!important;justify-self:center!important;
+ }
+ .mining-page-redesign .mining-top-profile b{font-size:clamp(14px,4vw,18px)!important}
+ .mining-page-redesign .mining-top-profile small{font-size:9px!important}
+}
+@media(max-width:360px){
+ .mining-page-redesign .mining-top-profile{gap:7px!important}
+ .mining-page-redesign .mining-top-profile b{font-size:13px!important}
+ .mining-page-redesign .mining-top-profile small{font-size:8px!important}
+}
