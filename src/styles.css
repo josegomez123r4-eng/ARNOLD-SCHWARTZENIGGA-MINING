@@ -1788,3 +1788,143 @@ html,body{background:#090909;color:#f4f0e7}
   .mining-page-redesign .mining-avatar-orbit,
   .mining-page-redesign .mining-dashboard-balance strong{animation:none!important}
 }
+
+
+/* FINAL OPEN MINING PASS — absolutely no card frames; luminous 3D controls */
+.mining-page-redesign .mining-dashboard-card,
+.mining-page-redesign .earnings-summary,
+.mining-page-redesign .stats,
+.mining-page-redesign .stats .stat-card,
+.mining-page-redesign .ranking-entry-card,
+.mining-page-redesign .mining-dashboard-footer,
+.mining-page-redesign .mining-top-strip,
+.mining-page-redesign .mining-top-stat,
+.mining-page-redesign .mining-top-profile,
+.mining-page-redesign .mining-top-options,
+.mining-page-redesign .mining-boost-row,
+.mining-page-redesign .earnings-source,
+.mining-page-redesign .mining-cycle-earned,
+.mining-page-redesign .mining-dashboard-heading,
+.mining-page-redesign .mining-dashboard-balance{
+  outline:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mining-page-redesign .mining-dashboard-card,
+.mining-page-redesign .earnings-summary,
+.mining-page-redesign .ranking-entry-card,
+.mining-page-redesign .mining-dashboard-footer{
+  position:relative!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.mining-page-redesign .mining-dashboard-card:before,
+.mining-page-redesign .mining-dashboard-card:after,
+.mining-page-redesign .earnings-summary:before,
+.mining-page-redesign .earnings-summary:after,
+.mining-page-redesign .ranking-entry-card:before,
+.mining-page-redesign .ranking-entry-card:after,
+.mining-page-redesign .mining-dashboard-footer:before,
+.mining-page-redesign .mining-dashboard-footer:after{
+  content:none!important;
+  display:none!important;
+}
+.mining-page-redesign .stats{
+  display:grid!important;
+  gap:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.mining-page-redesign .stats .stat-card,
+.mining-page-redesign .stats .stat-card.featured{
+  padding:10px 8px!important;
+  border-right:1px solid #35efff36!important;
+  background:transparent!important;
+}
+.mining-page-redesign .stats .stat-card:last-child{border-right:0!important}
+.mining-page-redesign .mining-dashboard-card{
+  border-top:1px solid #35efff42!important;
+  border-bottom:1px solid #35efff42!important;
+  background:linear-gradient(90deg,transparent,#35efff09 30%,#a879ff09 70%,transparent)!important;
+}
+.mining-page-redesign .earnings-summary{
+  border-top:1px solid #a879ff55!important;
+  border-bottom:1px solid #a879ff55!important;
+  background:linear-gradient(90deg,transparent,#a879ff09 30%,#35efff08 70%,transparent)!important;
+}
+.mining-page-redesign .ranking-entry-card{
+  border-bottom:1px solid #35efff38!important;
+  background:transparent!important;
+}
+.mining-page-redesign .mining-dashboard-footer{
+  border-top:1px solid #35efff45!important;
+  border-bottom:1px solid #35efff45!important;
+  background:transparent!important;
+}
+.mining-page-redesign .mining-boost-row{
+  padding:12px 0!important;
+  border-top:1px solid #a879ff3a!important;
+  border-bottom:1px solid #a879ff3a!important;
+}
+.mining-page-redesign .mining-page-redesign button,
+.mining-page-redesign button.primary-btn,
+.mining-page-redesign button.claim-btn,
+.mining-page-redesign .mining-center-action,
+.mining-page-redesign .mining-boost-row button,
+.mining-page-redesign .ranking-refresh-btn{
+  position:relative!important;
+  isolation:isolate!important;
+  border:1px solid #b8ff75!important;
+  border-radius:12px!important;
+  background:linear-gradient(180deg,#e5ffad 0%,#b8ff55 42%,#5cbd32 100%)!important;
+  color:#07120a!important;
+  text-shadow:0 1px #ffffff88!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 9px 22px #8eff4c38,0 0 22px #b8ff5560,inset 0 2px 0 #ffffffc9,inset 0 -3px 6px #245d2c55!important;
+  transform:translateY(0) perspective(500px) rotateX(0deg)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.mining-page-redesign button.primary-btn,
+.mining-page-redesign button.claim-btn,
+.mining-page-redesign .mining-center-action{
+  min-height:52px!important;
+  font-weight:1000!important;
+  letter-spacing:1.1px!important;
+}
+.mining-page-redesign button:not(:disabled):active,
+.mining-page-redesign .mining-center-action:not(:disabled):active{
+  transform:translateY(4px) perspective(500px) rotateX(5deg)!important;
+  box-shadow:0 1px 0 #397d27,0 2px 0 #173c1d,0 4px 12px #8eff4c33,inset 0 2px 5px #245d2c66!important;
+}
+.mining-page-redesign button:disabled,
+.mining-page-redesign button.primary-btn:disabled,
+.mining-page-redesign button.claim-btn:disabled{
+  border:1px solid #53636d!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,#34414a,#1a252d)!important;
+  color:#91a5b0!important;
+  box-shadow:0 2px 0 #10181d,inset 0 1px #ffffff18!important;
+  text-shadow:none!important;
+}
+.mining-page-redesign .mining-avatar-orbit{
+  border:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#277c91aa,#18223a 56%,#080d18 78%)!important;
+  box-shadow:inset 0 0 35px #35efff33,0 0 28px #35efff55,0 18px 35px #000a!important;
+}
+.mining-page-redesign .mining-avatar-caption{background:transparent!important;border:0!important;box-shadow:none!important}
+.mining-page-redesign .earnings-source{border-bottom:1px solid #a879ff25!important}
+.mining-page-redesign .earnings-source:last-child{border-bottom:0!important}
+.mining-page-redesign .mining-footer-claim{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#b8ff75!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  .mining-page-redesign button:not(:disabled){animation:arnold-button-breathe 3.6s ease-in-out infinite}
+  .mining-page-redesign button:not(:disabled):hover{filter:brightness(1.12) drop-shadow(0 0 12px #b8ff75aa)!important;transform:translateY(-3px) perspective(500px) rotateX(-3deg)!important}
+  @keyframes arnold-button-breathe{0%,100%{filter:drop-shadow(0 0 5px #b8ff5533)}50%{filter:drop-shadow(0 0 12px #35efff55)}}
+}
