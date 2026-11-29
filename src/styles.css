@@ -2238,3 +2238,88 @@ html,body{background:#090909;color:#f4f0e7}
 .market-sale-page .sale-inventory>div:last-child{
   color:#07120a!important;
 }
+
+
+/* FIX REAL SELECTORS: sale allocation toggle + referrals bottom navigation */
+.market-sale-page button.sale-allocation-toggle{
+  width:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:9px!important;
+  padding:16px 18px!important;
+  border:1px solid #d8ff9a!important;
+  border-radius:16px!important;
+  background:linear-gradient(180deg,#e5ffad 0%,#b8ff55 42%,#5cbd32 100%)!important;
+  color:#07120a!important;
+  text-align:left!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 9px 22px #8eff4c38,inset 0 2px 0 #ffffffd0,inset 0 -3px 6px #245d2c55!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+}
+.market-sale-page button.sale-allocation-toggle>span:first-child{
+  color:#07120a!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  letter-spacing:1.15px!important;
+  text-transform:uppercase!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+}
+.market-sale-page button.sale-allocation-toggle>strong{
+  color:#07120a!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:clamp(42px,10vw,52px)!important;
+  font-weight:900!important;
+  line-height:1!important;
+  letter-spacing:-.8px!important;
+  text-shadow:0 1px 0 #ffffff88,0 2px 0 #4b9b35!important;
+}
+.market-sale-page button.sale-allocation-toggle>strong small{
+  color:#07120a!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  letter-spacing:.7px!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+}
+.market-sale-page button.sale-allocation-toggle .sale-allocation-action{
+  width:100%!important;
+  padding-top:10px!important;
+  border-top:1px solid #174c2d55!important;
+  color:#07120a!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  letter-spacing:1px!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+}
+.market-sale-page button.sale-allocation-toggle .sale-allocation-action b{
+  color:#07120a!important;font-size:23px!important;
+}
+.market-sale-page button.sale-allocation-toggle:active{
+  transform:translateY(4px)!important;
+  box-shadow:0 1px 0 #397d27,0 2px 0 #173c1d,0 4px 12px #8eff4c30!important;
+}
+
+/* The REFERRALS tab had legacy gold styles: replace them with the same neon green treatment */
+nav.bottom-nav button.referral-nav-item{
+  border:1px solid #b8ff75!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,#e5ffad 0%,#b8ff55 42%,#5cbd32 100%)!important;
+  color:#07120a!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 0 17px #8eff4c55,inset 0 2px 0 #ffffffc9!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+}
+nav.bottom-nav button.referral-nav-item svg,
+nav.bottom-nav button.referral-nav-item span{
+  color:#07120a!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-weight:900!important;
+  letter-spacing:.8px!important;
+}
+nav.bottom-nav button.referral-nav-item.selected{
+  border-color:#eaffc5!important;
+  background:linear-gradient(180deg,#f0ffc9 0%,#caff70 40%,#68d63a 100%)!important;
+  color:#07120a!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 0 25px #b8ff75a0,inset 0 2px 0 #ffffffec!important;
+}
