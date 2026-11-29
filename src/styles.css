@@ -2810,3 +2810,66 @@ nav.bottom-nav button.referral-nav-item.selected{color:#031006!important}
   .mining-footer-claim{min-width:58px!important;padding:0 5px!important}
   nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
 }
+
+
+/* === Responsive proportion pass: preserve the approved cyberpunk skin without overlap === */
+.mining-page-redesign{width:100%!important;max-width:100%!important;min-width:0!important;gap:10px!important;padding:10px 0 14px!important}
+.mining-top-strip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto!important;gap:7px!important;min-height:54px!important;padding:5px 2px 10px!important}
+.mining-top-stat{min-width:0!important}
+.mining-top-stat span{font-size:clamp(12px,3.5vw,15px)!important;white-space:nowrap!important}
+.mining-top-stat small,.mining-top-profile small{font-size:7px!important;letter-spacing:.65px!important}
+.mining-top-profile{min-width:0!important;gap:6px!important}
+.mining-profile-mark{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:15px!important}
+.mining-top-profile b{font-size:10px!important;letter-spacing:.8px!important}
+.mining-page-redesign .mining-top-options{min-width:0!important;width:auto!important;min-height:36px!important;padding:6px 9px!important;gap:5px!important;font-size:clamp(9px,2.6vw,11px)!important;letter-spacing:.55px!important;white-space:nowrap!important;box-shadow:0 2px 0 #4b168b,0 3px 0 #250744,0 0 12px #bb62ff88,inset 0 1px 0 #ffffffed!important}
+.mining-page-redesign .mining-top-options svg{width:13px!important;height:13px!important;flex:0 0 auto!important}
+.mining-dashboard-card{padding:11px 8px 9px!important;min-width:0!important}
+.mining-dashboard-heading{gap:7px!important;align-items:center!important;flex-wrap:wrap!important}
+.mining-dashboard-kicker{font-size:clamp(10px,3vw,12px)!important;letter-spacing:1.2px!important}
+.mining-dashboard-heading .status{font-size:8px!important;padding:5px 9px!important;white-space:nowrap!important}
+.mining-dashboard-balance{padding:7px 0!important;gap:8px!important}
+.mining-dashboard-balance .coin-mark{width:34px!important;height:34px!important;font-size:17px!important;flex:0 0 34px!important}
+.mining-dashboard-balance strong{font-size:clamp(20px,6vw,28px)!important;min-width:0!important;overflow-wrap:anywhere!important}
+.mining-dashboard-balance small{font-size:11px!important}
+.mining-center-stage{min-width:0!important;gap:5px!important}
+.mining-avatar-orbit{width:min(58vw,300px)!important;height:min(58vw,300px)!important;min-width:190px!important;min-height:190px!important;max-width:300px!important;max-height:300px!important}
+.mining-avatar-caption{gap:2px!important}
+.mining-avatar-caption b{font-size:clamp(16px,4.6vw,22px)!important;letter-spacing:.6px!important;line-height:1.15!important}
+.mining-avatar-caption small{font-size:11px!important}
+.primary-btn.mining-center-action{min-height:54px!important;padding:10px 14px!important;border-radius:17px!important;font-size:clamp(13px,3.8vw,17px)!important;letter-spacing:.7px!important;gap:8px!important}
+.primary-btn.mining-center-action svg{width:19px!important;height:19px!important;flex:0 0 auto!important}
+.mining-dashboard-footer{grid-template-columns:minmax(0,1fr) 1px minmax(0,.75fr) minmax(72px,.62fr)!important;gap:7px!important;padding:9px 7px!important;min-width:0!important}
+.mining-footer-metric{min-width:0!important;overflow:hidden!important}
+.mining-footer-metric>span{font-size:8px!important;letter-spacing:.5px!important;white-space:normal!important}
+.mining-footer-metric>b{font-size:clamp(14px,4vw,19px)!important;white-space:nowrap!important}
+.mining-footer-rate b{font-size:clamp(14px,4vw,18px)!important}
+.mining-footer-rate small{font-size:9px!important}
+.mining-footer-claim{min-width:0!important;width:100%!important;min-height:50px!important;padding:5px 4px!important;font-size:9px!important;letter-spacing:.35px!important;gap:3px!important;white-space:normal!important}
+.mining-footer-claim svg{width:15px!important;height:15px!important}
+nav.bottom-nav{height:auto!important;min-height:70px!important;padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;gap:2px!important}
+nav.bottom-nav button.bottom-nav-item{min-width:0!important;min-height:54px!important;padding:5px 1px!important;margin:0 1px!important;gap:3px!important;font-size:clamp(7px,2.1vw,9px)!important;letter-spacing:.25px!important;white-space:nowrap!important}
+nav.bottom-nav button.bottom-nav-item svg{width:21px!important;height:21px!important;flex:0 0 auto!important}
+nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!important;border-radius:11px!important}
+.inner-page,.page-section{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.inner-page h1,.page-section h1{font-size:clamp(19px,5.4vw,27px)!important;line-height:1.15!important}
+.inner-page h2,.page-section h2{font-size:clamp(16px,4.5vw,21px)!important;line-height:1.2!important}
+.inner-page button,.page-section button{max-width:100%!important}
+.inner-page button.primary-btn,.page-section button.primary-btn{min-height:48px!important;padding:9px 12px!important;font-size:clamp(12px,3.4vw,15px)!important;white-space:normal!important;line-height:1.2!important}
+.inner-page .card,.page-section .card{min-width:0!important;max-width:100%!important}
+@media(max-width:420px){
+ .mining-top-strip{grid-template-columns:minmax(0,.95fr) minmax(0,1fr) auto!important;gap:5px!important}
+ .mining-top-profile b{font-size:9px!important}
+ .mining-page-redesign .mining-top-options{padding:5px 7px!important;font-size:9px!important}
+ .mining-avatar-orbit{width:min(55vw,265px)!important;height:min(55vw,265px)!important;min-width:175px!important;min-height:175px!important}
+ .mining-dashboard-footer{grid-template-columns:minmax(0,1fr) 1px minmax(0,.72fr) minmax(62px,.58fr)!important;gap:5px!important;padding:7px 5px!important}
+ .mining-footer-claim{font-size:8px!important}
+ nav.bottom-nav button.bottom-nav-item{font-size:7px!important}
+}
+@media(max-width:360px){
+ .mining-top-profile small{display:none!important}
+ .mining-profile-mark{width:29px!important;height:29px!important;flex-basis:29px!important}
+ .mining-dashboard-footer{grid-template-columns:minmax(0,1fr) 1px minmax(0,.7fr) minmax(56px,.55fr)!important}
+ .mining-footer-metric>b,.mining-footer-rate b{font-size:13px!important}
+ .mining-footer-claim{font-size:7px!important}
+ nav.bottom-nav button.bottom-nav-item svg{width:19px!important;height:19px!important}
+}
