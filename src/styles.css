@@ -1785,3 +1785,22 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 /* Final Mining layout correction requested: remove the hourly pill above the balance and the duplicate reward/cycle cards below. Keep the live hourly metric inside the mining dashboard footer and all reward/cycle data intact. */
 .mining-page-redesign .mining-top-strip{display:none!important}
 .mining-page-redesign>.stats{display:none!important}
+
+
+/* Navigation correction: Referrals must never look selected unless it is the active page. */
+.bottom-nav button.referral-nav-item:not(.selected){
+  color:#8da8bd!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.bottom-nav button.referral-nav-item.selected{
+  color:var(--ag)!important;
+  background:linear-gradient(180deg,#b7ff3c24,#45eaff12)!important;
+  border:1px solid #b7ff3c66!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  text-shadow:0 0 12px #b7ff3c73!important;
+}
