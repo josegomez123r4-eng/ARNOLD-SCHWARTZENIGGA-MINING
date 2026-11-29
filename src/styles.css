@@ -1380,3 +1380,289 @@ html,body{background:#090909;color:#f4f0e7}
 .tasks-page .task-reference-card .task-join-link{grid-column:3!important;grid-row:1/span 2!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:40px!important;padding:7px 8px!important;border-radius:24px!important;border:1px solid #ffe9ac!important;background:linear-gradient(180deg,#ffe9a5 0%,#f3c85f 52%,#d49a31 100%)!important;color:#1d1508!important;font-size:13px!important;font-weight:900!important;line-height:1!important;text-align:center!important;text-decoration:none!important;box-shadow:inset 0 1px #fff9,0 4px 12px #d49a3125!important}
 .tasks-page .task-reference-card .task-join-link:disabled{opacity:.58!important}
 @media(max-width:430px){.tasks-page .task-reference-card{padding:10px 11px!important}.tasks-page .task-reference-card .task-card-main{grid-template-columns:48px minmax(0,1fr) 76px!important;gap:9px!important}.tasks-page .task-reference-card .task-card-icon{width:44px!important;height:44px!important}.tasks-page .task-reference-card .task-card-heading h2{font-size:13px!important}.tasks-page .task-reference-card .task-reward-amount{font-size:13px!important}.tasks-page .task-reference-card .task-card-content p{font-size:9px!important}.tasks-page .task-reference-card .task-join-link{min-height:36px!important;font-size:11px!important}}
+
+
+/* ARNOLD CYBERPUNK PREVIEW — visual layer only. Existing components, actions and data remain intact. */
+:root{
+  color-scheme:dark;
+  --arnold-cyan:#35efff;
+  --arnold-lime:#b8ff55;
+  --arnold-violet:#a879ff;
+  --arnold-pink:#ff4fd8;
+  --arnold-panel:#0b1019;
+  --arnold-muted:#9aabc0;
+}
+.app-shell{
+  background:
+    radial-gradient(ellipse at 12% 8%,#113c4c55 0,transparent 35%),
+    radial-gradient(ellipse at 88% 24%,#38205c44 0,transparent 36%),
+    linear-gradient(160deg,#070b12 0%,#080b13 52%,#05070d 100%)!important;
+  color:#eefaff;
+}
+.app-shell:before{
+  opacity:.2!important;
+  background-image:
+    linear-gradient(90deg,#35efff12 1px,transparent 1px),
+    linear-gradient(#35efff12 1px,transparent 1px),
+    linear-gradient(135deg,transparent 48%,#a879ff18 49%,transparent 50%)!important;
+  background-size:34px 34px,34px 34px,180px 180px!important;
+  mask-image:linear-gradient(to bottom,#000 0%,transparent 82%)!important;
+}
+.topbar{
+  border-bottom:1px solid #35efff45!important;
+  background:linear-gradient(180deg,#080d16ee,#080d16b8)!important;
+  box-shadow:0 8px 30px #0008,0 1px 0 #35efff12;
+  backdrop-filter:blur(14px);
+}
+.brand-logo{
+  border:1px solid #35efff99!important;
+  background:radial-gradient(circle,#35efff25,#111426)!important;
+  box-shadow:0 0 0 3px #35efff12,0 0 25px #35efff38!important;
+}
+.brand-name{
+  color:#f2fdff!important;
+  text-shadow:0 0 14px #35efff55!important;
+  letter-spacing:2.8px!important;
+}
+.brand-sub{color:#8adce8!important;letter-spacing:1.45px!important}
+.live-pill{
+  border:1px solid #b8ff5577!important;
+  background:#102013!important;
+  color:#c9ff8b!important;
+  box-shadow:0 0 14px #b8ff5520;
+}
+.live-pill span{background:#b8ff55!important;box-shadow:0 0 10px #b8ff55!important}
+.language-picker select{
+  border-color:#35efff44!important;
+  background:#0c1420!important;
+  color:#dffaff!important;
+}
+.mining-page-redesign{gap:14px!important}
+.mining-top-stat,.mining-top-profile,.mining-top-options{
+  border:1px solid #35efff55!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#10202c,#0b101b 75%)!important;
+  color:#dffaff!important;
+  box-shadow:inset 0 1px #ffffff0d,0 0 18px #35efff12!important;
+}
+.mining-top-stat span{color:var(--arnold-lime)!important;text-shadow:0 0 12px #b8ff5555}
+.mining-top-stat small,.mining-top-profile small{color:#8da8bb!important}
+.mining-profile-mark{
+  border:1px solid #35efff!important;
+  background:radial-gradient(circle,#176276,#101a2b)!important;
+  color:#eaffff!important;
+  box-shadow:0 0 15px #35efff44;
+}
+.mining-top-profile b{color:#f1fcff!important}
+.mining-top-options{
+  border-color:#a879ff77!important;
+  color:#d8c3ff!important;
+  background:linear-gradient(145deg,#24183d,#11101c)!important;
+}
+.mining-top-options svg{color:var(--arnold-violet)}
+.mining-dashboard-card{
+  position:relative;
+  border:1px solid #35efff66!important;
+  border-radius:22px!important;
+  background:
+    radial-gradient(ellipse at 50% 28%,#17495b55,transparent 46%),
+    radial-gradient(ellipse at 100% 0%,#512b7040,transparent 38%),
+    linear-gradient(160deg,#101b29,#090d16 72%)!important;
+  box-shadow:0 18px 45px #000a,inset 0 1px #ffffff12,0 0 28px #35efff15!important;
+}
+.mining-dashboard-heading .mining-dashboard-kicker{color:#8feefa!important}
+.mining-dashboard-heading .status{
+  border:1px solid #b8ff5577!important;
+  background:#142318!important;
+  color:#c9ff8b!important;
+}
+.mining-dashboard-heading .status span{background:#b8ff55!important;box-shadow:0 0 10px #b8ff55!important}
+.mining-dashboard-heading .status.ready{
+  border-color:#35efff99!important;background:#0d2730!important;color:#8ff7ff!important;
+}
+.mining-dashboard-heading .status.ready span{background:#35efff!important;box-shadow:0 0 10px #35efff!important}
+.mining-dashboard-balance .coin-mark{
+  border:1px solid #d4ff8b!important;
+  background:linear-gradient(145deg,#d7ff8b,#6ab72f)!important;
+  color:#08120b!important;
+  box-shadow:0 0 20px #b8ff5570!important;
+}
+.mining-dashboard-balance strong{
+  color:#f0fdff!important;
+  text-shadow:0 0 22px #35efff55!important;
+}
+.mining-dashboard-balance small{color:#a6f7ff!important}
+.mining-avatar-orbit{
+  border:2px solid #35efffbb!important;
+  background:radial-gradient(circle,#14516a88 0%,#17233b 55%,#0a0e18 75%)!important;
+  box-shadow:0 0 0 8px #35efff12,0 0 0 17px #a879ff0d,0 0 42px #35efff55,inset 0 0 32px #35efff30!important;
+}
+.mining-avatar-orbit:before,.mining-avatar-orbit:after{border-color:#a879ff88!important}
+.mining-avatar-caption b{color:#a7f8ff!important;text-shadow:0 0 12px #35efff44}
+.mining-avatar-caption small{color:#91a8c0!important}
+.primary-btn{
+  border:1px solid #d2ff8a!important;
+  background:linear-gradient(105deg,#7fdb42,#c5ff69 52%,#e4ff9c)!important;
+  color:#07110a!important;
+  box-shadow:0 0 0 1px #b8ff5522,0 7px 28px #8ee84c35,inset 0 1px #ffffffbb!important;
+  font-weight:1000!important;
+}
+.primary-btn:disabled{
+  border-color:#49606b!important;
+  background:linear-gradient(110deg,#24313b,#18222c)!important;
+  color:#8da4b3!important;
+  box-shadow:none!important;
+}
+.mining-dashboard-footer{
+  border:1px solid #35efff55!important;
+  border-radius:15px!important;
+  background:linear-gradient(105deg,#10202b,#111426)!important;
+  box-shadow:inset 0 1px #ffffff0c,0 0 20px #35efff10;
+}
+.mining-footer-metric>span{color:#8fb6c7!important}
+.mining-footer-metric>b{color:#effcff!important}
+.mining-footer-rate b{color:var(--arnold-lime)!important}
+.mining-footer-rate small{color:#91b6c2!important}
+.mining-footer-divider{background:#35efff44!important}
+.mining-footer-claim{
+  border:1px solid #a879ff88!important;
+  background:linear-gradient(145deg,#25193d,#151426)!important;
+  color:#dbc9ff!important;
+}
+.claim-btn.claim-ready{
+  border:1px solid #d5ff91!important;
+  background:linear-gradient(105deg,#7fdb42,#d0ff7a)!important;
+  color:#07110a!important;
+  box-shadow:0 0 16px #b8ff5577,0 0 32px #b8ff5533!important;
+}
+.mining-cycle-earned{color:#b7cbd8!important}
+.mining-cycle-earned>span:first-child{color:#89a8ba!important}
+.mining-cycle-earned>b{color:#b8ff75!important}
+.cycle-earned-progress{background:#35efff1b!important;color:#8ff6ff!important;border:1px solid #35efff44}
+.mining-dashboard-card>.reward-line{border-top:1px solid #35efff30!important}
+.reward-line .reward-icon{color:#a879ff!important}
+.reward-desc b{color:#eaf9ff!important}
+.reward-desc span{color:#8fa7bb!important}
+.reward-value{color:#b8ff75!important}
+.mining-boost-row{
+  border:1px solid #a879ff44!important;
+  border-radius:13px!important;
+  padding:10px 11px!important;
+  background:linear-gradient(100deg,#201733,#101523)!important;
+}
+.mining-boost-row b{color:#d9c4ff!important}
+.mining-boost-row span{color:#9eacc4!important}
+.mining-boost-row button{
+  border:1px solid #a879ff88!important;
+  border-radius:22px!important;
+  background:#321f50!important;
+  color:#e0d0ff!important;
+}
+.helper{color:#92a9ba!important}
+.earnings-summary{
+  border:1px solid #a879ff66!important;
+  border-radius:19px!important;
+  background:
+    radial-gradient(ellipse at 0 0,#4a267044,transparent 62%),
+    linear-gradient(145deg,#17152a,#0b101a 75%)!important;
+  box-shadow:0 14px 34px #0008,inset 0 1px #ffffff10,0 0 22px #a879ff12!important;
+}
+.earnings-summary-head h2{color:#f1eaff!important}
+.earnings-summary-head h2 svg{color:#c2a0ff!important}
+.earnings-live-label{
+  border:1px solid #b8ff5566!important;
+  border-radius:20px!important;
+  background:#172515!important;
+  color:#caff91!important;
+}
+.earnings-total{border-bottom:1px solid #a879ff2c!important}
+.earnings-total>span{color:#9c9bb9!important}
+.earnings-total strong{color:#b8ff75!important;text-shadow:0 0 13px #b8ff5525}
+.earnings-total strong small,.earnings-source b small{color:#94c5cc!important}
+.earnings-source{
+  border:1px solid #a879ff26!important;
+  border-radius:12px!important;
+  background:#a879ff0a!important;
+}
+.earnings-source span{color:#b4c3d2!important}
+.earnings-source span svg{color:#35efff!important}
+.earnings-source b{color:#eafaff!important}
+.earnings-note{color:#8198ad!important}
+.stats .stat-card{
+  border:1px solid #35efff44!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#11202b,#0b111c)!important;
+  box-shadow:inset 0 1px #ffffff0c,0 10px 25px #0007!important;
+}
+.stats .stat-card.featured{border-color:#b8ff5577!important;background:linear-gradient(145deg,#1c2c1b,#0c1715)!important}
+.stat-label{color:#8fb8c8!important}
+.stat-number{color:#effdff!important}
+.stat-number small{color:#a4dfe7!important}
+.stat-caption{color:#8a9fb2!important}
+.ranking-entry-card,.home-referral-cta{
+  border:1px solid #35efff66!important;
+  border-radius:16px!important;
+  background:linear-gradient(110deg,#102633,#111326 78%)!important;
+  color:#e9fcff!important;
+  box-shadow:0 10px 25px #0007,0 0 18px #35efff12!important;
+}
+.ranking-entry-trophy,.home-referral-icon{color:#35efff!important}
+.ranking-entry-copy b,.home-referral-copy b{color:#effdff!important}
+.ranking-entry-copy small,.home-referral-copy small{color:#91aabd!important}
+.ranking-entry-action,.home-referral-arrow{color:#b8ff75!important}
+.notice-large{
+  border:1px solid #35efff3b!important;
+  border-radius:13px!important;
+  background:#0e1b25!important;
+  color:#a9c5d2!important;
+}
+.notice-large svg{color:#35efff!important;flex:none}
+.bottom-nav{
+  border-top:1px solid #35efff66!important;
+  background:linear-gradient(180deg,#0a111cf5,#070b13fc)!important;
+  box-shadow:0 -12px 35px #000a,0 -1px 16px #35efff16!important;
+  backdrop-filter:blur(16px);
+}
+.bottom-nav button{color:#839bad!important}
+.bottom-nav button.selected{
+  color:#b8ff75!important;
+  text-shadow:0 0 12px #b8ff5566!important;
+}
+.bottom-nav button.selected svg{filter:drop-shadow(0 0 8px #b8ff5577)!important}
+.bottom-nav button.selected:before{
+  background:linear-gradient(90deg,transparent,#35efff,#b8ff75,transparent)!important;
+  box-shadow:0 0 12px #35efff88!important;
+}
+.bottom-nav button.referral-nav-item,.bottom-nav button.referral-nav-item.selected{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.boost-modal,.ranking-modal{
+  border:1px solid #a879ff88!important;
+  background:radial-gradient(ellipse at 100% 0,#40245b66,transparent 50%),linear-gradient(155deg,#151729,#080d16)!important;
+  box-shadow:0 24px 70px #000c,0 0 35px #a879ff22!important;
+}
+.boost-modal h2,.ranking-modal h2{color:#f3edff!important}
+.boost-modal p,.ranking-modal-intro,.ranking-modal-footnote{color:#a4b4c5!important}
+.boost-modal-icon,.ranking-modal-trophy{color:#b995ff!important}
+.boost-options article{
+  border:1px solid #a879ff55!important;
+  background:linear-gradient(145deg,#251b39,#101522)!important;
+}
+.boost-options article strong{color:#b8ff75!important}
+.boost-safety-note{border-color:#35efff44!important;background:#10212b!important;color:#a9dbe3!important}
+.ranking-row{border-color:#35efff2c!important;background:#0e1b27!important}
+.ranking-person b{color:#edfbff!important}
+.ranking-person small{color:#91aabd!important}
+.ranking-row>strong{color:#b8ff75!important}
+.ranking-my-position{border-color:#b8ff5555!important;background:#152317!important;color:#d4ff9e!important}
+.ranking-refresh-btn{border:1px solid #35efff88!important;background:#102b37!important;color:#aaf8ff!important}
+@media(max-width:390px){
+  .mining-page-redesign{gap:11px!important}
+  .mining-dashboard-card{padding:12px 10px!important}
+  .mining-avatar-orbit{box-shadow:0 0 0 6px #35efff12,0 0 0 13px #a879ff0d,0 0 32px #35efff44,inset 0 0 25px #35efff22!important}
+  .earnings-summary{padding:14px 11px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .mining-avatar-orbit{animation:arnold-cyber-pulse 4s ease-in-out infinite}
+  @keyframes arnold-cyber-pulse{0%,100%{filter:drop-shadow(0 0 0 #35efff00)}50%{filter:drop-shadow(0 0 12px #35efff55)}}
+}
