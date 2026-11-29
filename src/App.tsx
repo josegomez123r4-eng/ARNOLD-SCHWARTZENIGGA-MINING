@@ -458,13 +458,13 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
         throw new Error(data.detail || data.error || t('No se pudo preparar la imagen para compartir.'))
       }
       const telegram = WebApp as unknown as {
-        shareMessage?: (preparedMessageId: string, callback?: (result: string) => void) => void
+        shareMessage?: (preparedMessageId: string, callback?: (sent: boolean) => void) => void
       }
       if (typeof telegram.shareMessage !== 'function') {
         throw new Error(t('Tu versión de Telegram no admite compartir mensajes preparados. Actualiza Telegram e inténtalo de nuevo.'))
       }
-      telegram.shareMessage(String(data.id), (result) => {
-        if (result === 'error') setShareError(t('Telegram no pudo compartir la invitación.'))
+      telegram.shareMessage(String(data.id), (sent) => {
+        if (!sent) setShareError(t('No se compartió la invitación. Puedes intentarlo de nuevo.'))
       })
     } catch (error) {
       setShareError(error instanceof Error ? error.message : t('No se pudo abrir el selector para compartir'))
