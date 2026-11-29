@@ -171,7 +171,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
         <button className={'claim-btn mining-footer-claim'+(cycleFinished&&!miningBusy?' claim-ready':'')} type="button" disabled={miningBusy||!cycleFinished} aria-live="polite" onClick={onClaimMining}><Gift size={16}/>{miningBusy?t('PROCESSING…'):t('CLAIM')}</button>
       </div>
       <div className="mining-cycle-earned"><span>{t('MINED THIS CYCLE')}</span><b>{cycle ? estimatedMined.toFixed(6) : '0.000000'} <small>$ARNOLD</small></b><span className="cycle-earned-progress">{Math.round(progressPercent)}%</span></div>
-      <div className="reward-line"><div className="reward-icon"><Zap size={18}/></div><div className="reward-desc"><b>{t('DAILY MINING REWARD')}</b><span>{t('Includes permanent 0.10% purchase bonus')}</span></div><div className="reward-value">+{(cycle?totalReward:nextDailyReward).toFixed(4)}<small>$ARNOLD</small></div></div>
+      <div className="reward-line"><div className="reward-icon"><Zap size={18}/></div><div className="reward-desc"><b>{t('DAILY MINING REWARD')}</b><span>{t('Includes permanent 0.10% purchase bonus')}</span><small className="reward-cycle-label"><Clock3 size={12}/> {t('CYCLE')}: 24 {t('HOURS')}</small></div><div className="reward-value">+{(cycle?totalReward:nextDailyReward).toFixed(4)}<small>$ARNOLD</small></div></div>
       <div className="mining-boost-row"><div><b>{t('BOOST YOUR MINING')}</b><span>{t('Potencia tu producción usando $ARNOLD')}</span></div><button type="button" onClick={() => setBoostOpen(true)}><Zap size={16}/>{t('BOOST')}</button></div>
       <p className="helper">{t(cycle ? (cycleFinished ? 'Tu ciclo terminó. Reclama la recompensa registrada en tu saldo ARNOLD.' : 'Tu ciclo de 24 horas está activo. La cifra minada es una estimación; la recompensa final se confirma al reclamar.') : miningStatus?.verified ? 'Billetera verificada. Puedes iniciar un ciclo de 24 horas.' : 'Conecta y verifica tu billetera con el pago único de 0.10 GRAM para desbloquear la minería.')}</p>
     </section>
@@ -187,10 +187,6 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
         <div className="earnings-source"><span><Gift size={15} /> {t('REFERRAL REWARDS')}</span><b>{referralEarnings === null ? '—' : referralEarnings.toFixed(6)} <small>$ARNOLD</small></b></div>
       </div>
       <p className="earnings-note">{t(miningStatus ? 'Recompensas confirmadas en el registro interno de ARNOLD.' : 'Only confirmed rewards will appear here.')}</p>
-    </section>
-    <section className="stats">
-      <article className="stat-card featured"><div className="stat-label"><Coins size={14} /> {t('DAILY REWARD')}</div><div className="stat-number">{nextDailyReward.toFixed(6)} <small>$ARNOLD</small></div><div className="stat-caption">{t('Includes permanent 0.10% purchase bonus')}</div></article>
-      <article className="stat-card"><div className="stat-label"><Clock3 size={14} /> {t('CYCLE')}</div><div className="stat-number">24 <small>{t('HOURS')}</small></div><div className="stat-caption">{t('One manual cycle at a time')}</div></article>
     </section>
     <button className="ranking-entry-card" type="button" onClick={() => { setRankingOpen(true); void loadLeaderboard() }} aria-haspopup="dialog">
       <span className="ranking-entry-trophy" aria-hidden="true">🏆</span>
