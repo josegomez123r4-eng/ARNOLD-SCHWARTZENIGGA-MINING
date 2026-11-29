@@ -3012,3 +3012,46 @@ nav.bottom-nav button.bottom-nav-item.selected{transform:translateY(-2px)!import
  .mining-page-redesign .mining-top-profile b{font-size:13px!important}
  .mining-page-redesign .mining-top-profile small{font-size:8px!important}
 }
+
+
+/* Clean up the mining sub-header: hourly counter is already shown in the dashboard below */
+.mining-page-redesign .mining-top-strip{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+  align-items:center!important;gap:14px!important;min-height:62px!important;
+  padding:8px 4px 12px!important;
+}
+.mining-page-redesign .mining-top-stat{display:none!important}
+.mining-page-redesign .mining-top-profile{
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;
+  justify-content:flex-start!important;justify-self:auto!important;gap:10px!important;
+}
+.mining-page-redesign .mining-top-profile>span:last-child{
+  min-width:0!important;width:auto!important;max-width:none!important;
+}
+.mining-page-redesign .mining-top-profile b{
+  font-size:clamp(15px,3.8vw,20px)!important;line-height:1.1!important;
+  white-space:nowrap!important;letter-spacing:1px!important;
+}
+.mining-page-redesign .mining-top-profile small{
+  font-size:clamp(8px,2.1vw,10px)!important;line-height:1.25!important;
+  white-space:nowrap!important;letter-spacing:.7px!important;
+}
+.mining-page-redesign .mining-top-options{
+  flex:0 0 auto!important;width:auto!important;min-width:118px!important;
+  max-width:160px!important;min-height:42px!important;padding:8px 15px!important;
+  font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:.7px!important;
+  justify-content:center!important;
+}
+@media(max-width:420px){
+ .mining-page-redesign .mining-top-strip{gap:8px!important}
+ .mining-page-redesign .mining-top-profile{gap:7px!important}
+ .mining-page-redesign .mining-profile-mark{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ .mining-page-redesign .mining-top-profile b{font-size:clamp(13px,3.8vw,16px)!important}
+ .mining-page-redesign .mining-top-profile small{font-size:8px!important;letter-spacing:.35px!important}
+ .mining-page-redesign .mining-top-options{min-width:104px!important;min-height:38px!important;padding:7px 10px!important}
+}
+@media(max-width:350px){
+ .mining-page-redesign .mining-top-profile b{font-size:12px!important}
+ .mining-page-redesign .mining-top-profile small{font-size:7px!important}
+ .mining-page-redesign .mining-top-options{min-width:94px!important;font-size:9px!important}
+}
