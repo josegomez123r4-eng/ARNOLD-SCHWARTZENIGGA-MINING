@@ -341,6 +341,8 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const startParam = WebApp.initDataUnsafe?.start_param
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState('')
+  const [sharing, setSharing] = useState(false)
+  const [shareError, setShareError] = useState('')
   const [stats, setStats] = useState({ total: 0, eligible: 0, ineligible: 0 })
   const [referrals, setReferrals] = useState<Array<{ telegram_user_id: string; name: string; eligible: boolean; status: string; verified_at: string | null }>>([])
   const [loading, setLoading] = useState(false)
@@ -441,6 +443,24 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       setClaimError(e instanceof Error ? e.message : t('No se pudo registrar la solicitud.'))
     } finally { setClaiming(false) }
   }
+  const sendInvite = async () => {
+    if (!WebApp.initData || !inviteUrl || sharing) return
+    setSharing(true)
+    setShareError('')
+    try {
+      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'share', initData: WebApp.initData })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok) throw new Error(data.detail || data.error || t('No se pudo enviar la invitación'))
+    } catch (error) {
+      setShareError(error instanceof Error ? error.message : t('No se pudo enviar la invitación'))
+    } finally {
+      setSharing(false)
+    }
+  }
   const copyInvite = async () => {
     if (!inviteUrl) return
     setCopyError('')
@@ -474,7 +494,8 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       {inviteUrl ? <>
         <input className="referral-link-input" readOnly value={inviteUrl} onFocus={event => event.currentTarget.select()} aria-label={t('YOUR INVITE LINK')} />
         <button className="primary-btn" type="button" onClick={() => { void copyInvite() }}>{copied ? '✓ ' + t('ENLACE COPIADO') : t('COPIAR ENLACE')}</button>
-        <a className="referral-share-btn" href={shareUrl} target="_blank" rel="noreferrer"><Gift size={16} /> {t('COMPARTIR POR TELEGRAM')}</a>
+        <button className="referral-share-btn" type="button" disabled={sharing} onClick={() => { void sendInvite() }}><Gift size={16} /> {sharing ? t("ENVIANDO…") : t("COMPARTIR POR TELEGRAM")}</button>
+        {shareError && <p className="balance-error" role="alert">{shareError}</p>}
         {copyError && <p className="balance-error" role="alert">{copyError}</p>}
         <p className="referral-link-help">{t('Cada amigo que abra este enlace desde Telegram quedará asociado a tu invitación.')}</p>
       </> : <>
