@@ -2323,3 +2323,73 @@ nav.bottom-nav button.referral-nav-item.selected{
   color:#07120a!important;
   box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 0 25px #b8ff75a0,inset 0 2px 0 #ffffffec!important;
 }
+
+
+/* All six bottom tabs share the bold active-button treatment seen on Referrals */
+nav.bottom-nav{
+  background:linear-gradient(180deg,#07101ceF,#050912f7)!important;
+  border-top:1px solid #35efff55!important;
+  box-shadow:0 -8px 28px #35efff14!important;
+}
+nav.bottom-nav button.bottom-nav-item{
+  min-width:0!important;flex:1 1 0!important;
+  min-height:58px!important;margin:0 2px!important;padding:5px 2px!important;
+  border:1px solid transparent!important;border-radius:13px!important;
+  background:transparent!important;color:#91a8b7!important;
+  box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.75px!important;
+  transition:all .2s ease!important;
+}
+nav.bottom-nav button.bottom-nav-item svg,
+nav.bottom-nav button.bottom-nav-item span{color:inherit!important}
+nav.bottom-nav button.bottom-nav-item.selected{
+  border:1px solid #d8ff9a!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#e5ffad 0%,#b8ff55 42%,#5cbd32 100%)!important;
+  color:#07120a!important;
+  box-shadow:0 2px 0 #397d27,0 5px 0 #173c1d,0 0 22px #8eff4c70,inset 0 2px 0 #ffffffd9,inset 0 -3px 6px #245d2c55!important;
+  text-shadow:0 1px 0 #ffffff88!important;
+  transform:translateY(-4px)!important;
+}
+nav.bottom-nav button.bottom-nav-item.selected svg,
+nav.bottom-nav button.bottom-nav-item.selected span{color:#07120a!important}
+nav.bottom-nav button.referral-nav-item,
+nav.bottom-nav button.referral-nav-item.selected{
+  color:inherit!important;
+}
+nav.bottom-nav button.bottom-nav-item:active{transform:translateY(1px)!important}
+
+/* POTENCIAR / BOOST: visible violet capsule with neon aura */
+.mining-page-redesign .mining-top-options{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-width:106px!important;min-height:46px!important;padding:8px 13px!important;
+  border:1px solid #e3b7ff!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#e7caff 0%,#b66cff 32%,#7626d9 72%,#43118f 100%)!important;
+  color:#ffffff!important;
+  font-family:'Rajdhani','DM Sans',sans-serif!important;
+  font-size:12px!important;font-weight:1000!important;letter-spacing:1px!important;
+  text-shadow:0 1px 3px #29004f!important;
+  box-shadow:0 2px 0 #4a168c,0 5px 0 #26094e,0 0 13px #b86affaa,0 0 26px #8d36ff77,inset 0 2px 0 #ffffffd9,inset 0 -4px 8px #31066d88!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  opacity:1!important;filter:none!important;
+}
+.mining-page-redesign .mining-top-options svg,
+.mining-page-redesign .mining-top-options span{
+  color:#ffffff!important;opacity:1!important;
+  filter:drop-shadow(0 0 5px #f0caff)!important;
+}
+.mining-page-redesign .mining-top-options:before{
+  content:"";position:absolute;inset:-4px;z-index:-1;border-radius:inherit;
+  border:1px solid #bd72ff88;box-shadow:0 0 14px #9b4dff88,0 0 28px #7626d966;
+}
+.mining-page-redesign .mining-top-options:active{
+  transform:translateY(3px)!important;
+  box-shadow:0 1px 0 #4a168c,0 2px 0 #26094e,0 0 16px #b86aff88,inset 0 2px 5px #31066d88!important;
+}
+@media(max-width:380px){
+  nav.bottom-nav{padding-left:8px!important;padding-right:8px!important}
+  nav.bottom-nav button.bottom-nav-item{font-size:8px!important}
+  .mining-page-redesign .mining-top-options{min-width:92px!important;padding:7px 9px!important;font-size:10px!important}
+}
