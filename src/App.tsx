@@ -353,7 +353,7 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const [claimError, setClaimError] = useState('')
   const referralCode = telegramId ? 'ref_' + String(telegramId) : ''
   const inviteUrl = referralCode
-    ? 'https://arnold-schwartzenigga-mining.vercel.app/invite.html?ref=' + encodeURIComponent(referralCode)
+    ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent(referralCode)
     : ''
   const shareUrl = inviteUrl
     ? 'https://t.me/share/url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent('🚀 Join ARNOLD SCHWARTZENIGGA MINING and start earning $ARNOLD!')
@@ -444,19 +444,13 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
     } finally { setClaiming(false) }
   }
   const sendInvite = async () => {
-    if (!WebApp.initData || !inviteUrl || sharing) return
+    if (!shareUrl || sharing) return
     setSharing(true)
     setShareError('')
     try {
-      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'share', initData: WebApp.initData })
-      })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok || !data.ok) throw new Error(data.detail || data.error || t('No se pudo enviar la invitación'))
+      WebApp.openTelegramLink(shareUrl)
     } catch (error) {
-      setShareError(error instanceof Error ? error.message : t('No se pudo enviar la invitación'))
+      setShareError(error instanceof Error ? error.message : t('No se pudo abrir el selector para compartir'))
     } finally {
       setSharing(false)
     }
