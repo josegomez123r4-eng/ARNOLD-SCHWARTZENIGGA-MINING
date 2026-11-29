@@ -1,20 +1,6 @@
 export const languages = [
   { code: 'en', name: 'English', flag: '🇬🇧' },
   { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'id', name: 'Indonesia', flag: '🇮🇩' },
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { code: 'ko', name: '한국어', flag: '🇰🇷' },
-  { code: 'zh-CN', name: '简体中文', flag: '🇨🇳' },
-  { code: 'zh-TW', name: '繁體中文', flag: '🇹🇼' },
-  { code: 'pt', name: 'Português', flag: '🇧🇷' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-  { code: 'vi', name: 'Tiếng Việt', flag: '🇻🇳' },
-  { code: 'hi', name: 'हिन्दी', flag: '🇮🇳' },
-  { code: 'ar', name: 'العربية', flag: '🇸🇦' },
-  { code: 'ja', name: '日本語', flag: '🇯🇵' },
-  { code: 'th', name: 'ไทย', flag: '🇹🇭' },
 ] as const
 
 export type LanguageCode = typeof languages[number]['code']
@@ -470,8 +456,7 @@ export function detectLanguage(): LanguageCode {
     // Ignore unavailable Telegram WebApp context.
   }
   const browserLang = telegramLang || (typeof navigator !== 'undefined' ? navigator.language : 'en') || 'en'
-  if (browserLang.toLowerCase().startsWith('zh-tw') || browserLang.toLowerCase().startsWith('zh-hk') || browserLang.toLowerCase().startsWith('zh-hant')) return 'zh-TW'
-  const match = languages.find((item) => browserLang.toLowerCase().startsWith(item.code.toLowerCase().split('-')[0]))
+  const match = languages.find((item) => browserLang.toLowerCase().startsWith(item.code))
   return match?.code || 'en'
 }
 
