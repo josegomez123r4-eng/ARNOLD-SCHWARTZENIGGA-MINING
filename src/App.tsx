@@ -514,7 +514,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
       </button>
       {purchaseMessage && <p className="market-quote-note" role="status">{purchaseMessage}</p>}
       {purchaseError && <p className="market-quote-note" role="alert">{purchaseError}</p>}
-      {activeOrder && <p className="market-buy-footnote">Orden {activeOrder.order_id.slice(0, 8)} · {activeOrder.arnold_amount} $ARNOLD · vence {new Date(activeOrder.expires_at).toLocaleTimeString()}.</p>}
+      {activeOrder && <p className="market-buy-footnote">{t('Order')} {activeOrder.order_id.slice(0, 8)} · {activeOrder.arnold_amount} $ARNOLD · {t('expires')} {new Date(activeOrder.expires_at).toLocaleTimeString()}.</p>}
       <p className="market-buy-footnote">{walletAddress ? t('Wallet connected. The purchase will request only the exact amount you confirm in your wallet.') : t('Connect your TON wallet to buy when the sale opens.')}</p>
     </section>
     <div className="sale-inventory market-sale-inventory">
@@ -524,7 +524,7 @@ function MarketPage({ walletAddress, onConnect, tonConnect }: { walletAddress: s
     <div className="market-phases-heading"><b>{t('SALE PHASES')}</b><span>{t('AUTOMATIC PROGRESSION')}</span></div>
     <div className="sale-phase-list">
       {phases.map((phase) => <article className={phase.number === activePhase ? 'sale-phase-card sale-phase-first' : 'sale-phase-card'} key={phase.number}>
-        <div className="sale-phase-top"><span>FASE {phase.number}</span><small>{phase.number === activePhase ? 'FASE ACTUAL' : phase.number < activePhase ? 'FASE ANTERIOR' : phase.number === 4 ? 'FASE FINAL' : 'SIGUIENTE FASE'}</small></div>
+        <div className="sale-phase-top"><span>FASE {phase.number}</span><small>{phase.number === activePhase ? t('CURRENT PHASE') : phase.number < activePhase ? t('PREVIOUS PHASE') : phase.number === 4 ? t('FINAL PHASE') : t('NEXT PHASE')}</small></div>
         <div className="sale-phase-price">{'$' + phase.price}<span>{t('USD / ARNOLD')}</span></div>
         <div className="sale-phase-allocation"><span>{t('PHASE ALLOCATION')}</span><b>{phase.amount} $ARNOLD</b></div>
       </article>)}
