@@ -1565,3 +1565,218 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{color:#e1f8ff!i
 @supports(padding:max(0px)){
   .bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
 }
+
+
+/* Wallet + Market mobile fit pass: layout only, no component or behavior changes. */
+section.inner-page:has(.wallet-connect-card) .wallet-banner{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+}
+section.inner-page:has(.wallet-connect-card) .wallet-connect-card,
+section.inner-page:has(.wallet-connect-card) .arnold-balance-card,
+section.inner-page:has(.wallet-connect-card) .verification-payment-card,
+section.inner-page:has(.wallet-connect-card) .staking-coming-card,
+section.inner-page:has(.wallet-connect-card) .positions-panel,
+section.inner-page:has(.wallet-connect-card) .wallet-withdraw-section{
+  min-width:0;
+  max-width:100%;
+}
+section.inner-page:has(.wallet-connect-card) .wallet-connect-card>span,
+section.inner-page:has(.wallet-connect-card) .helper,
+section.inner-page:has(.wallet-connect-card) .balance-hint,
+section.inner-page:has(.wallet-connect-card) .balance-error,
+section.inner-page:has(.wallet-connect-card) .chart-disclaimer{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+section.inner-page:has(.wallet-connect-card) .wallet-connect-action,
+section.inner-page:has(.wallet-connect-card) .verification-payment-card>.primary-btn,
+section.inner-page:has(.wallet-connect-card) .wallet-withdraw-section>.primary-btn{
+  max-width:100%;
+  white-space:normal;
+  line-height:1.3;
+  padding:12px 10px;
+}
+section.inner-page:has(.wallet-connect-card) .profile-row{
+  align-items:flex-start;
+  gap:8px 12px;
+  flex-wrap:wrap;
+}
+section.inner-page:has(.wallet-connect-card) .profile-row>span{
+  flex:1 1 145px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+section.inner-page:has(.wallet-connect-card) .profile-row>b{
+  flex:0 1 auto;
+  max-width:100%;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+section.inner-page:has(.wallet-connect-card) .positions-table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+section.inner-page:has(.wallet-connect-card) .positions-table{
+  width:100%;
+  min-width:260px;
+  border-collapse:collapse;
+}
+section.inner-page:has(.wallet-connect-card) .positions-table th,
+section.inner-page:has(.wallet-connect-card) .positions-table td{
+  padding:9px 6px;
+  overflow-wrap:anywhere;
+}
+.market-sale-page{min-width:0;max-width:100%}
+.market-sale-page .market-buy-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  min-width:0;
+}
+.market-sale-page .market-buy-brand,
+.market-sale-page .market-live-price{min-width:0;max-width:100%}
+.market-sale-page .market-feature-art,
+.market-sale-page .market-feature-image{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+}
+.market-sale-page .market-buy-card{
+  min-width:0;
+  max-width:100%;
+}
+.market-sale-page .market-buy-title{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:7px 12px;
+}
+.market-sale-page .market-buy-title>span,
+.market-sale-page .market-buy-title>small{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.market-sale-page .market-amount-input{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  max-width:100%;
+}
+.market-sale-page .market-amount-input input{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.market-sale-page .market-amount-input>span{flex:none}
+.market-sale-page .market-quick-amounts{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  width:100%;
+}
+.market-sale-page .market-quick-amounts button{
+  min-width:0;
+  max-width:100%;
+  padding-left:4px;
+  padding-right:4px;
+}
+.market-sale-page .market-quote-rows>div{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  min-width:0;
+}
+.market-sale-page .market-quote-rows>div>span{
+  flex:1 1 130px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.market-sale-page .market-quote-rows>div>b{
+  flex:0 1 auto;
+  max-width:100%;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+.market-sale-page .market-quote-note,
+.market-sale-page .market-buy-footnote,
+.market-sale-page .sale-security-note,
+.market-sale-page .sale-automation-note,
+.market-sale-page .listing-estimate p{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.market-sale-page .market-connect-btn,
+.market-sale-page .market-buy-btn,
+.market-sale-page .market-recovery-btn{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  white-space:normal;
+  line-height:1.3;
+  padding:12px 10px;
+}
+.market-sale-page .sale-allocation-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:14px 12px;
+}
+.market-sale-page .sale-allocation-toggle>span{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.market-sale-page .sale-allocation-toggle>strong{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.market-sale-page .sale-phase-card{min-width:0;max-width:100%}
+.market-sale-page .sale-phase-top,
+.market-sale-page .sale-phase-allocation{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 10px;
+}
+.market-sale-page .sale-phase-top>*,
+.market-sale-page .sale-phase-allocation>*{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+@media(max-width:430px){
+  section.inner-page:has(.wallet-connect-card) .connected-address{width:100%;min-width:0}
+  section.inner-page:has(.wallet-connect-card) .connected-address b{overflow-wrap:anywhere;word-break:break-all}
+  .market-sale-page .market-buy-header{align-items:flex-start}
+  .market-sale-page .market-live-price{margin-left:auto}
+  .market-sale-page .market-quote-rows>div>b{font-size:clamp(11px,3.4vw,14px)}
+  .market-sale-page .sale-allocation-toggle>strong{font-size:clamp(23px,7vw,32px)!important}
+}
+@media(max-width:360px){
+  .market-sale-page .market-buy-title>small{font-size:8px}
+  .market-sale-page .market-quick-amounts button{font-size:10px}
+  .market-sale-page .market-quote-rows>div{gap:5px}
+  .market-sale-page .sale-allocation-toggle{padding:12px 9px}
+  .market-sale-page .sale-allocation-toggle>strong{font-size:clamp(21px,6.7vw,27px)!important}
+  section.inner-page:has(.wallet-connect-card) .profile-row>b{font-size:11px}
+}
