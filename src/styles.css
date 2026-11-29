@@ -1780,3 +1780,8 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
   .market-sale-page .sale-allocation-toggle>strong{font-size:clamp(21px,6.7vw,27px)!important}
   section.inner-page:has(.wallet-connect-card) .profile-row>b{font-size:11px}
 }
+
+
+/* Final Mining layout correction requested: remove the hourly pill above the balance and the duplicate reward/cycle cards below. Keep the live hourly metric inside the mining dashboard footer and all reward/cycle data intact. */
+.mining-page-redesign .mining-top-strip{display:none!important}
+.mining-page-redesign>.stats{display:none!important}
