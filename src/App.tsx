@@ -65,6 +65,7 @@ function Header({ language, onLanguageChange }: { language: LanguageCode; onLang
 
 type MiningStatus = { verified: boolean; wallet_address?: string | null; cycle: { id: string; status: string; started_at: string; ends_at: string; total_reward: string; base_reward?: string; holding_bonus?: string; purchase_bonus?: string } | null; earned: string; pending: string; purchase_bonus?: { purchased_total: string; purchase_bonus_daily: string; base_reward: string; daily_reward: string; bonus_rate: number } }
 type LeaderboardEntry = { rank: number; name: string; total: number; mining: number; tasks: number; referrals: number }
+type ReferralEventEntry = { rank: number; name: string; valid_referrals: number }
 function ArnoldWorkoutMascot({ active, t }: { active: boolean; t: (phrase: string) => string }) {
   const animationUrl = 'https://gateway.pinata.cloud/ipfs/bafybeif3wxsbkq75ukpdk2xzomrgp4ph6i2sz3bggsmsyjjrov5y6sqsue'
   return <div className={active ? 'arnold-mascot is-training' : 'arnold-mascot is-resting'} aria-label={t(active ? 'Arnold entrenando mientras mina' : 'Arnold listo para minar')}>
@@ -104,6 +105,30 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
   const [rankingError, setRankingError] = useState('')
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [myRank, setMyRank] = useState<number | null>(null)
+  const [eventMenuOpen, setEventMenuOpen] = useState(false)
+  const [eventView, setEventView] = useState<'menu' | 'leaderboard' | 'rules'>('menu')
+  const [eventLoading, setEventLoading] = useState(false)
+  const [eventError, setEventError] = useState('')
+  const [eventLeaderboard, setEventLeaderboard] = useState<ReferralEventEntry[]>([])
+  const [eventMyRank, setEventMyRank] = useState<number | null>(null)
+  const loadEventLeaderboard = async () => {
+    if (!WebApp.initData) { setEventError('Abre ARNOLD desde el bot oficial de Telegram.'); return }
+    setEventLoading(true)
+    setEventError('')
+    try {
+      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'event_leaderboard', initData: WebApp.initData })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(data?.error || 'No se pudo cargar la tabla de posiciones')
+      setEventLeaderboard(Array.isArray(data.leaderboard) ? data.leaderboard : [])
+      setEventMyRank(typeof data.my_rank === 'number' ? data.my_rank : null)
+    } catch (error) {
+      setEventError(error instanceof Error ? error.message : 'No se pudo cargar la tabla de posiciones')
+    } finally { setEventLoading(false) }
+  }
+  const openEventLeaderboard = () => { setEventView('leaderboard'); void loadEventLeaderboard() }
   const loadLeaderboard = async () => {
     if (!WebApp.initData) { setRankingError(t('Abre ARNOLD desde el bot oficial de Telegram.')); return }
     setRankingLoading(true)
@@ -152,10 +177,12 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
     <div className="mining-banner-wrap">
       <img className="mining-banner-image" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeibcbq7akhhr7nvlceupzbp7fdv6g4tt7fqliux6437242pkblpjva" alt="ARNOLD mining banner" fetchPriority="high" />
     </div>
-    <button className="ranking-entry-card" type="button" onClick={() => { setRankingOpen(true); void loadLeaderboard() }} aria-haspopup="dialog">
-      <span className="ranking-entry-trophy" aria-hidden="true">🏆</span>
-      <span className="ranking-entry-copy"><b>{t('ARNOLD LEADERBOARD')}</b><small>{t('See top earners from mining, tasks and referrals')}</small></span>
-      <span className="ranking-entry-action">{t('VIEW')} <span>›</span></span>
+    <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog">
+      <span className="referral-race-entry-kicker">🏆 EVENTO ESPECIAL · 30 DÍAS</span>
+      <strong>ARNOLD REFERRAL RACE</strong>
+      <span className="referral-race-entry-prize">100 GRAM EN PREMIOS</span>
+      <span className="referral-race-entry-date">INICIA 1 DIC · 2:00 PM UTC</span>
+      <span className="referral-race-entry-action">ENTRAR AL EVENTO <b>›</b></span>
     </button>
     <section className="earnings-summary" aria-label={t("EARNINGS SUMMARY")}>
       <div className="earnings-summary-head">
@@ -212,6 +239,49 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
     </button>
     <div className="notice notice-large"><ShieldCheck size={17} /><span>{t('La recompensa se confirma en el servidor al completar el ciclo. El contador es solo una estimación visual.')}</span></div>
     <div className="section-footnote">{t('Total supply: 1,000,000 $ARNOLD · Mining allocation: 500,000 $ARNOLD')}</div>
+    {eventMenuOpen && <div className="event-modal-backdrop" role="presentation" onClick={() => setEventMenuOpen(false)}>
+      <section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="referral-event-title" onClick={event => event.stopPropagation()}>
+        <button className="event-modal-close" type="button" onClick={() => setEventMenuOpen(false)} aria-label="Cerrar evento">×</button>
+        <div className="event-modal-trophy">🏆</div>
+        <div className="event-modal-kicker">ARNOLD · EVENTO OFICIAL</div>
+        <h2 id="referral-event-title">REFERRAL RACE</h2>
+        {eventView === 'menu' && <>
+          <p className="event-modal-intro">Invita amigos, consigue referidos válidos y compite por una parte de los 100 GRAM.</p>
+          <button className="event-menu-option" type="button" onClick={openEventLeaderboard}><span>🏆</span><b>Tabla de posiciones</b><i>›</i></button>
+          <button className="event-menu-option" type="button" onClick={() => setEventView('rules')}><span>📜</span><b>Reglas del evento</b><i>›</i></button>
+          <div className="event-mini-date">1 DICIEMBRE 2026 · 2:00 PM UTC — 31 DICIEMBRE 2026 · 2:00 PM UTC</div>
+        </>}
+        {eventView === 'leaderboard' && <>
+          <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>‹ VOLVER AL MENÚ</button>
+          <p className="event-modal-intro">Clasificación por cantidad de referidos válidos verificados durante el evento.</p>
+          {eventMyRank !== null && <div className="event-my-rank"><span>TU POSICIÓN</span><b>#{eventMyRank}</b></div>}
+          {eventLoading ? <div className="event-state">Cargando tabla de posiciones…</div>
+            : eventError ? <div className="event-state event-state-error">{eventError}<button type="button" onClick={() => void loadEventLeaderboard()}>INTENTAR DE NUEVO</button></div>
+            : eventLeaderboard.length === 0 ? <div className="event-state">Todavía no hay referidos válidos registrados para este evento.</div>
+            : <div className="event-ranking-list">{eventLeaderboard.map(entry => <article className={'event-ranking-row' + (entry.rank <= 3 ? ' is-podium' : '')} key={entry.rank}>
+                <span className="event-ranking-place">{entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '#' + entry.rank}</span>
+                <b>{entry.name}</b><strong>{entry.valid_referrals}<small>REFERIDOS</small></strong>
+              </article>)}</div>}
+          <button className="event-refresh" type="button" disabled={eventLoading} onClick={() => void loadEventLeaderboard()}>ACTUALIZAR TABLA</button>
+        </>}
+        {eventView === 'rules' && <>
+          <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>‹ VOLVER AL MENÚ</button>
+          <div className="event-rules-scroll">
+            <div className="event-rule-highlight"><span>DURACIÓN</span><b>30 DÍAS</b><small>1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC</small></div>
+            <h3>¿CÓMO PARTICIPAR?</h3>
+            <p>Comparte tu enlace personal de referidos de ARNOLD. Solo cuentan las invitaciones registradas durante el evento cuyos invitados conecten su wallet y completen la verificación pagando 0.10 GRAM antes del cierre.</p>
+            <p>Cada usuario invitado cuenta una sola vez. No se permiten auto-referidos ni cuentas duplicadas.</p>
+            <h3>PREMIOS · 100 GRAM</h3>
+            <div className="event-prize-row"><span>🥇 1.º lugar</span><b>50 GRAM</b></div>
+            <div className="event-prize-row"><span>🥈 2.º lugar</span><b>30 GRAM</b></div>
+            <div className="event-prize-row"><span>🥉 3.º lugar</span><b>10 GRAM</b></div>
+            <div className="event-prize-row"><span>4.º al 6.º lugar</span><b>2 GRAM c/u</b></div>
+            <div className="event-prize-row"><span>7.º al 10.º lugar</span><b>1 GRAM c/u</b></div>
+            <div className="event-manual-note"><b>NOTA SOBRE LOS PREMIOS</b><span>Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.</span></div>
+          </div>
+        </>}
+      </section>
+    </div>}
     {boostOpen && <div className="boost-modal-backdrop" role="presentation" onClick={() => setBoostOpen(false)}>
       <section className="boost-modal" role="dialog" aria-modal="true" aria-labelledby="boost-modal-title" onClick={event => event.stopPropagation()}>
         <button className="boost-modal-close" type="button" onClick={() => setBoostOpen(false)} aria-label={t('Cerrar')}>×</button>
