@@ -578,6 +578,7 @@ body{background:#050505}
 
 /* ARNOLD Referral Race event card and in-app menu */
 .referral-race-entry{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;margin:0 0 17px;padding:17px 15px 14px;border:1px solid #f3bd5f99;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#8a4b13aa,transparent 70%),linear-gradient(145deg,#2a190b,#100b07 72%);color:#ffe5ad;text-align:center;box-shadow:0 10px 28px #0008,inset 0 1px #fff2;cursor:pointer;position:relative;overflow:hidden}
+.referral-race-art{display:block;width:calc(100% + 30px);height:auto;max-height:190px;object-fit:cover;object-position:center 42%;margin:-17px -15px 5px;border-bottom:1px solid #f3bd5f66;filter:saturate(1.08)}
 .referral-race-entry:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffd88a12 50%,transparent 80%);animation:referral-race-shine 4s ease-in-out infinite}
 .referral-race-entry>*{position:relative}
 .referral-race-entry-kicker{font-size:8px;font-weight:950;letter-spacing:1.7px;color:#ffd47b}
