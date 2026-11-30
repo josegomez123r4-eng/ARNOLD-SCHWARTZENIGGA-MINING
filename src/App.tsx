@@ -283,7 +283,8 @@ function EventsPage() {
       <h1><CalendarDays size={24} /> EVENTS</h1>
       <p>Competiciones, retos y recompensas oficiales de ARNOLD.</p>
     </div>
-      <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog">
+      <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label="Entrar a ARNOLD Referral Race">
+        <img className="referral-race-art" src="/arnold-referral-race.svg" alt="ARNOLD Referral Race: evento de competencia con trofeo dorado" />
         <span className="referral-race-entry-kicker">🏆 EVENTO ESPECIAL · 30 DÍAS</span>
         <strong>ARNOLD REFERRAL RACE</strong>
         <span className="referral-race-entry-prize">100 GRAM EN PREMIOS</span>
