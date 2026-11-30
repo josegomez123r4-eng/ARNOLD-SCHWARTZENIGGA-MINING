@@ -177,6 +177,11 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
     <div className="mining-banner-wrap">
       <img className="mining-banner-image" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeibcbq7akhhr7nvlceupzbp7fdv6g4tt7fqliux6437242pkblpjva" alt="ARNOLD mining banner" fetchPriority="high" />
     </div>
+    <button className="ranking-entry-card" type="button" onClick={() => { setRankingOpen(true); void loadLeaderboard() }} aria-haspopup="dialog">
+      <span className="ranking-entry-trophy" aria-hidden="true">🏆</span>
+      <span className="ranking-entry-copy"><b>{t('ARNOLD LEADERBOARD')}</b><small>{t('See top earners from mining, tasks and referrals')}</small></span>
+      <span className="ranking-entry-action">{t('VIEW')} <span>›</span></span>
+    </button>
     <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog">
       <span className="referral-race-entry-kicker">🏆 EVENTO ESPECIAL · 30 DÍAS</span>
       <strong>ARNOLD REFERRAL RACE</strong>
