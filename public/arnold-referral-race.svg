@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="Arnold Referral Race golden trophy event artwork">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090806"/><stop offset=".55" stop-color="#3a2109"/><stop offset="1" stop-color="#080706"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffdc77" stop-opacity=".9"/><stop offset="1" stop-color="#f59b16" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2b3"/><stop offset=".35" stop-color="#ffc64f"/><stop offset="1" stop-color="#9a4d09"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffdb9c"/><stop offset="1" stop-color="#a95019"/></linearGradient>
+ <filter id="shine"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="900" height="420" fill="url(#bg)"/>
+<ellipse cx="560" cy="215" rx="300" ry="230" fill="url(#glow)" opacity=".55"/>
+<g opacity=".28" stroke="#ffc75b" fill="none"><path d="M0 90L220 0 410 110 650 0 900 100M0 330L220 220 430 390 650 260 900 370"/><path d="M80 0V420M220 0V420M760 0V420M860 0V420"/></g>
+<g fill="#ffcf65"><circle cx="95" cy="80" r="4"/><circle cx="220" cy="25" r="3"/><circle cx="395" cy="80" r="4"/><circle cx="770" cy="70" r="4"/><circle cx="850" cy="190" r="3"/></g>
+<path d="M0 340 Q180 285 360 340 T900 330V420H0Z" fill="#100b06" stroke="#b87923" stroke-width="3"/>
+<!-- muscular mascot silhouette -->
+<g transform="translate(565 28)">
+ <path d="M95 88Q76 38 116 14Q160 -8 195 26Q222 54 198 103L175 125 111 120Z" fill="#21140d" stroke="#ffc45b" stroke-width="5"/>
+ <path d="M105 48Q145 21 194 52L184 76Q146 64 112 79Z" fill="#080808" stroke="#dca33c" stroke-width="3"/>
+ <path d="M108 117Q52 105 20 155Q-2 196 31 238L90 255 135 190 191 252 245 222Q270 177 224 143Q190 117 168 119Z" fill="url(#skin)" stroke="#ffd77b" stroke-width="5"/>
+ <path d="M25 160Q-20 134 -42 165Q-58 198 -25 222L38 214 60 183Z" fill="url(#skin)" stroke="#ffc65c" stroke-width="5"/>
+ <path d="M210 147Q255 100 294 122Q326 143 303 180L250 219 215 198Z" fill="url(#skin)" stroke="#ffc65c" stroke-width="5"/>
+ <path d="M87 123L108 208 159 233 190 160 170 118Z" fill="#17110c"/>
+ <path d="M111 70Q148 85 184 69" stroke="#ffe5b0" stroke-width="4" fill="none"/>
+</g>
+<!-- trophy and laurel -->
+<g transform="translate(400 170)">
+ <path d="M-58 0H58L48 83Q0 135 -48 83Z" fill="url(#gold)" stroke="#fff0b0" stroke-width="4"/>
+ <path d="M-58 12Q-112 -5 -104 44Q-97 82 -48 78M58 12Q112 -5 104 44Q97 82 48 78" fill="none" stroke="url(#gold)" stroke-width="14"/>
+ <path d="M-15 105H15V139H-15Z" fill="url(#gold)"/><path d="M-48 145H48V158H-48Z" fill="url(#gold)"/>
+ <path d="M0 22L10 43 33 46 16 62 20 84 0 73 -20 84 -16 62 -33 46 -10 43Z" fill="#fff0b2"/>
+</g>
+<g fill="none" stroke="#f4bd50" stroke-width="7" stroke-linecap="round">
+ <path d="M295 300Q230 260 246 200M295 300Q260 300 250 275M295 300Q270 260 270 235"/>
+ <path d="M505 300Q570 260 554 200M505 300Q540 300 550 275M505 300Q530 260 530 235"/>
+</g>
+<g fill="url(#gold)" stroke="#6d390a" stroke-width="3"><ellipse cx="155" cy="354" rx="54" ry="14"/><rect x="101" y="315" width="108" height="39"/><ellipse cx="155" cy="315" rx="54" ry="14"/><ellipse cx="675" cy="354" rx="54" ry="14"/><rect x="621" y="315" width="108" height="39"/><ellipse cx="675" cy="315" rx="54" ry="14"/></g>
+<g fill="#ffda7d" opacity=".8"><path d="M60 120l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M820 285l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M505 45l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>
+</svg>
