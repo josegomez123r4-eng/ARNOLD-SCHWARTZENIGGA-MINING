@@ -181,7 +181,7 @@ Deno.serve(async (req: Request) => {
         return { telegram_id: telegramId, name: name.slice(0, 24), valid_referrals: counts.get(telegramId) ?? 0 };
       }).sort((a, b) => b.valid_referrals - a.valid_referrals || a.telegram_id.localeCompare(b.telegram_id));
       const myIndex = ranked.findIndex(entry => entry.telegram_id === telegramId);
-      const leaderboard = ranked.slice(0, 10).map((entry, index) => ({
+      const leaderboard = ranked.slice(0, 100).map((entry, index) => ({
         rank: index + 1, name: entry.name, valid_referrals: entry.valid_referrals
       }));
       return json(200, { leaderboard, my_rank: myIndex >= 0 ? myIndex + 1 : null });
