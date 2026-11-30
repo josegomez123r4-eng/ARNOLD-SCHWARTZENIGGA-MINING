@@ -116,7 +116,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
     setEventLoading(true)
     setEventError('')
     try {
-      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
+      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-event-leaderboard', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'event_leaderboard', initData: WebApp.initData })
       })
