@@ -574,3 +574,54 @@ body{background:#050505}
 .tasks-banner-wrap{width:100%;margin:0 auto 16px;overflow:hidden;border:1px solid #ffad3952;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#58300f55,transparent 72%),#090806;box-shadow:0 12px 30px #0008;line-height:0}
 .tasks-banner-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center}
 .checkin-card{margin:0 0 16px}
+
+
+/* ARNOLD Referral Race event card and in-app menu */
+.referral-race-entry{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;margin:0 0 17px;padding:17px 15px 14px;border:1px solid #f3bd5f99;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#8a4b13aa,transparent 70%),linear-gradient(145deg,#2a190b,#100b07 72%);color:#ffe5ad;text-align:center;box-shadow:0 10px 28px #0008,inset 0 1px #fff2;cursor:pointer;position:relative;overflow:hidden}
+.referral-race-entry:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffd88a12 50%,transparent 80%);animation:referral-race-shine 4s ease-in-out infinite}
+.referral-race-entry>*{position:relative}
+.referral-race-entry-kicker{font-size:8px;font-weight:950;letter-spacing:1.7px;color:#ffd47b}
+.referral-race-entry>strong{font:950 clamp(25px,7vw,34px) 'Barlow Condensed',sans-serif;letter-spacing:1.1px;color:#fff0c9;text-shadow:0 0 20px #ff9c2b66}
+.referral-race-entry-prize{font-size:14px;font-weight:1000;letter-spacing:1.6px;color:#ffcb63}
+.referral-race-entry-date{font-size:8px;font-weight:800;letter-spacing:.7px;color:#c5a77a}
+.referral-race-entry-action{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:5px;padding:12px 10px;border:1px solid #ffe09a;border-radius:10px;background:linear-gradient(100deg,#f2b84f,#ffe3a0 52%,#e4a137);color:#241505;font-size:10px;font-weight:1000;letter-spacing:1px;box-shadow:0 0 18px #eaa83b55}
+.referral-race-entry-action b{font-size:20px;line-height:10px}
+@keyframes referral-race-shine{0%,100%{opacity:.3}50%{opacity:1}}
+.event-modal-backdrop{position:fixed;z-index:60;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#000e;backdrop-filter:blur(9px)}
+.event-modal{position:relative;width:min(100%,480px);max-height:min(90dvh,780px);overflow:hidden;display:flex;flex-direction:column;padding:23px 16px 16px;border:1px solid #e9b95b88;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#55320f,#17100a 62%);box-shadow:0 25px 90px #000e;color:#f8e5bf}
+.event-modal-close{position:absolute;z-index:2;top:11px;right:12px;width:31px;height:31px;border:1px solid #ffffff2b;border-radius:50%;background:#20170e;color:#f7d69b;font-size:22px}
+.event-modal-trophy{text-align:center;font-size:36px;filter:drop-shadow(0 4px 12px #f7b33c66)}
+.event-modal-kicker{text-align:center;margin-top:5px;color:#d4aa62;font-size:8px;font-weight:900;letter-spacing:1.7px}
+.event-modal h2{margin:4px 0 8px;text-align:center;font:950 31px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;color:#ffe0a0}
+.event-modal-intro{max-width:330px;margin:0 auto 15px;text-align:center;color:#bda985;font-size:9px;line-height:1.55}
+.event-menu-option{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 9px;padding:15px 13px;border:1px solid #e2b55f55;border-radius:12px;background:linear-gradient(110deg,#33200e,#17100a 75%);color:#ffe1a1;text-align:left}
+.event-menu-option>span{font-size:22px}.event-menu-option>b{flex:1;font-size:11px;font-weight:950;letter-spacing:.3px}.event-menu-option>i{font-style:normal;font-size:22px;color:#ffd17b}
+.event-mini-date{margin-top:7px;text-align:center;color:#a8916d;font-size:7px;font-weight:800;letter-spacing:.55px;line-height:1.6}
+.event-back-link{align-self:flex-start;margin:0 0 10px;padding:6px 0;border:0;background:none;color:#e4b967;font-size:8px;font-weight:950;letter-spacing:1px}
+.event-my-rank{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:10px 12px;border:1px solid #e5b24e66;border-radius:10px;background:#f2b94b12}
+.event-my-rank span{font-size:8px;font-weight:900;letter-spacing:1px;color:#d8b977}.event-my-rank b{font:900 21px 'Barlow Condensed',sans-serif;color:#ffda7d}
+.event-state{padding:22px 10px;text-align:center;color:#c7b18a;font-size:10px;line-height:1.6}
+.event-state-error{color:#ffc2a7}.event-state button{display:block;margin:10px auto 0;padding:8px 14px;border:1px solid #e8b85866;border-radius:9px;background:#25190d;color:#ffdc9a;font-size:8px;font-weight:900}
+.event-ranking-list{display:flex;flex-direction:column;gap:7px;overflow:auto;min-height:0}
+.event-ranking-row{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #ffffff14;border-radius:11px;background:#ffffff08}
+.event-ranking-row.is-podium{border-color:#e7b55a50;background:#f0b84c0d}
+.event-ranking-place{width:27px;flex:none;text-align:center;font-size:15px;font-weight:900;color:#f3d18d}
+.event-ranking-row>b{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe8bd;font-size:10px}
+.event-ranking-row>strong{flex:none;text-align:right;color:#ffd47a;font:900 16px 'Barlow Condensed',sans-serif}
+.event-ranking-row>strong small{display:block;color:#a99167;font:800 7px sans-serif;letter-spacing:.6px}
+.event-refresh{width:100%;flex:none;min-height:40px;margin-top:12px;border:1px solid #e7b65b66;border-radius:10px;background:linear-gradient(100deg,#a9651b,#68400f);color:#fff0ce;font-size:9px;font-weight:950;letter-spacing:1px}
+.event-refresh:disabled{opacity:.55}
+.event-rules-scroll{overflow:auto;min-height:0;padding-right:2px;color:#d9c39e;font-size:9px;line-height:1.65}
+.event-rules-scroll h3{margin:14px 0 7px;color:#ffda8d;font-size:10px;letter-spacing:.8px}
+.event-rules-scroll p{margin:0 0 9px}
+.event-rule-highlight{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid #e5b24e55;border-radius:11px;background:#f2b94b0e;text-align:center}
+.event-rule-highlight>span{color:#d4aa62;font-size:8px;font-weight:900;letter-spacing:1px}
+.event-rule-highlight>b{color:#ffe1a1;font:900 22px 'Barlow Condensed',sans-serif}
+.event-rule-highlight>small{color:#bda985;font-size:8px}
+.event-prize-row{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #ffffff12}
+.event-prize-row b{color:#ffda8d;white-space:nowrap}
+.event-manual-note{display:flex;flex-direction:column;gap:5px;margin-top:13px;padding:12px;border:1px solid #dba84c66;border-radius:11px;background:#f2b94b12;color:#f5dfb6}
+.event-manual-note>b{color:#ffda8d;font-size:8px;letter-spacing:.8px}
+.event-manual-note>span{font-size:9px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.referral-race-entry:before{animation:none}}
+
