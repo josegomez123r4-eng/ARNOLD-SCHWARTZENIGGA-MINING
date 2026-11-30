@@ -55,16 +55,31 @@ Deno.serve(async (req: Request) => {
     if (!SERVICE_KEY) return json(500, { error: "SUPABASE_SERVICE_ROLE_KEY_MISSING" });
     const body = await req.json();
     const telegramId = await verifyTelegramInitData(String(body.initData ?? ""));
-    const { data: attributions, error: attributionError } = await admin.from("referral_attributions")
-      .select("referrer_telegram_id,referred_telegram_id,created_at")
-      .gte("created_at", EVENT_START).lt("created_at", EVENT_END);
-    if (attributionError) throw attributionError;
-    const invitedIds = Array.from(new Set((attributions ?? []).map((row: any) => String(row.referred_telegram_id))));
+    const attributions: any[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await admin.from("referral_attributions")
+        .select("referrer_telegram_id,referred_telegram_id,created_at")
+        .gte("created_at", EVENT_START).lt("created_at", EVENT_END)
+        .order("created_at", { ascending: true }).range(offset, offset + 999);
+      if (error) throw error;
+      attributions.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+    const invitedIds = Array.from(new Set(attributions.map((row: any) => String(row.referred_telegram_id))));
     if (!invitedIds.length) return json(200, { leaderboard: [], my_rank: null });
-    const { data: walletLinks, error: walletLinksError } = await admin.from("telegram_wallet_links")
-      .select("telegram_user_id,verified_at").in("telegram_user_id", invitedIds);
-    if (walletLinksError) throw walletLinksError;
-    const eligibleIds = new Set((walletLinks ?? [])
+    const walletLinks: any[] = [];
+    for (let start = 0; start < invitedIds.length; start += 500) {
+      const idBatch = invitedIds.slice(start, start + 500);
+      for (let offset = 0; ; offset += 1000) {
+        const { data, error } = await admin.from("telegram_wallet_links")
+          .select("telegram_user_id,verified_at").in("telegram_user_id", idBatch)
+          .range(offset, offset + 999);
+        if (error) throw error;
+        walletLinks.push(...(data ?? []));
+        if (!data || data.length < 1000) break;
+      }
+    }
+    const eligibleIds = new Set(walletLinks
       .filter((row: any) => row.verified_at && new Date(row.verified_at).getTime() <= new Date(EVENT_END).getTime())
       .map((row: any) => String(row.telegram_user_id)));
     const counts = new Map<string, number>();
@@ -77,10 +92,15 @@ Deno.serve(async (req: Request) => {
     }
     const referrerIds = Array.from(counts.keys());
     if (!referrerIds.length) return json(200, { leaderboard: [], my_rank: null });
-    const { data: profiles, error: profilesError } = await admin.schema("arnold").from("user_profiles")
-      .select("telegram_user_id,telegram_username,display_name").in("telegram_user_id", referrerIds);
-    if (profilesError) throw profilesError;
-    const profileById = new Map((profiles ?? []).map((profile: any) => [String(profile.telegram_user_id), profile]));
+    const profiles: any[] = [];
+    for (let start = 0; start < referrerIds.length; start += 500) {
+      const idBatch = referrerIds.slice(start, start + 500);
+      const { data, error } = await admin.schema("arnold").from("user_profiles")
+        .select("telegram_user_id,telegram_username,display_name").in("telegram_user_id", idBatch);
+      if (error) throw error;
+      profiles.push(...(data ?? []));
+    }
+    const profileById = new Map(profiles.map((profile: any) => [String(profile.telegram_user_id), profile]));
     const ranked = referrerIds.map(id => {
       const profile: any = profileById.get(id);
       const username = String(profile?.telegram_username ?? "").replace(/^@/, "");
