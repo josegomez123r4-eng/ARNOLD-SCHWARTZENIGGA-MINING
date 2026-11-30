@@ -146,6 +146,47 @@ Deno.serve(async (req: Request) => {
     }
 
 
+    if (action === "event_leaderboard") {
+      const EVENT_START = "2026-12-01T14:00:00.000Z";
+      const EVENT_END = "2026-12-31T14:00:00.000Z";
+      const { data: attributions, error: attributionError } = await admin.from("referral_attributions")
+        .select("referrer_telegram_id,referred_telegram_id,created_at")
+        .gte("created_at", EVENT_START).lt("created_at", EVENT_END);
+      if (attributionError) throw attributionError;
+      const invitedIds = Array.from(new Set((attributions ?? []).map((row: any) => String(row.referred_telegram_id))));
+      if (!invitedIds.length) return json(200, { leaderboard: [], my_rank: null });
+      const { data: walletLinks, error: walletLinksError } = await admin.from("telegram_wallet_links")
+        .select("telegram_user_id,verified_at").in("telegram_user_id", invitedIds);
+      if (walletLinksError) throw walletLinksError;
+      const eligibleIds = new Set((walletLinks ?? [])
+        .filter((row: any) => row.verified_at && new Date(row.verified_at).getTime() <= new Date(EVENT_END).getTime())
+        .map((row: any) => String(row.telegram_user_id)));
+      const counts = new Map<string, number>();
+      for (const row of attributions ?? []) {
+        const referrerId = String(row.referrer_telegram_id);
+        const referredId = String(row.referred_telegram_id);
+        if (eligibleIds.has(referredId) && referrerId !== referredId) counts.set(referrerId, (counts.get(referrerId) ?? 0) + 1);
+      }
+      const referrerIds = Array.from(counts.keys());
+      if (!referrerIds.length) return json(200, { leaderboard: [], my_rank: null });
+      const { data: profiles, error: profilesError } = await admin.schema("arnold").from("user_profiles")
+        .select("telegram_user_id,telegram_username,display_name").in("telegram_user_id", referrerIds);
+      if (profilesError) throw profilesError;
+      const profileById = new Map((profiles ?? []).map((profile: any) => [String(profile.telegram_user_id), profile]));
+      const ranked = referrerIds.map(telegramId => {
+        const profile: any = profileById.get(telegramId);
+        const username = String(profile?.telegram_username ?? "").replace(/^@/, "");
+        const displayName = String(profile?.display_name ?? "").trim();
+        const name = username ? "@" + username : displayName || "ARNOLD Miner";
+        return { telegram_id: telegramId, name: name.slice(0, 24), valid_referrals: counts.get(telegramId) ?? 0 };
+      }).sort((a, b) => b.valid_referrals - a.valid_referrals || a.telegram_id.localeCompare(b.telegram_id));
+      const myIndex = ranked.findIndex(entry => entry.telegram_id === telegramId);
+      const leaderboard = ranked.slice(0, 10).map((entry, index) => ({
+        rank: index + 1, name: entry.name, valid_referrals: entry.valid_referrals
+      }));
+      return json(200, { leaderboard, my_rank: myIndex >= 0 ? myIndex + 1 : null });
+    }
+
     if (action === "earnings" || action === "claim") {
       const { data: profile, error: profileError } = await admin.schema("arnold").from("user_profiles")
         .select("user_id").eq("telegram_user_id", telegramId).maybeSingle();
