@@ -286,7 +286,7 @@ function EventsPage() {
       <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label="Entrar a ARNOLD Referral Race">
         <span className="referral-race-art-wrap">
           <img className="referral-race-art" src="/arnold-referral-race.svg" alt="ARNOLD Referral Race: evento de competencia con trofeo dorado" />
-          <img className="referral-race-logo" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeid7ztv2vpc77hkdcuvsh7y3dbg54tqair2qve4" alt="ARNOLD" />
+          <img className="referral-race-logo" src="/arnold-icon.png" alt="ARNOLD" />
         </span>
         <span className="referral-race-entry-kicker">🏆 EVENTO ESPECIAL · 30 DÍAS</span>
         <strong>ARNOLD REFERRAL RACE</strong>
