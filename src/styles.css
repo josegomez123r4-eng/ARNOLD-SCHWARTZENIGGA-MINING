@@ -2086,3 +2086,39 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
   .home-referral-race-overlay strong{font-size:clamp(18px,5.8vw,24px)}
   .home-referral-race-overlay small{font-size:7px;letter-spacing:.8px}
 }
+
+/* Full-screen ARNOLD startup intro */
+.arnold-intro-screen{
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;padding:calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 42%,#182b25 0%,#0b1114 42%,#050709 100%);
+  color:#fff;animation:arnold-intro-enter .35s ease-out both;
+}
+.arnold-intro-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(#77f34b22 1px,transparent 1px),linear-gradient(90deg,#77f34b22 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
+}
+.arnold-intro-brand{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font:950 27px 'Orbitron',sans-serif;letter-spacing:4px;color:#f4f0e7;text-shadow:0 0 18px #8ef34b55}
+.arnold-intro-mark{display:grid;place-items:center;width:39px;height:39px;border:2px solid #a3f34e;border-radius:50%;color:#a3f34e;font:950 24px 'Orbitron',sans-serif;box-shadow:0 0 18px #8ef34b66,inset 0 0 12px #8ef34b33}
+.arnold-intro-hero{position:relative;display:grid;place-items:center;width:min(82vw,390px);height:min(48vh,390px);margin:10px 0 2px}
+.arnold-intro-ring{position:absolute;width:82%;aspect-ratio:1;border:1px solid #a1f24b88;border-radius:50%;box-shadow:0 0 30px #8ef34b33,inset 0 0 35px #8ef34b22;animation:arnold-intro-pulse 1.7s ease-in-out infinite}
+.arnold-intro-ring:before,.arnold-intro-ring:after{content:"";position:absolute;inset:8%;border:1px dashed #e9b94c77;border-radius:50%;animation:arnold-intro-spin 18s linear infinite}
+.arnold-intro-ring:after{inset:-8%;border-style:solid;border-color:#a1f24b33;animation-direction:reverse;animation-duration:26s}
+.arnold-intro-hero img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 15px 28px #000b) drop-shadow(0 0 18px #91ed4c44)}
+.arnold-intro-copy{position:relative;z-index:1;text-align:center;width:100%;max-width:440px}
+.arnold-intro-copy h1{margin:0;color:#f6c64f;font:950 clamp(25px,7vw,38px)/.98 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-shadow:0 3px 0 #65400e,0 0 18px #f6b83c66}
+.arnold-intro-copy p{margin:10px 0 0;color:#f4f0e7;font:800 11px 'Orbitron',sans-serif;letter-spacing:3px}
+.arnold-intro-loader{position:relative;z-index:1;width:min(78vw,330px);margin-top:30px}
+.arnold-intro-loader-track{height:13px;padding:2px;overflow:hidden;border:1px solid #a1f24b99;border-radius:99px;background:#121a17;box-shadow:0 0 17px #8ef34b33}
+.arnold-intro-loader-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#62c936,#d8ff77,#f3c54d);box-shadow:0 0 12px #a1f24b;animation:arnold-intro-load 3.2s cubic-bezier(.2,.7,.2,1) forwards}
+.arnold-intro-loader-caption{display:flex;justify-content:space-between;margin-top:9px;color:#cbd5c0;font:700 9px 'Orbitron',sans-serif;letter-spacing:1.5px}
+.arnold-intro-loader-caption b{color:#a1f24b}
+.arnold-intro-footer{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));color:#a1f24b88;font:800 9px 'Orbitron',sans-serif;letter-spacing:4px}
+.arnold-intro-footer i{color:#f4c34b;font-style:normal;padding:0 5px}
+@keyframes arnold-intro-load{to{width:100%}}
+@keyframes arnold-intro-pulse{50%{transform:scale(1.035);opacity:.65}}
+@keyframes arnold-intro-spin{to{transform:rotate(360deg)}}
+@keyframes arnold-intro-enter{from{opacity:0}to{opacity:1}}
+@media(max-height:650px){.arnold-intro-hero{height:38vh}.arnold-intro-loader{margin-top:18px}.arnold-intro-brand{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.arnold-intro-screen,.arnold-intro-ring,.arnold-intro-ring:before,.arnold-intro-ring:after{animation:none}.arnold-intro-loader-track span{animation-duration:.2s}}
