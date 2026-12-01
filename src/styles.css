@@ -2111,7 +2111,7 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .arnold-intro-copy p{margin:10px 0 0;color:#f4f0e7;font:800 11px 'Orbitron',sans-serif;letter-spacing:3px}
 .arnold-intro-loader{position:relative;z-index:1;width:min(78vw,330px);margin-top:30px}
 .arnold-intro-loader-track{height:13px;padding:2px;overflow:hidden;border:1px solid #a1f24b99;border-radius:99px;background:#121a17;box-shadow:0 0 17px #8ef34b33}
-.arnold-intro-loader-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#62c936,#d8ff77,#f3c54d);box-shadow:0 0 12px #a1f24b;animation:arnold-intro-load 3.2s cubic-bezier(.2,.7,.2,1) forwards}
+.arnold-intro-loader-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#62c936,#d8ff77,#f3c54d);box-shadow:0 0 12px #a1f24b;animation:arnold-intro-load 7s cubic-bezier(.2,.7,.2,1) forwards}
 .arnold-intro-loader-caption{display:flex;justify-content:space-between;margin-top:9px;color:#cbd5c0;font:700 9px 'Orbitron',sans-serif;letter-spacing:1.5px}
 .arnold-intro-loader-caption b{color:#a1f24b}
 .arnold-intro-footer{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));color:#a1f24b88;font:800 9px 'Orbitron',sans-serif;letter-spacing:4px}
