@@ -248,6 +248,20 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
 
 
 function EventsPage({ t }: { t: (phrase: string) => string }) {
+    const eventStartsAt = Date.UTC(2026, 11, 2, 14, 0, 0)
+    const [countdownNow, setCountdownNow] = useState(Date.now())
+    useEffect(() => {
+      const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000)
+      return () => window.clearInterval(timer)
+    }, [])
+    const countdownSeconds = Math.max(0, Math.floor((eventStartsAt - countdownNow) / 1000))
+    const countdownParts = [
+      Math.floor(countdownSeconds / 86400),
+      Math.floor((countdownSeconds % 86400) / 3600),
+      Math.floor((countdownSeconds % 3600) / 60),
+      countdownSeconds % 60,
+    ]
+    const countdownClock = countdownParts.map(value => String(value).padStart(2, '0'))
     const [eventMenuOpen, setEventMenuOpen] = useState(false)
     const [eventView, setEventView] = useState<'menu' | 'leaderboard' | 'rules'>('menu')
     const [eventLoading, setEventLoading] = useState(false)
@@ -274,10 +288,20 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
     const openEventLeaderboard = () => { setEventView('leaderboard'); void loadEventLeaderboard() }
   
   return <section className="page-section events-page">
-    <div className="events-page-heading">
-      <div className="kicker">ARNOLD COMMUNITY</div>
-      <h1><CalendarDays size={24} /> {t('EVENTS')}</h1>
-      <p>{t('Competiciones, retos y recompensas oficiales de ARNOLD.')}</p>
+    <div className="events-page-heading events-hero-heading">
+      <div className="events-hero-kicker"><span className="events-kicker-line" /> ARNOLD COMMUNITY <span className="events-kicker-line" /></div>
+      <h1><CalendarDays size={25} /> {t('EVENTS')}</h1>
+      <div className="events-hero-title">{t('COMPETE. INVITE. WIN.')}</div>
+      <p>{t('The race is on. Bring your team, climb the leaderboard and claim your share of 100 GRAM.')}</p>
+      <div className="events-countdown" aria-live="off">
+        <div className="events-countdown-label"><span className="events-countdown-pulse" /> {countdownSeconds > 0 ? t('RACE STARTS IN') : t('THE RACE IS LIVE')}</div>
+        {countdownSeconds > 0
+          ? <div className="events-countdown-grid">
+              {countdownClock.map((value, index) => <div className="events-countdown-unit" key={index}><strong>{value}</strong><span>{t(['DAYS', 'HOURS', 'MINUTES', 'SECONDS'][index])}</span></div>)}
+            </div>
+          : <div className="events-live-message">{t('THE ARNOLD REFERRAL RACE HAS BEGUN')}</div>}
+        <div className="events-countdown-date"><Clock3 size={13} /> {t('DECEMBER 2, 2026 · 2:00 PM UTC')} <span>·</span> {t('8:00 AM HONDURAS')}</div>
+      </div>
     </div>
       <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label={t('Entrar a ARNOLD Referral Race')}>
         <span className="referral-race-art-wrap">
@@ -295,7 +319,7 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
             <p className="event-modal-intro">{t('Invita amigos, consigue referidos válidos y compite por una parte de los 100 GRAM.')}</p>
             <button className="event-menu-option" type="button" onClick={openEventLeaderboard}><span>🏆</span><b>{t('Tabla de posiciones')}</b><i>›</i></button>
             <button className="event-menu-option" type="button" onClick={() => setEventView('rules')}><span>📜</span><b>{t('Reglas del evento')}</b><i>›</i></button>
-            <div className="event-mini-date">{t('1 DICIEMBRE 2026 · 2:00 PM UTC — 31 DICIEMBRE 2026 · 2:00 PM UTC')}</div>
+            <div className="event-mini-date">{t('2 DICIEMBRE 2026 · 2:00 PM UTC — 1 ENERO 2027 · 2:00 PM UTC')}</div>
           </>}
           {eventView === 'leaderboard' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
@@ -313,7 +337,7 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
           {eventView === 'rules' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
             <div className="event-rules-scroll">
-              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>{t('1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC')}</small></div>
+              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>{t('2 dic 2026, 14:00 UTC — 1 ene 2027, 14:00 UTC')}</small></div>
               <h3>{t('¿CÓMO PARTICIPAR?')}</h3>
               <p>{t('Comparte tu enlace personal de referidos de ARNOLD. Solo cuentan las invitaciones registradas durante el evento cuyos invitados conecten su wallet y completen la verificación pagando 0.10 GRAM antes del cierre.')}</p>
               <p>{t('Cada usuario invitado cuenta una sola vez. No se permiten auto-referidos ni cuentas duplicadas.')}</p>
