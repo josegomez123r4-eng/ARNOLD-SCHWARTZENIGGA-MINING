@@ -20,7 +20,7 @@ declare global {
   }
 }
 import {
-  Clock3, Coins, Flame, Gift, Handshake, ListChecks, LockKeyhole,
+  CalendarDays, Clock3, Coins, Flame, Gift, Handshake, ListChecks, LockKeyhole,
   Pickaxe, ShoppingBag, ShieldCheck, Wallet, Zap, ArrowDownToLine
 } from 'lucide-react'
 
@@ -43,7 +43,7 @@ function normalizeTonAddress(address: string): string | null {
   } catch { return null }
 }
 
-type Tab = 'mining' | 'tasks' | 'referrals' | 'wallet' | 'market' | 'p2p'
+type Tab = 'mining' | 'tasks' | 'referrals' | 'wallet' | 'market' | 'events'
 
 const tabs = [
   { id: 'mining', label: 'MINING', icon: Pickaxe },
@@ -51,7 +51,7 @@ const tabs = [
   { id: 'referrals', label: 'REFERRALS', icon: Gift },
   { id: 'wallet', label: 'WALLET', icon: Wallet },
   { id: 'market', label: 'MARKET', icon: ShoppingBag },
-  { id: 'p2p', label: 'P2P', icon: Handshake },
+  { id: 'events', label: 'EVENTS', icon: CalendarDays },
 ] satisfies { id: Tab; label: string; icon: typeof Pickaxe }[]
 
 function Header({ language, onLanguageChange }: { language: LanguageCode; onLanguageChange: (language: LanguageCode) => void }) {
@@ -65,6 +65,7 @@ function Header({ language, onLanguageChange }: { language: LanguageCode; onLang
 
 type MiningStatus = { verified: boolean; wallet_address?: string | null; cycle: { id: string; status: string; started_at: string; ends_at: string; total_reward: string; base_reward?: string; holding_bonus?: string; purchase_bonus?: string } | null; earned: string; task_earned?: string; pending: string; purchase_bonus?: { purchased_total: string; purchase_bonus_daily: string; base_reward: string; daily_reward: string; bonus_rate: number } }
 type LeaderboardEntry = { rank: number; name: string; total: number; mining: number; tasks: number; referrals: number }
+type ReferralEventEntry = { rank: number; name: string; valid_referrals: number }
 function ArnoldWorkoutMascot({ active, t }: { active: boolean; t: (phrase: string) => string }) {
   const animationUrl = 'https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeia66v3dnwe5fg7l4v6zapn6r6d3tlfkk6ybf67emqvhtmdpvlx4ym'
   return <div className={active ? 'arnold-mascot is-training' : 'arnold-mascot is-resting'} aria-label={t(active ? 'Arnold entrenando mientras mina' : 'Arnold listo para minar')}>
@@ -244,6 +245,93 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
     </div>}
   </section>
 }
+
+
+function EventsPage({ t }: { t: (phrase: string) => string }) {
+    const [eventMenuOpen, setEventMenuOpen] = useState(false)
+    const [eventView, setEventView] = useState<'menu' | 'leaderboard' | 'rules'>('menu')
+    const [eventLoading, setEventLoading] = useState(false)
+    const [eventError, setEventError] = useState('')
+    const [eventLeaderboard, setEventLeaderboard] = useState<ReferralEventEntry[]>([])
+    const [eventMyRank, setEventMyRank] = useState<number | null>(null)
+    const loadEventLeaderboard = async () => {
+      if (!WebApp.initData) { setEventError(t('Abre ARNOLD desde el bot oficial de Telegram.')); return }
+      setEventLoading(true)
+      setEventError('')
+      try {
+        const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-event-leaderboard', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'event_leaderboard', initData: WebApp.initData })
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data?.error || t('No se pudo cargar la tabla de posiciones'))
+        setEventLeaderboard(Array.isArray(data.leaderboard) ? data.leaderboard : [])
+        setEventMyRank(typeof data.my_rank === 'number' ? data.my_rank : null)
+      } catch (error) {
+        setEventError(error instanceof Error ? error.message : t('No se pudo cargar la tabla de posiciones'))
+      } finally { setEventLoading(false) }
+    }
+    const openEventLeaderboard = () => { setEventView('leaderboard'); void loadEventLeaderboard() }
+  
+  return <section className="page-section events-page">
+    <div className="events-page-heading">
+      <div className="kicker">ARNOLD COMMUNITY</div>
+      <h1><CalendarDays size={24} /> EVENTS</h1>
+      <p>{t('Competiciones, retos y recompensas oficiales de ARNOLD.')}</p>
+    </div>
+      <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label="Entrar a ARNOLD Referral Race">
+        <span className="referral-race-art-wrap">
+          <img className="referral-race-art" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="ARNOLD REFERRAL RACE — 100 GRAM en premios" />
+        </span>
+        <span className="referral-race-entry-action">TOCA PARA ENTRAR AL EVENTO <b>›</b></span>
+      </button>
+      {eventMenuOpen && <div className="event-modal-backdrop" role="presentation" onClick={() => setEventMenuOpen(false)}>
+        <section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="referral-event-title" onClick={event => event.stopPropagation()}>
+          <button className="event-modal-close" type="button" onClick={() => setEventMenuOpen(false)} aria-label="Cerrar evento">×</button>
+          <div className="event-modal-trophy">🏆</div>
+          <div className="event-modal-kicker">{t('ARNOLD · EVENTO OFICIAL')}</div>
+          <h2 id="referral-event-title">REFERRAL RACE</h2>
+          {eventView === 'menu' && <>
+            <p className="event-modal-intro">{t('Invita amigos, consigue referidos válidos y compite por una parte de los 100 GRAM.')}</p>
+            <button className="event-menu-option" type="button" onClick={openEventLeaderboard}><span>🏆</span><b>{t('Tabla de posiciones')}</b><i>›</i></button>
+            <button className="event-menu-option" type="button" onClick={() => setEventView('rules')}><span>📜</span><b>{t('Reglas del evento')}</b><i>›</i></button>
+            <div className="event-mini-date">{t('1 DICIEMBRE 2026 · 2:00 PM UTC — 31 DICIEMBRE 2026 · 2:00 PM UTC')}</div>
+          </>}
+          {eventView === 'leaderboard' && <>
+            <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
+            <p className="event-modal-intro">{t('Clasificación por cantidad de referidos válidos verificados durante el evento.')}</p>
+            {eventMyRank !== null && <div className="event-my-rank"><span>{t('TU POSICIÓN')}</span><b>#{eventMyRank}</b></div>}
+            {eventLoading ? <div className="event-state">{t('Cargando tabla de posiciones…')}</div>
+              : eventError ? <div className="event-state event-state-error">{eventError}<button type="button" onClick={() => void loadEventLeaderboard()}>{t('INTENTAR DE NUEVO')}</button></div>
+              : eventLeaderboard.length === 0 ? <div className="event-state">{t('Todavía no hay referidos válidos registrados para este evento.')}</div>
+              : <div className="event-ranking-list">{eventLeaderboard.map(entry => <article className={'event-ranking-row' + (entry.rank <= 3 ? ' is-podium' : '')} key={entry.rank}>
+                  <span className="event-ranking-place">{entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '#' + entry.rank}</span>
+                  <b>{entry.name}</b><strong>{entry.valid_referrals}<small>REFERIDOS</small></strong>
+                </article>)}</div>}
+            <button className="event-refresh" type="button" disabled={eventLoading} onClick={() => void loadEventLeaderboard()}>{t('ACTUALIZAR TABLA')}</button>
+          </>}
+          {eventView === 'rules' && <>
+            <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
+            <div className="event-rules-scroll">
+              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC</small></div>
+              <h3>{t('¿CÓMO PARTICIPAR?')}</h3>
+              <p>{t('Comparte tu enlace personal de referidos de ARNOLD. Solo cuentan las invitaciones registradas durante el evento cuyos invitados conecten su wallet y completen la verificación pagando 0.10 GRAM antes del cierre.')}</p>
+              <p>{t('Cada usuario invitado cuenta una sola vez. No se permiten auto-referidos ni cuentas duplicadas.')}</p>
+              <h3>{t('PREMIOS · 100 GRAM')}</h3>
+              <div className="event-prize-row"><span>🥇 1.º lugar</span><b>50 GRAM</b></div>
+              <div className="event-prize-row"><span>🥈 2.º lugar</span><b>30 GRAM</b></div>
+              <div className="event-prize-row"><span>🥉 3.º lugar</span><b>10 GRAM</b></div>
+              <div className="event-prize-row"><span>{t('4.º al 6.º lugar')}</span><b>{t('2 GRAM c/u')}</b></div>
+              <div className="event-prize-row"><span>{t('7.º al 10.º lugar')}</span><b>{t('1 GRAM c/u')}</b></div>
+              <div className="event-manual-note"><b>{t('NOTA SOBRE LOS PREMIOS')}</b><span>{t('Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.')}</span></div>
+            </div>
+          </>}
+        </section>
+      </div>}
+  
+  </section>
+}
+
 
 function TasksPage({ t }: { t: (phrase: string) => string }) {
   const endpoint = 'https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/task-rewards'
@@ -850,6 +938,10 @@ function P2PPage({ t }: { t: (phrase: string) => string }) {
   </section>
 }
 
+
+// Preserve the existing P2P implementation while Events replaces its navigation entry.
+void P2PPage;
+
 export default function App() {
   const [tab, setTab] = useState<Tab>('mining')
   const [language, setLanguage] = useState<LanguageCode>(detectLanguage)
@@ -1120,7 +1212,7 @@ export default function App() {
       {tab === 'referrals' && <ReferralsPage t={t} />}
       {tab === 'wallet' && <WalletPage t={t} walletAddress={walletAddress} walletReady={walletReady} onConnect={connectWallet} onDisconnect={disconnectWallet} onReconnect={() => { void reconnectWallet() }} onRefreshBalance={refreshBalance} onVerifyPayment={verifyWalletPayment} walletAppName={walletAppName} paymentState={paymentState} arnoldBalance={arnoldBalance} balanceLoading={balanceLoading} balanceError={balanceError} />}
       {tab === 'market' && <MarketPage t={t} walletAddress={walletAddress} onConnect={connectWallet} tonConnect={tonConnect.current} />}
-      {tab === 'p2p' && <P2PPage t={t} />}
+      {tab === 'events' && <EventsPage t={t} />}
     </div>
     <nav className="bottom-nav" aria-label="Main navigation">
       {tabs.map(({ id, label, icon: Icon }) => <button key={id} className={`bottom-nav-item ${id === 'referrals' ? 'referral-nav-item' : ''} ${tab === id ? 'selected' : ''}`} aria-label={id === 'referrals' ? t('REFERRALS') : t(label)} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id) }}>
