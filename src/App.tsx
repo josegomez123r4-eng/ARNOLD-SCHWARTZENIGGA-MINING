@@ -1233,6 +1233,13 @@ export default function App() {
     <div className="glow glow-a" /><div className="glow glow-b" />
     <Header language={language} onLanguageChange={changeLanguage} />
     <div className="content">
+      {tab === 'mining' && <button className="home-referral-race-banner" type="button" onClick={() => setTab('events')} aria-label="Open ARNOLD REFERRAL RACE in Events">
+        <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="" />
+        <span className="home-referral-race-overlay">
+          <strong>ARNOLD REFERRAL RACE</strong>
+          <small>100 GRAM · 10 WINNERS · TAP TO ENTER</small>
+        </span>
+      </button>}
       {tab === 'mining' && <MiningPage t={t} onOpenReferrals={() => setTab('referrals')} onOpenWallet={() => setTab('wallet')} miningStatus={miningStatus} onStartMining={() => { void runMiningAction('start') }} onClaimMining={() => { void runMiningAction('claim') }} miningBusy={miningBusy} />}
       {tab === 'tasks' && <TasksPage t={t} />}
       {tab === 'referrals' && <ReferralsPage t={t} />}
