@@ -285,14 +285,9 @@ function EventsPage() {
     </div>
       <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label="Entrar a ARNOLD Referral Race">
         <span className="referral-race-art-wrap">
-          <img className="referral-race-art" src="/arnold-referral-race.svg" alt="ARNOLD Referral Race: evento de competencia con trofeo dorado" />
-          <img className="referral-race-logo" src="/arnold-icon.png" alt="ARNOLD" />
+          <img className="referral-race-art" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="ARNOLD REFERRAL RACE — 100 GRAM en premios" />
         </span>
-        <span className="referral-race-entry-kicker">🏆 EVENTO ESPECIAL · 30 DÍAS</span>
-        <strong>ARNOLD REFERRAL RACE</strong>
-        <span className="referral-race-entry-prize">100 GRAM EN PREMIOS</span>
-        <span className="referral-race-entry-date">INICIA 1 DIC · 2:00 PM UTC</span>
-        <span className="referral-race-entry-action">ENTRAR AL EVENTO <b>›</b></span>
+        <span className="referral-race-entry-action">TOCA PARA ENTRAR AL EVENTO <b>›</b></span>
       </button>
       {eventMenuOpen && <div className="event-modal-backdrop" role="presentation" onClick={() => setEventMenuOpen(false)}>
         <section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="referral-event-title" onClick={event => event.stopPropagation()}>
