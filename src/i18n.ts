@@ -7,7 +7,6 @@ export type LanguageCode = typeof languages[number]['code']
 
 const translations: Record<string, Record<string, string>> = {
   en: {
-    "EVENTS": "EVENTS",
     "Entrar a ARNOLD Referral Race": "Open ARNOLD Referral Race",
     "ARNOLD REFERRAL RACE — 100 GRAM en premios": "ARNOLD REFERRAL RACE — 100 GRAM in prizes",
     "Cerrar evento": "Close event",
@@ -45,7 +44,6 @@ const translations: Record<string, Record<string, string>> = {
     "1 GRAM c/u": "1 GRAM each",
     "NOTA SOBRE LOS PREMIOS": "PRIZE PAYMENT NOTE",
     "Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.": "After the event ends, GRAM will be sent manually to the winners. This process may take 1–24 hours.",
-    "Abre ARNOLD desde el bot oficial de Telegram.": "Open ARNOLD from the official Telegram bot.",
 
     "PER HOUR": "PER HOUR",
     "MINING NETWORK": "MINING NETWORK",
@@ -368,7 +366,6 @@ const translations: Record<string, Record<string, string>> = {
 
   },
   es: {
-    "EVENTS": "EVENTOS",
     "Entrar a ARNOLD Referral Race": "Entrar a ARNOLD Referral Race",
     "ARNOLD REFERRAL RACE — 100 GRAM en premios": "ARNOLD REFERRAL RACE — 100 GRAM en premios",
     "Cerrar evento": "Cerrar evento",
@@ -406,7 +403,6 @@ const translations: Record<string, Record<string, string>> = {
     "1 GRAM c/u": "1 GRAM c/u",
     "NOTA SOBRE LOS PREMIOS": "NOTA SOBRE LOS PREMIOS",
     "Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.": "Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.",
-    "Abre ARNOLD desde el bot oficial de Telegram.": "Abre ARNOLD desde el bot oficial de Telegram.",
 
     "PER HOUR": "POR HORA",
     "MINING NETWORK": "RED DE MINERÍA",
