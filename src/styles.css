@@ -2102,8 +2102,6 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .arnold-intro-brand{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font:950 27px 'Orbitron',sans-serif;letter-spacing:4px;color:#f4f0e7;text-shadow:0 0 18px #8ef34b55}
 .arnold-intro-mark{display:grid;place-items:center;width:39px;height:39px;border:2px solid #a3f34e;border-radius:50%;color:#a3f34e;font:950 24px 'Orbitron',sans-serif;box-shadow:0 0 18px #8ef34b66,inset 0 0 12px #8ef34b33}
 .arnold-intro-hero{position:relative;display:grid;place-items:center;width:min(82vw,390px);height:min(48vh,390px);margin:10px 0 2px}
-.arnold-intro-ring{position:absolute;width:82%;aspect-ratio:1;border:1px solid #a1f24b88;border-radius:50%;box-shadow:0 0 30px #8ef34b33,inset 0 0 35px #8ef34b22;animation:arnold-intro-pulse 1.7s ease-in-out infinite}
-.arnold-intro-ring:before,.arnold-intro-ring:after{content:"";position:absolute;inset:8%;border:1px dashed #e9b94c77;border-radius:50%;animation:arnold-intro-spin 18s linear infinite}
 .arnold-intro-ring:after{inset:-8%;border-style:solid;border-color:#a1f24b33;animation-direction:reverse;animation-duration:26s}
 .arnold-intro-hero img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 15px 28px #000b) drop-shadow(0 0 18px #91ed4c44)}
 .arnold-intro-copy{position:relative;z-index:1;text-align:center;width:100%;max-width:440px}
