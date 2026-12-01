@@ -2053,3 +2053,36 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .event-countdown-unit span{display:block;margin-top:6px;font:700 8px 'DM Sans',sans-serif;letter-spacing:1px;color:#c9a879}
 .event-launch-date{margin-top:13px;color:#d6b98c;font-size:9px;font-weight:800;letter-spacing:1px}
 @media(max-width:360px){.event-launch-panel{padding:14px 8px}.event-countdown{gap:4px}.event-countdown-unit b{font-size:25px}.event-countdown-unit span{font-size:7px}}
+
+
+/* Home-screen ARNOLD Referral Race banner: visual entry point linking directly to Events. */
+.home-referral-race-banner{
+  position:relative;display:block;width:100%;margin:0 0 17px;padding:0;overflow:hidden;
+  border:1px solid #f3bd5fbb;border-radius:15px;background:#090807;color:#fff0ce;
+  cursor:pointer;text-align:center;box-shadow:0 8px 25px #0008,0 0 20px #ff9a2520;
+  isolation:isolate;
+}
+.home-referral-race-banner img{
+  display:block;width:100%;height:auto;max-height:190px;object-fit:cover;object-position:center;
+}
+.home-referral-race-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:5px;padding:12px 8px 11px;
+  background:linear-gradient(180deg,transparent 22%,#09080718 48%,#090807e8 100%);
+}
+.home-referral-race-overlay strong{
+  color:#fff0c9;font:950 clamp(21px,6vw,30px)/1 'Barlow Condensed',sans-serif;
+  letter-spacing:1.1px;text-shadow:0 0 14px #ff9c2b99,0 2px 5px #000;
+}
+.home-referral-race-overlay small{
+  color:#ffda91;font:900 8px 'Orbitron',sans-serif;letter-spacing:1.3px;
+  text-shadow:0 1px 5px #000;
+}
+.home-referral-race-banner:active{transform:scale(.992)}
+@media(max-width:360px){
+  .home-referral-race-banner{margin-bottom:13px;border-radius:12px}
+  .home-referral-race-banner img{max-height:155px}
+  .home-referral-race-overlay{padding:9px 6px}
+  .home-referral-race-overlay strong{font-size:clamp(18px,5.8vw,24px)}
+  .home-referral-race-overlay small{font-size:7px;letter-spacing:.8px}
+}
