@@ -930,6 +930,9 @@ function P2PPage({ t }: { t: (phrase: string) => string }) {
   </section>
 }
 
+// Keep the existing P2P page implementation available while its navigation entry is replaced by Events.
+void P2PPage;
+
 export default function App() {
   const [tab, setTab] = useState<Tab>('mining')
   const [language, setLanguage] = useState<LanguageCode>(detectLanguage)
