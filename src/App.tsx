@@ -985,6 +985,11 @@ export default function App() {
   const [balanceRefresh, setBalanceRefresh] = useState(0)
   const tonConnect = useRef<TonConnectInstance | null>(null)
   const t = (phrase: string) => translate(language, phrase)
+  const [introVisible, setIntroVisible] = useState(true)
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setIntroVisible(false), 3200)
+    return () => window.clearTimeout(introTimer)
+  }, [])
   const analyticsOpenSent = useRef(false)
   useEffect(() => {
     const initData = WebApp.initData
@@ -1230,6 +1235,23 @@ export default function App() {
   }, [])
 
   return <main className="app-shell">
+    {introVisible && <section className="arnold-intro-screen" role="status" aria-label={language === 'es' ? 'Cargando ARNOLD' : 'Loading ARNOLD'}>
+      <div className="arnold-intro-grid" />
+      <div className="arnold-intro-brand"><span className="arnold-intro-mark">A</span><span>ARNOLD</span></div>
+      <div className="arnold-intro-hero">
+        <div className="arnold-intro-ring" />
+        <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeia66v3dnwe5fg7l4v6zapn6r6d3tlfkk6ybf67emqvhtmdpvlx4ym" alt="Arnold entrenando con mancuernas" />
+      </div>
+      <div className="arnold-intro-copy">
+        <h1>{language === 'es' ? '¡ARNOLD ESTÁ CARGANDO PODER!' : 'ARNOLD IS POWERING UP!'}</h1>
+        <p>{language === 'es' ? 'PREPÁRATE PARA MINAR' : 'GET READY TO MINE'}</p>
+      </div>
+      <div className="arnold-intro-loader">
+        <div className="arnold-intro-loader-track"><span /></div>
+        <div className="arnold-intro-loader-caption"><span>{language === 'es' ? 'CARGANDO ARNOLD...' : 'LOADING ARNOLD...'}</span><b>100%</b></div>
+      </div>
+      <div className="arnold-intro-footer">TRAIN <i>•</i> MINE <i>•</i> EARN</div>
+    </section>}
     <div className="glow glow-a" /><div className="glow glow-b" />
     <Header language={language} onLanguageChange={changeLanguage} />
     <div className="content">
