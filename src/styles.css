@@ -2034,3 +2034,28 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .event-manual-note>span{font-size:9px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.referral-race-entry:before{animation:none}}
 
+
+/* ARNOLD Events hero and launch countdown */
+.events-hero-heading{position:relative;overflow:hidden;margin:0 0 19px;padding:23px 18px 20px;border:1px solid #4bd9e855;border-radius:18px;background:radial-gradient(ellipse at 12% 0%,#0d55504f,transparent 55%),radial-gradient(ellipse at 100% 100%,#c58b2a22,transparent 48%),linear-gradient(135deg,#071a20 0%,#081017 58%,#10100d 100%);box-shadow:inset 0 1px #b6ffff12,0 12px 32px #0008}
+.events-hero-heading:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#55f1e70a 48%,transparent 72%);background-size:200% 100%;animation:events-scan 7s linear infinite}
+.events-hero-heading>*{position:relative}
+.events-hero-heading .events-hero-kicker{display:flex;align-items:center;justify-content:center;gap:9px;color:#62e8df;font-size:9px;font-weight:950;letter-spacing:2.5px}
+.events-kicker-line{width:24px;height:1px;background:linear-gradient(90deg,transparent,#55e5db)}
+.events-hero-heading h1{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px 0 1px;color:#f4ffff;font:950 clamp(31px,8vw,43px)/1 'Barlow Condensed',sans-serif;letter-spacing:2px;text-shadow:0 0 22px #55e5db55}
+.events-hero-heading h1 svg{color:#64eee2;filter:drop-shadow(0 0 8px #3bdedc88)}
+.events-hero-title{margin:12px 0 4px;text-align:center;color:#f6c66e;font:950 clamp(24px,6vw,32px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-shadow:0 0 18px #f0b34b44}
+.events-hero-heading>p{max-width:420px;margin:7px auto 16px;color:#c3d8d9;text-align:center;font-size:12px;line-height:1.55}
+.events-countdown{max-width:420px;margin:0 auto;padding:13px 12px 10px;border:1px solid #51dcd65c;border-radius:13px;background:linear-gradient(145deg,#071317e8,#101a20e8);box-shadow:0 0 25px #27d8d522,inset 0 0 18px #2bd7d50b}
+.events-countdown-label{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;color:#68e9e1;font-size:9px;font-weight:950;letter-spacing:2px}
+.events-countdown-pulse{width:7px;height:7px;border-radius:50%;background:#f3bb59;box-shadow:0 0 10px #f3bb59;animation:events-pulse 1.2s ease-in-out infinite}
+.events-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.events-countdown-unit{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;border:1px solid #ffffff12;border-radius:8px;background:linear-gradient(180deg,#14262b,#0a1116)}
+.events-countdown-unit strong{color:#fff;font:900 clamp(23px,6vw,31px)/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 13px #53e5dc55}
+.events-countdown-unit span{color:#92aeb0;font-size:8px;font-weight:850;letter-spacing:1px}
+.events-countdown-date{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px;color:#b4c6c5;font-size:9px;font-weight:750;letter-spacing:.35px}
+.events-countdown-date svg{color:#f2bd61}
+.events-countdown-date span{color:#54d8d0}
+.events-live-message{padding:11px 4px;text-align:center;color:#7af1b4;font-size:15px;font-weight:950;letter-spacing:1px;text-shadow:0 0 15px #55e5a866}
+@keyframes events-pulse{50%{opacity:.4;transform:scale(.78)}}
+@keyframes events-scan{to{background-position:-200% 0}}
+@media(max-width:360px){.events-hero-heading{padding:19px 11px 16px}.events-countdown-grid{gap:4px}.events-countdown-unit strong{font-size:22px}.events-countdown-date{font-size:8px}}
