@@ -1239,7 +1239,6 @@ export default function App() {
       <div className="arnold-intro-grid" />
       <div className="arnold-intro-brand"><span className="arnold-intro-mark">A</span><span>ARNOLD</span></div>
       <div className="arnold-intro-hero">
-        <div className="arnold-intro-ring" />
         <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeia66v3dnwe5fg7l4v6zapn6r6d3tlfkk6ybf67emqvhtmdpvlx4ym" alt="Arnold entrenando con mancuernas" />
       </div>
       <div className="arnold-intro-copy">
