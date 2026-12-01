@@ -8,6 +8,13 @@ export type LanguageCode = typeof languages[number]['code']
 const translations: Record<string, Record<string, string>> = {
   en: {
     "EVENTS": "EVENTS",
+    "Entrar a ARNOLD Referral Race": "Open ARNOLD Referral Race",
+    "ARNOLD REFERRAL RACE — 100 GRAM en premios": "ARNOLD REFERRAL RACE — 100 GRAM in prizes",
+    "Cerrar evento": "Close event",
+    "REFERIDOS": "REFERRALS",
+    "1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC": "Dec 1, 2026, 2:00 PM UTC — Dec 31, 2026, 2:00 PM UTC",
+
+    "EVENTS": "EVENTS",
     "Competiciones, retos y recompensas oficiales de ARNOLD.": "Official ARNOLD competitions, challenges and rewards.",
     "TOCA PARA ENTRAR AL EVENTO": "TAP TO ENTER THE EVENT",
     "ARNOLD · EVENTO OFICIAL": "ARNOLD · OFFICIAL EVENT",
@@ -361,6 +368,13 @@ const translations: Record<string, Record<string, string>> = {
 
   },
   es: {
+    "EVENTS": "EVENTOS",
+    "Entrar a ARNOLD Referral Race": "Entrar a ARNOLD Referral Race",
+    "ARNOLD REFERRAL RACE — 100 GRAM en premios": "ARNOLD REFERRAL RACE — 100 GRAM en premios",
+    "Cerrar evento": "Cerrar evento",
+    "REFERIDOS": "REFERIDOS",
+    "1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC": "1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC",
+
     "EVENTS": "EVENTOS",
     "Competiciones, retos y recompensas oficiales de ARNOLD.": "Competiciones, retos y recompensas oficiales de ARNOLD.",
     "TOCA PARA ENTRAR AL EVENTO": "TOCA PARA ENTRAR AL EVENTO",
