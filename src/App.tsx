@@ -276,18 +276,18 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
   return <section className="page-section events-page">
     <div className="events-page-heading">
       <div className="kicker">ARNOLD COMMUNITY</div>
-      <h1><CalendarDays size={24} /> EVENTS</h1>
+      <h1><CalendarDays size={24} /> {t('EVENTS')}</h1>
       <p>{t('Competiciones, retos y recompensas oficiales de ARNOLD.')}</p>
     </div>
-      <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label="Entrar a ARNOLD Referral Race">
+      <button className="referral-race-entry" type="button" onClick={() => { setEventView('menu'); setEventMenuOpen(true) }} aria-haspopup="dialog" aria-label={t('Entrar a ARNOLD Referral Race')}>
         <span className="referral-race-art-wrap">
-          <img className="referral-race-art" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="ARNOLD REFERRAL RACE — 100 GRAM en premios" />
+          <img className="referral-race-art" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt={t('ARNOLD REFERRAL RACE — 100 GRAM en premios')} />
         </span>
-        <span className="referral-race-entry-action">TOCA PARA ENTRAR AL EVENTO <b>›</b></span>
+        <span className="referral-race-entry-action">{t('TOCA PARA ENTRAR AL EVENTO')} <b>›</b></span>
       </button>
       {eventMenuOpen && <div className="event-modal-backdrop" role="presentation" onClick={() => setEventMenuOpen(false)}>
         <section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="referral-event-title" onClick={event => event.stopPropagation()}>
-          <button className="event-modal-close" type="button" onClick={() => setEventMenuOpen(false)} aria-label="Cerrar evento">×</button>
+          <button className="event-modal-close" type="button" onClick={() => setEventMenuOpen(false)} aria-label={t('Cerrar evento')}>×</button>
           <div className="event-modal-trophy">🏆</div>
           <div className="event-modal-kicker">{t('ARNOLD · EVENTO OFICIAL')}</div>
           <h2 id="referral-event-title">REFERRAL RACE</h2>
@@ -306,21 +306,21 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
               : eventLeaderboard.length === 0 ? <div className="event-state">{t('Todavía no hay referidos válidos registrados para este evento.')}</div>
               : <div className="event-ranking-list">{eventLeaderboard.map(entry => <article className={'event-ranking-row' + (entry.rank <= 3 ? ' is-podium' : '')} key={entry.rank}>
                   <span className="event-ranking-place">{entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '#' + entry.rank}</span>
-                  <b>{entry.name}</b><strong>{entry.valid_referrals}<small>REFERIDOS</small></strong>
+                  <b>{entry.name}</b><strong>{entry.valid_referrals}<small>{t('REFERIDOS')}</small></strong>
                 </article>)}</div>}
             <button className="event-refresh" type="button" disabled={eventLoading} onClick={() => void loadEventLeaderboard()}>{t('ACTUALIZAR TABLA')}</button>
           </>}
           {eventView === 'rules' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
             <div className="event-rules-scroll">
-              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC</small></div>
+              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>{t('1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC')}</small></div>
               <h3>{t('¿CÓMO PARTICIPAR?')}</h3>
               <p>{t('Comparte tu enlace personal de referidos de ARNOLD. Solo cuentan las invitaciones registradas durante el evento cuyos invitados conecten su wallet y completen la verificación pagando 0.10 GRAM antes del cierre.')}</p>
               <p>{t('Cada usuario invitado cuenta una sola vez. No se permiten auto-referidos ni cuentas duplicadas.')}</p>
               <h3>{t('PREMIOS · 100 GRAM')}</h3>
-              <div className="event-prize-row"><span>🥇 1.º lugar</span><b>50 GRAM</b></div>
-              <div className="event-prize-row"><span>🥈 2.º lugar</span><b>30 GRAM</b></div>
-              <div className="event-prize-row"><span>🥉 3.º lugar</span><b>10 GRAM</b></div>
+              <div className="event-prize-row"><span>🥇 {t('1.º lugar')}</span><b>50 GRAM</b></div>
+              <div className="event-prize-row"><span>🥈 {t('2.º lugar')}</span><b>30 GRAM</b></div>
+              <div className="event-prize-row"><span>🥉 {t('3.º lugar')}</span><b>10 GRAM</b></div>
               <div className="event-prize-row"><span>{t('4.º al 6.º lugar')}</span><b>{t('2 GRAM c/u')}</b></div>
               <div className="event-prize-row"><span>{t('7.º al 10.º lugar')}</span><b>{t('1 GRAM c/u')}</b></div>
               <div className="event-manual-note"><b>{t('NOTA SOBRE LOS PREMIOS')}</b><span>{t('Al finalizar el evento, los GRAM serán enviados a los ganadores de manera manual. El proceso puede tardar de 1 a 24 horas.')}</span></div>
