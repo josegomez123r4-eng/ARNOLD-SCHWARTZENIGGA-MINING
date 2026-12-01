@@ -2034,3 +2034,22 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .event-manual-note>span{font-size:9px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.referral-race-entry:before{animation:none}}
 
+
+
+/* ARNOLD Referral Race launch countdown */
+.events-page-heading{position:relative;text-align:center;padding:24px 8px 20px;margin:0 -2px 18px}
+.events-page-heading:before{content:"";position:absolute;inset:0 8% 8px;border-radius:22px;background:radial-gradient(ellipse at 50% 20%,#ff8b2728,transparent 72%);pointer-events:none}
+.events-page-heading .kicker{font:800 10px 'Orbitron',sans-serif;letter-spacing:3px;color:#ffc65e;text-shadow:0 0 14px #ff8a2b99}
+.events-page-heading h1{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 8px;font:900 clamp(48px,13vw,66px)/.95 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#fff1d1;text-shadow:0 0 20px #ff8a2b66,0 4px 0 #5a260d}
+.events-page-heading h1 svg{color:#ffc35b;filter:drop-shadow(0 0 10px #ff851d)}
+.events-page-heading p{position:relative;margin:0;color:#d3b78d;font-size:11px;letter-spacing:.3px}
+.event-launch-panel{position:relative;overflow:hidden;margin:18px 0 20px;padding:17px 12px 15px;border:1px solid #ffb13e99;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#ff9b2e32,transparent 65%),linear-gradient(145deg,#271507,#100b08 80%);box-shadow:0 0 28px #ff821b24,inset 0 1px #fff2;text-align:center}
+.event-launch-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffc35b0b 50%,transparent 80%)}
+.event-launch-kicker{font:800 9px 'Orbitron',sans-serif;letter-spacing:2px;color:#ffc25c}
+.event-launch-title{margin:10px 0 13px;font:900 clamp(22px,6vw,30px)/1 'Barlow Condensed',sans-serif;letter-spacing:1.8px;color:#fff0ce;text-shadow:0 0 14px #ff842f66}
+.event-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:370px;margin:0 auto}
+.event-countdown-unit{min-width:0;padding:9px 3px 7px;border:1px solid #ffbd4a66;border-radius:9px;background:linear-gradient(180deg,#39200e,#160e08);box-shadow:inset 0 0 15px #ff8c2412,0 0 12px #ff9a2514}
+.event-countdown-unit b{display:block;font:900 clamp(27px,8vw,38px)/1 'Orbitron',sans-serif;color:#ffe09a;text-shadow:0 0 15px #ff9a31aa;font-variant-numeric:tabular-nums}
+.event-countdown-unit span{display:block;margin-top:6px;font:700 8px 'DM Sans',sans-serif;letter-spacing:1px;color:#c9a879}
+.event-launch-date{margin-top:13px;color:#d6b98c;font-size:9px;font-weight:800;letter-spacing:1px}
+@media(max-width:360px){.event-launch-panel{padding:14px 8px}.event-countdown{gap:4px}.event-countdown-unit b{font-size:25px}.event-countdown-unit span{font-size:7px}}
