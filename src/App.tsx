@@ -987,7 +987,7 @@ export default function App() {
   const t = (phrase: string) => translate(language, phrase)
   const [introVisible, setIntroVisible] = useState(true)
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setIntroVisible(false), 3200)
+    const introTimer = window.setTimeout(() => setIntroVisible(false), 7000)
     return () => window.clearTimeout(introTimer)
   }, [])
   const analyticsOpenSent = useRef(false)
