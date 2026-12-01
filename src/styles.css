@@ -2120,3 +2120,10 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 @keyframes arnold-intro-enter{from{opacity:0}to{opacity:1}}
 @media(max-height:650px){.arnold-intro-hero{height:38vh}.arnold-intro-loader{margin-top:18px}.arnold-intro-brand{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.arnold-intro-screen,.arnold-intro-ring,.arnold-intro-ring:before,.arnold-intro-ring:after{animation:none}.arnold-intro-loader-track span{animation-duration:.2s}}
+
+
+/* Blend the original workout GIF into the intro so its black canvas disappears */
+.arnold-intro-hero img{
+  background:transparent;
+  mix-blend-mode:screen;
+}
