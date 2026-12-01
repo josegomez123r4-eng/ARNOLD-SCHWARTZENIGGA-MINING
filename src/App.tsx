@@ -248,6 +248,24 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
 
 
 function EventsPage({ t }: { t: (phrase: string) => string }) {
+    const [eventNow, setEventNow] = useState(Date.now())
+    useEffect(() => {
+      const timer = window.setInterval(() => setEventNow(Date.now()), 1000)
+      return () => window.clearInterval(timer)
+    }, [])
+    const eventStartAt = Date.parse('2026-12-02T14:00:00Z')
+    const eventEndAt = Date.parse('2027-01-01T14:00:00Z')
+    const eventStarted = eventNow >= eventStartAt && eventNow < eventEndAt
+    const eventEnded = eventNow >= eventEndAt
+    const eventRemaining = Math.max(0, eventStartAt - eventNow)
+    const eventCountdown = [
+      Math.floor(eventRemaining / 86400000),
+      Math.floor((eventRemaining % 86400000) / 3600000),
+      Math.floor((eventRemaining % 3600000) / 60000),
+      Math.floor((eventRemaining % 60000) / 1000),
+    ]
+    const eventCountdownLabels = [t('DAYS'), t('HOURS'), t('MINUTES'), t('SECONDS')]
+
     const [eventMenuOpen, setEventMenuOpen] = useState(false)
     const [eventView, setEventView] = useState<'menu' | 'leaderboard' | 'rules'>('menu')
     const [eventLoading, setEventLoading] = useState(false)
@@ -293,9 +311,17 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
           <h2 id="referral-event-title">REFERRAL RACE</h2>
           {eventView === 'menu' && <>
             <p className="event-modal-intro">{t('Invita amigos, consigue referidos válidos y compite por una parte de los 100 GRAM.')}</p>
+            <div className="event-launch-panel">
+              <div className="event-launch-kicker">{t('ARNOLD REFERRAL RACE · 100 GRAM')}</div>
+              <div className="event-launch-title">{eventEnded ? t('EVENT FINISHED') : eventStarted ? t('THE EVENT IS LIVE') : t('THE RACE STARTS IN')}</div>
+              {!eventEnded && <div className="event-countdown" role="timer" aria-label={t('Countdown to event start')}>
+                {eventCountdown.map((value, index) => <div className="event-countdown-unit" key={eventCountdownLabels[index]}><b>{String(value).padStart(2, '0')}</b><span>{eventCountdownLabels[index]}</span></div>)}
+              </div>}
+              <div className="event-launch-date">{t('STARTS')} · 2 DEC 2026 · 14:00 UTC</div>
+            </div>
             <button className="event-menu-option" type="button" onClick={openEventLeaderboard}><span>🏆</span><b>{t('Tabla de posiciones')}</b><i>›</i></button>
             <button className="event-menu-option" type="button" onClick={() => setEventView('rules')}><span>📜</span><b>{t('Reglas del evento')}</b><i>›</i></button>
-            <div className="event-mini-date">{t('1 DICIEMBRE 2026 · 2:00 PM UTC — 31 DICIEMBRE 2026 · 2:00 PM UTC')}</div>
+            <div className="event-mini-date">{t('2 DICIEMBRE 2026 · 2:00 PM UTC — 1 ENERO 2027 · 2:00 PM UTC')}</div>
           </>}
           {eventView === 'leaderboard' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
@@ -313,7 +339,7 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
           {eventView === 'rules' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
             <div className="event-rules-scroll">
-              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>{t('1 dic 2026, 14:00 UTC — 31 dic 2026, 14:00 UTC')}</small></div>
+              <div className="event-rule-highlight"><span>{t('DURACIÓN')}</span><b>{t('30 DÍAS')}</b><small>{t('2 dic 2026, 14:00 UTC — 1 ene 2027, 14:00 UTC')}</small></div>
               <h3>{t('¿CÓMO PARTICIPAR?')}</h3>
               <p>{t('Comparte tu enlace personal de referidos de ARNOLD. Solo cuentan las invitaciones registradas durante el evento cuyos invitados conecten su wallet y completen la verificación pagando 0.10 GRAM antes del cierre.')}</p>
               <p>{t('Cada usuario invitado cuenta una sola vez. No se permiten auto-referidos ni cuentas duplicadas.')}</p>
