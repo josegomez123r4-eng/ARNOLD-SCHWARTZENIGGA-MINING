@@ -21,7 +21,7 @@ declare global {
 }
 import {
   CalendarDays, Clock3, Coins, Flame, Gift, Handshake, ListChecks, LockKeyhole,
-  Pickaxe, ShoppingBag, ShieldCheck, Wallet, Zap, ArrowDownToLine
+  Pickaxe, ShoppingBag, ShieldCheck, Wallet, Zap, ArrowDownToLine, Map as MapIcon
 } from 'lucide-react'
 
 
@@ -103,6 +103,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
   const [now, setNow] = useState(Date.now())
   const [boostOpen, setBoostOpen] = useState(false)
   const [rankingOpen, setRankingOpen] = useState(false)
+  const [roadmapOpen, setRoadmapOpen] = useState(false)
   const [rankingLoading, setRankingLoading] = useState(false)
   const [rankingError, setRankingError] = useState('')
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
@@ -209,6 +210,27 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
       <span className="home-referral-arrow">{t('VER')} <span>›</span></span>
     </button>
     <div className="notice notice-large"><ShieldCheck size={17} /><span>{t('La recompensa se confirma en el servidor al completar el ciclo. El contador es solo una estimación visual.')}</span></div>
+    <button className="roadmap-entry-card" type="button" onClick={() => setRoadmapOpen(true)} aria-haspopup="dialog">
+      <span className="roadmap-entry-icon"><MapIcon size={22} /></span>
+      <span className="roadmap-entry-copy"><b>ROADMAP</b><small>{t('Explore the ARNOLD project roadmap')}</small></span>
+      <span className="roadmap-entry-action">{t('EXPLORE')} <span>›</span></span>
+    </button>
+    {roadmapOpen && <div className="roadmap-modal-backdrop" role="presentation" onClick={() => setRoadmapOpen(false)}>
+      <section className="roadmap-modal" role="dialog" aria-modal="true" aria-labelledby="roadmap-modal-title" onClick={event => event.stopPropagation()}>
+        <button className="roadmap-modal-close" type="button" onClick={() => setRoadmapOpen(false)} aria-label={t('Close roadmap')}>×</button>
+        <div className="roadmap-modal-icon"><MapIcon size={27} /></div>
+        <div className="roadmap-modal-kicker">ARNOLD · {t('PROJECT ROADMAP')}</div>
+        <h2 id="roadmap-modal-title">ROADMAP</h2>
+        <p className="roadmap-modal-intro">{t('The journey ahead for the ARNOLD ecosystem.')}</p>
+        <div className="roadmap-timeline">
+          <article className="roadmap-step is-live"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('Mining & Wallet')}</b><span>{t('LIVE')}</span></div><p>{t('Mining cycles, wallet verification and reward tracking.')}</p></div></article>
+          <article className="roadmap-step is-live"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('Tasks & Referrals')}</b><span>{t('LIVE')}</span></div><p>{t('Daily check-ins, reward tasks and the referral program.')}</p></div></article>
+          <article className="roadmap-step is-active"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('Community & Events')}</b><span>{t('ACTIVE')}</span></div><p>{t('Referral Race, community leaderboard and future competitions.')}</p></div></article>
+          <article className="roadmap-step is-upcoming"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('ARNOLD Market & P2P')}</b><span>{t('UPCOMING')}</span></div><p>{t('Continue developing the official token marketplace and peer-to-peer trading.')}</p></div></article>
+        </div>
+        <p className="roadmap-modal-footnote">{t('Roadmap milestones may evolve as the project develops.')}</p>
+      </section>
+    </div>}
     {boostOpen && <div className="boost-modal-backdrop" role="presentation" onClick={() => setBoostOpen(false)}>
       <section className="boost-modal" role="dialog" aria-modal="true" aria-labelledby="boost-modal-title" onClick={event => event.stopPropagation()}>
         <button className="boost-modal-close" type="button" onClick={() => setBoostOpen(false)} aria-label={t('Cerrar')}>×</button>
