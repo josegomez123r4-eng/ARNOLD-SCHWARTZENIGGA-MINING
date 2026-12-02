@@ -986,9 +986,22 @@ export default function App() {
   const tonConnect = useRef<TonConnectInstance | null>(null)
   const t = (phrase: string) => translate(language, phrase)
   const [introVisible, setIntroVisible] = useState(true)
+  const [introProgress, setIntroProgress] = useState(0)
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setIntroVisible(false), 7000)
-    return () => window.clearTimeout(introTimer)
+    const startedAt = Date.now()
+    const updateProgress = () => {
+      setIntroProgress(Math.min(100, Math.floor(((Date.now() - startedAt) / 7000) * 100)))
+    }
+    updateProgress()
+    const progressTimer = window.setInterval(updateProgress, 1000)
+    const introTimer = window.setTimeout(() => {
+      setIntroProgress(100)
+      setIntroVisible(false)
+    }, 7000)
+    return () => {
+      window.clearInterval(progressTimer)
+      window.clearTimeout(introTimer)
+    }
   }, [])
   const analyticsOpenSent = useRef(false)
   useEffect(() => {
@@ -1246,8 +1259,8 @@ export default function App() {
         <p>{language === 'es' ? 'PREPÁRATE PARA MINAR' : 'GET READY TO MINE'}</p>
       </div>
       <div className="arnold-intro-loader">
-        <div className="arnold-intro-loader-track"><span /></div>
-        <div className="arnold-intro-loader-caption"><span>{language === 'es' ? 'CARGANDO ARNOLD...' : 'LOADING ARNOLD...'}</span><b>100%</b></div>
+        <div className="arnold-intro-loader-track"><span style={{ width: introProgress + '%' }} /></div>
+        <div className="arnold-intro-loader-caption"><span>{language === 'es' ? 'CARGANDO ARNOLD...' : 'LOADING ARNOLD...'}</span><b>{introProgress}%</b></div>
       </div>
       <div className="arnold-intro-footer">TRAIN <i>•</i> MINE <i>•</i> EARN</div>
     </section>}
