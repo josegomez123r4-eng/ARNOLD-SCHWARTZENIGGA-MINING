@@ -1239,7 +1239,7 @@ export default function App() {
       <div className="arnold-intro-grid" />
       <div className="arnold-intro-brand"><span className="arnold-intro-mark">A</span><span>ARNOLD</span></div>
       <div className="arnold-intro-hero">
-        <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeia66v3dnwe5fg7l4v6zapn6r6d3tlfkk6ybf67emqvhtmdpvlx4ym" alt="Arnold entrenando con mancuernas" />
+        <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeifecaopp7rsjobpjfeqtmzlau4dz6jnekzerp6otzvusroabnmype" alt="Arnold entrenando con mancuernas" />
       </div>
       <div className="arnold-intro-copy">
         <h1>{language === 'es' ? '¡ARNOLD ESTÁ CARGANDO PODER!' : 'ARNOLD IS POWERING UP!'}</h1>
