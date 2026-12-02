@@ -67,7 +67,7 @@ type MiningStatus = { verified: boolean; wallet_address?: string | null; cycle: 
 type LeaderboardEntry = { rank: number; name: string; total: number; mining: number; tasks: number; referrals: number }
 type ReferralEventEntry = { rank: number; name: string; valid_referrals: number }
 function ArnoldWorkoutMascot({ active, t }: { active: boolean; t: (phrase: string) => string }) {
-  const animationUrl = 'https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeia66v3dnwe5fg7l4v6zapn6r6d3tlfkk6ybf67emqvhtmdpvlx4ym'
+  const animationUrl = 'https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeifecaopp7rsjobpjfeqtmzlau4dz6jnekzerp6otzvusroabnmype'
   return <div className={active ? 'arnold-mascot is-training' : 'arnold-mascot is-resting'} aria-label={t(active ? 'Arnold entrenando mientras mina' : 'Arnold listo para minar')}>
     <div className="mascot-art-window">
       <img className="mascot-art mascot-animation" src={animationUrl} alt={t("Arnold haciendo curls con dos mancuernas")} />
