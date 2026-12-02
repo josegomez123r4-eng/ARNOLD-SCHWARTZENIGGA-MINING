@@ -74,7 +74,7 @@ function ArnoldWorkoutMascot({ active, t }: { active: boolean; t: (phrase: strin
     </div>
   </div>
 }
-function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMining, onClaimMining, miningBusy }: { t: (phrase: string) => string; onOpenReferrals: () => void; onOpenWallet: () => void; miningStatus: MiningStatus | null; onStartMining: () => void; onClaimMining: () => void; miningBusy: boolean }) {
+function MiningPage({ t, language, onOpenReferrals, onOpenWallet, miningStatus, onStartMining, onClaimMining, miningBusy }: { t: (phrase: string) => string; language: LanguageCode; onOpenReferrals: () => void; onOpenWallet: () => void; miningStatus: MiningStatus | null; onStartMining: () => void; onClaimMining: () => void; miningBusy: boolean }) {
   const cycle = miningStatus?.cycle ?? null
   const [referralEarnings, setReferralEarnings] = useState<number | null>(null)
   const taskEarnings = Number(miningStatus?.task_earned ?? 0)
@@ -106,12 +106,14 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
   const [roadmapOpen, setRoadmapOpen] = useState(false)
   const [rankingLoading, setRankingLoading] = useState(false)
   const [rankingError, setRankingError] = useState('')
+  const [rankingLocked, setRankingLocked] = useState(false)
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [myRank, setMyRank] = useState<number | null>(null)
   const loadLeaderboard = async () => {
     if (!WebApp.initData) { setRankingError(t('Abre ARNOLD desde el bot oficial de Telegram.')); return }
     setRankingLoading(true)
     setRankingError('')
+    setRankingLocked(false)
     try {
       const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
         method: 'POST',
@@ -119,6 +121,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
         body: JSON.stringify({ action: 'leaderboard', initData: WebApp.initData })
       })
       const data = await response.json().catch(() => ({}))
+      if (response.status === 403 && data?.error === 'WALLET_VERIFICATION_REQUIRED') { setRankingLocked(true); throw new Error(t('WALLET_VERIFICATION_REQUIRED')) }
       if (!response.ok) throw new Error(data?.error || t('No se pudo cargar el ranking'))
       setLeaderboard(Array.isArray(data.leaderboard) ? data.leaderboard : [])
       setMyRank(typeof data.my_rank === 'number' ? data.my_rank : null)
@@ -254,12 +257,12 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
         <p className="ranking-modal-intro">{t('Ranked by confirmed ARNOLD rewards earned from mining, tasks and referrals.')}</p>
         {myRank !== null && <div className="ranking-my-position"><span>{t('YOUR POSITION')}</span><b>#{myRank}</b></div>}
         {rankingLoading ? <div className="ranking-state">{t('LOADING RANKING')}…</div>
-          : rankingError ? <div className="ranking-state ranking-error" role="alert">{rankingError}<button type="button" onClick={() => void loadLeaderboard()}>{t('TRY AGAIN')}</button></div>
+          : rankingError ? <div className="ranking-state ranking-error" role="alert">{rankingError}{rankingLocked ? <button type="button" onClick={onOpenWallet}>{t('VERIFY WALLET')}</button> : <button type="button" onClick={() => void loadLeaderboard()}>{t('TRY AGAIN')}</button>}</div>
           : leaderboard.length === 0 ? <div className="ranking-state">{t('No confirmed rewards yet. Be among the first to earn ARNOLD!')}</div>
           : <div className="ranking-list">{leaderboard.map(entry => <article className={'ranking-row' + (entry.rank <= 3 ? ' ranking-podium' : '')} key={entry.rank}>
               <span className="ranking-place">{entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '#' + entry.rank}</span>
-              <div className="ranking-person"><b>{entry.name}</b><small>{t('MINING')} {entry.mining.toLocaleString(undefined, {maximumFractionDigits: 3})} · {t('TASKS')} {entry.tasks.toLocaleString(undefined, {maximumFractionDigits: 3})} · {t('REFERRALS')} {entry.referrals.toLocaleString(undefined, {maximumFractionDigits: 3})}</small></div>
-              <strong>{entry.total.toLocaleString(undefined, {maximumFractionDigits: 3})}<small>$ARNOLD</small></strong>
+              <div className="ranking-person"><b>{entry.name}</b><small>{t('MINING')} {entry.mining.toLocaleString(language === 'es' ? 'es-ES' : 'en-US', {maximumFractionDigits: 3})} · {t('TASKS')} {entry.tasks.toLocaleString(language === 'es' ? 'es-ES' : 'en-US', {maximumFractionDigits: 3})} · {t('REFERRALS')} {entry.referrals.toLocaleString(language === 'es' ? 'es-ES' : 'en-US', {maximumFractionDigits: 3})}</small></div>
+              <strong>{entry.total.toLocaleString(language === 'es' ? 'es-ES' : 'en-US', {maximumFractionDigits: 3})}<small>$ARNOLD</small></strong>
             </article>)}</div>}
         <p className="ranking-modal-footnote">{t('Only server-recorded rewards are counted. Wallet token balances are not included.')}</p>
         <button className="ranking-refresh-btn" type="button" disabled={rankingLoading} onClick={() => void loadLeaderboard()}>{t('REFRESH RANKING')}</button>
@@ -269,7 +272,7 @@ function MiningPage({ t, onOpenReferrals, onOpenWallet, miningStatus, onStartMin
 }
 
 
-function EventsPage({ t }: { t: (phrase: string) => string }) {
+function EventsPage({ t, onOpenWallet }: { t: (phrase: string) => string; onOpenWallet: () => void }) {
     const [eventNow, setEventNow] = useState(Date.now())
     useEffect(() => {
       const timer = window.setInterval(() => setEventNow(Date.now()), 1000)
@@ -292,18 +295,21 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
     const [eventView, setEventView] = useState<'menu' | 'leaderboard' | 'rules'>('menu')
     const [eventLoading, setEventLoading] = useState(false)
     const [eventError, setEventError] = useState('')
+    const [eventRankingLocked, setEventRankingLocked] = useState(false)
     const [eventLeaderboard, setEventLeaderboard] = useState<ReferralEventEntry[]>([])
     const [eventMyRank, setEventMyRank] = useState<number | null>(null)
     const loadEventLeaderboard = async () => {
       if (!WebApp.initData) { setEventError(t('Abre ARNOLD desde el bot oficial de Telegram.')); return }
       setEventLoading(true)
       setEventError('')
+      setEventRankingLocked(false)
       try {
         const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-event-leaderboard', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'event_leaderboard', initData: WebApp.initData })
         })
         const data = await response.json().catch(() => ({}))
+        if (response.status === 403 && data?.error === 'WALLET_VERIFICATION_REQUIRED') { setEventRankingLocked(true); throw new Error(t('WALLET_VERIFICATION_REQUIRED')) }
         if (!response.ok) throw new Error(data?.error || t('No se pudo cargar la tabla de posiciones'))
         setEventLeaderboard(Array.isArray(data.leaderboard) ? data.leaderboard : [])
         setEventMyRank(typeof data.my_rank === 'number' ? data.my_rank : null)
@@ -350,7 +356,7 @@ function EventsPage({ t }: { t: (phrase: string) => string }) {
             <p className="event-modal-intro">{t('Clasificación por cantidad de referidos válidos verificados durante el evento.')}</p>
             {eventMyRank !== null && <div className="event-my-rank"><span>{t('TU POSICIÓN')}</span><b>#{eventMyRank}</b></div>}
             {eventLoading ? <div className="event-state">{t('Cargando tabla de posiciones…')}</div>
-              : eventError ? <div className="event-state event-state-error">{eventError}<button type="button" onClick={() => void loadEventLeaderboard()}>{t('INTENTAR DE NUEVO')}</button></div>
+              : eventError ? <div className="event-state event-state-error">{eventError}{eventRankingLocked ? <button type="button" onClick={onOpenWallet}>{t('VERIFY WALLET')}</button> : <button type="button" onClick={() => void loadEventLeaderboard()}>{t('INTENTAR DE NUEVO')}</button>}</div>
               : eventLeaderboard.length === 0 ? <div className="event-state">{t('Todavía no hay referidos válidos registrados para este evento.')}</div>
               : <div className="event-ranking-list">{eventLeaderboard.map(entry => <article className={'event-ranking-row' + (entry.rank <= 3 ? ' is-podium' : '')} key={entry.rank}>
                   <span className="event-ranking-place">{entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '#' + entry.rank}</span>
@@ -1307,12 +1313,12 @@ export default function App() {
       </section>
     </div>}
     <div className="content">
-      {tab === 'mining' && <MiningPage t={t} onOpenReferrals={() => setTab('referrals')} onOpenWallet={() => setTab('wallet')} miningStatus={miningStatus} onStartMining={() => { void runMiningAction('start') }} onClaimMining={() => { void runMiningAction('claim') }} miningBusy={miningBusy} />}
+      {tab === 'mining' && <MiningPage t={t} language={language} onOpenReferrals={() => setTab('referrals')} onOpenWallet={() => setTab('wallet')} miningStatus={miningStatus} onStartMining={() => { void runMiningAction('start') }} onClaimMining={() => { void runMiningAction('claim') }} miningBusy={miningBusy} />}
       {tab === 'tasks' && <TasksPage t={t} />}
       {tab === 'referrals' && <ReferralsPage t={t} />}
       {tab === 'wallet' && <WalletPage t={t} walletAddress={walletAddress} walletReady={walletReady} onConnect={connectWallet} onDisconnect={disconnectWallet} onReconnect={() => { void reconnectWallet() }} onRefreshBalance={refreshBalance} onVerifyPayment={verifyWalletPayment} walletAppName={walletAppName} paymentState={paymentState} arnoldBalance={arnoldBalance} balanceLoading={balanceLoading} balanceError={balanceError} />}
       {tab === 'market' && <MarketPage t={t} walletAddress={walletAddress} onConnect={connectWallet} tonConnect={tonConnect.current} />}
-      {tab === 'events' && <EventsPage t={t} />}
+      {tab === 'events' && <EventsPage t={t} onOpenWallet={() => setTab('wallet')} />}
     </div>
     <nav className="bottom-nav" aria-label="Main navigation">
       {tabs.map(({ id, label, icon: Icon }) => <button key={id} className={`bottom-nav-item ${id === 'referrals' ? 'referral-nav-item' : ''} ${tab === id ? 'selected' : ''}`} aria-label={id === 'referrals' ? t('REFERRALS') : t(label)} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id) }}>
