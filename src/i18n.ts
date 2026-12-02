@@ -393,7 +393,6 @@ const translations: Record<string, Record<string, string>> = {
     "OCULTAR FASES": "HIDE PHASES",
     "Únete al canal para desbloquear el reclamo":"Join the channel to unlock claiming",
     "No se pudo completar la tarea.":"Could not complete the task.",
-,
     "WALLET_VERIFICATION_REQUIRED": "Verify your wallet to view the rankings.",
     "VERIFY WALLET": "VERIFY WALLET"
   },
@@ -774,7 +773,7 @@ const translations: Record<string, Record<string, string>> = {
 
 
     "VER FASES Y PRECIO STON.FI": "VER FASES Y PRECIO STON.FI",
-    "OCULTAR FASES": "OCULTAR FASES",,
+    "OCULTAR FASES": "OCULTAR FASES",
     "WALLET_VERIFICATION_REQUIRED": "Verifica tu billetera para poder ver los rankings.",
     "VERIFY WALLET": "VERIFICAR BILLETERA"
   },
