@@ -987,6 +987,7 @@ export default function App() {
   const t = (phrase: string) => translate(language, phrase)
   const [introVisible, setIntroVisible] = useState(true)
   const [introProgress, setIntroProgress] = useState(0)
+  const [eventBannerVisible, setEventBannerVisible] = useState(false)
   useEffect(() => {
     const startedAt = Date.now()
     const updateProgress = () => {
@@ -1003,6 +1004,9 @@ export default function App() {
       window.clearTimeout(introTimer)
     }
   }, [])
+  useEffect(() => {
+    if (!introVisible && tab === 'mining') setEventBannerVisible(true)
+  }, [introVisible, tab])
   const analyticsOpenSent = useRef(false)
   useEffect(() => {
     const initData = WebApp.initData
@@ -1266,14 +1270,21 @@ export default function App() {
     </section>}
     <div className="glow glow-a" /><div className="glow glow-b" />
     <Header language={language} onLanguageChange={changeLanguage} />
+    {eventBannerVisible && <div className="event-welcome-backdrop" role="presentation" onClick={() => setEventBannerVisible(false)}>
+      <section className="event-welcome-popup" role="dialog" aria-modal="true" aria-label="ARNOLD REFERRAL RACE" onClick={event => event.stopPropagation()}>
+        <button className="event-welcome-close" type="button" aria-label="Close event message" onClick={() => setEventBannerVisible(false)}>×</button>
+        <button className="event-welcome-banner" type="button" onClick={() => { setEventBannerVisible(false); setTab('events') }} aria-label="Open ARNOLD REFERRAL RACE in Events">
+          <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="" />
+          <span className="event-welcome-overlay">
+            <small>LIVE COMMUNITY EVENT</small>
+            <strong>ARNOLD REFERRAL RACE</strong>
+            <b>100 GRAM · 10 WINNERS</b>
+            <em>TAP TO VIEW EVENT <span>›</span></em>
+          </span>
+        </button>
+      </section>
+    </div>}
     <div className="content">
-      {tab === 'mining' && <button className="home-referral-race-banner" type="button" onClick={() => setTab('events')} aria-label="Open ARNOLD REFERRAL RACE in Events">
-        <img src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeig3jpagcdqfqru5tta64fgxn55eb3d7f7m5qewrx3zpmw55nb4mv4" alt="" />
-        <span className="home-referral-race-overlay">
-          <strong>ARNOLD REFERRAL RACE</strong>
-          <small>100 GRAM · 10 WINNERS · TAP TO ENTER</small>
-        </span>
-      </button>}
       {tab === 'mining' && <MiningPage t={t} onOpenReferrals={() => setTab('referrals')} onOpenWallet={() => setTab('wallet')} miningStatus={miningStatus} onStartMining={() => { void runMiningAction('start') }} onClaimMining={() => { void runMiningAction('claim') }} miningBusy={miningBusy} />}
       {tab === 'tasks' && <TasksPage t={t} />}
       {tab === 'referrals' && <ReferralsPage t={t} />}
