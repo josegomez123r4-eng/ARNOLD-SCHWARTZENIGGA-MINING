@@ -2171,3 +2171,39 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
   .event-welcome-overlay>b{font-size:9px}
   .event-welcome-close{top:13px;right:13px;width:33px;height:33px}
 }
+
+
+/* Event welcome: keep all campaign copy below the artwork, never over the image. */
+.event-welcome-banner{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:hidden;
+  background:#090807;
+}
+.event-welcome-banner img{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:310px;
+  object-fit:contain;
+  object-position:center;
+}
+.event-welcome-overlay{
+  position:relative;
+  inset:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  padding:18px 12px 17px;
+  background:linear-gradient(145deg,#241608,#100b07);
+  border-top:1px solid #ffb84d66;
+}
+@media(max-width:370px){
+  .event-welcome-banner img{min-height:0;max-height:260px}
+  .event-welcome-overlay{gap:7px;padding:15px 9px 14px}
+}
