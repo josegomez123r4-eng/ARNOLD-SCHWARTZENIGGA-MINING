@@ -2207,3 +2207,36 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
   .event-welcome-banner img{min-height:0;max-height:260px}
   .event-welcome-overlay{gap:7px;padding:15px 9px 14px}
 }
+
+
+/* ARNOLD roadmap entry and modal */
+.roadmap-entry-card{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px;border:1px solid #38d9e866;border-radius:14px;background:linear-gradient(110deg,#082c36,#101923 76%);color:#d8fbff;text-align:left;box-shadow:0 8px 24px #00cfe51c;cursor:pointer}
+.roadmap-entry-icon{width:43px;height:43px;display:grid;place-items:center;flex:none;border:1px solid #35d9e888;border-radius:12px;background:#12cce51a;color:#68f1ff}
+.roadmap-entry-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.roadmap-entry-copy b{font-size:12px;font-weight:950;letter-spacing:1.4px;color:#a7f7ff}
+.roadmap-entry-copy small{font-size:9px;line-height:1.4;color:#91bfc6}
+.roadmap-entry-action{display:flex;align-items:center;gap:4px;color:#75efff;font-size:8px;font-weight:950;letter-spacing:.9px;white-space:nowrap}
+.roadmap-entry-action span{font-size:20px;line-height:12px}
+.roadmap-modal-backdrop{position:fixed;z-index:70;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#000e;backdrop-filter:blur(10px)}
+.roadmap-modal{position:relative;width:min(100%,480px);max-height:min(90dvh,780px);overflow:auto;padding:24px 18px 18px;border:1px solid #39d9e899;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#123c49,#101720 64%);box-shadow:0 25px 90px #000e;color:#e4faff}
+.roadmap-modal-close{position:absolute;top:11px;right:12px;width:32px;height:32px;border:1px solid #6bdce455;border-radius:50%;background:#142630;color:#c9faff;font-size:22px;cursor:pointer}
+.roadmap-modal-icon{display:grid;place-items:center;margin:0 auto 8px;color:#6ff0ff;filter:drop-shadow(0 0 12px #16d9ee88)}
+.roadmap-modal-kicker{text-align:center;color:#7cdde7;font-size:8px;font-weight:900;letter-spacing:1.7px}
+.roadmap-modal h2{margin:4px 0 5px;text-align:center;font:950 34px 'Barlow Condensed',sans-serif;letter-spacing:1.8px;color:#c8fbff;text-shadow:0 0 18px #18d8e955}
+.roadmap-modal-intro{margin:0 auto 20px;text-align:center;color:#9dbfc7;font-size:10px;line-height:1.5}
+.roadmap-timeline{position:relative;display:flex;flex-direction:column;gap:0;padding:2px 0 2px 4px}
+.roadmap-timeline:before{content:"";position:absolute;left:13px;top:15px;bottom:18px;width:1px;background:linear-gradient(#43e5b1,#39d9e8 55%,#526b78)}
+.roadmap-step{position:relative;display:flex;gap:13px;padding:0 0 17px}
+.roadmap-step:last-child{padding-bottom:0}
+.roadmap-step-node{z-index:1;width:19px;height:19px;display:grid;place-items:center;flex:none;border:1px solid #3edeea;border-radius:50%;background:#10222c}
+.roadmap-step-node span{width:7px;height:7px;border-radius:50%;background:#47ddec;box-shadow:0 0 9px #47ddec}
+.roadmap-step.is-live .roadmap-step-node{border-color:#45dfa8}.roadmap-step.is-live .roadmap-step-node span{background:#45dfa8;box-shadow:0 0 9px #45dfa8}
+.roadmap-step-content{flex:1;min-width:0;padding:10px 11px;border:1px solid #4bcddd33;border-radius:11px;background:#0d2630a8}
+.roadmap-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.roadmap-step-head b{font-size:11px;font-weight:900;color:#dcfbff}
+.roadmap-step-head span{flex:none;padding:4px 6px;border:1px solid #48d9e455;border-radius:5px;color:#83eefa;font-size:7px;font-weight:950;letter-spacing:.7px}
+.roadmap-step.is-live .roadmap-step-head span{border-color:#45dfa866;color:#73efbd}
+.roadmap-step.is-active .roadmap-step-head span{border-color:#f3c15b88;color:#ffdc88}
+.roadmap-step.is-upcoming .roadmap-step-head span{border-color:#8197a055;color:#a6bac4}
+.roadmap-step-content p{margin:6px 0 0;color:#9dbdc5;font-size:9px;line-height:1.5}
+.roadmap-modal-footnote{margin:17px 0 0;text-align:center;color:#7799a2;font-size:8px;line-height:1.5}
