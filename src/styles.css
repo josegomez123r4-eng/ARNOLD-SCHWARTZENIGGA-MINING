@@ -2124,3 +2124,50 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 
 /* Remove the GIF's pure-black canvas visually by blending it into the intro's pure-black backdrop. */
 .arnold-intro-hero img{mix-blend-mode:screen;}
+
+
+/* Floating event welcome shown once per app opening, after the startup intro. */
+.event-welcome-backdrop{
+  position:fixed;z-index:10000;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:24px 18px calc(92px + env(safe-area-inset-bottom));
+  background:rgba(0,0,0,.80);backdrop-filter:blur(8px);
+  animation:event-welcome-fade .28s ease-out both;
+}
+.event-welcome-popup{
+  position:relative;width:min(100%,470px);padding:9px;border:1px solid #ffb84d99;border-radius:20px;
+  background:linear-gradient(145deg,#261609,#0a0908 72%);box-shadow:0 20px 70px #000d,0 0 34px #ff861f35;
+  animation:event-welcome-pop .38s cubic-bezier(.2,.8,.2,1) both;
+}
+.event-welcome-close{
+  position:absolute;z-index:3;top:16px;right:16px;width:36px;height:36px;border:1px solid #fff9;
+  border-radius:50%;background:#090807e8;color:#fff;font-size:25px;line-height:1;cursor:pointer;
+  box-shadow:0 2px 12px #0009;
+}
+.event-welcome-banner{
+  position:relative;display:block;width:100%;padding:0;overflow:hidden;border:0;border-radius:13px;
+  background:#090807;color:#fff;text-align:center;cursor:pointer;isolation:isolate;
+}
+.event-welcome-banner img{display:block;width:100%;height:auto;max-height:310px;min-height:190px;object-fit:cover;object-position:center}
+.event-welcome-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:9px;padding:22px 12px 20px;
+  background:linear-gradient(180deg,#05040310 12%,#08060425 38%,#080604ed 100%);
+}
+.event-welcome-overlay>small{color:#ffd68c;font:900 9px 'Orbitron',sans-serif;letter-spacing:2px;text-shadow:0 2px 8px #000}
+.event-welcome-overlay>strong{max-width:100%;color:#fff0c9;font:950 clamp(27px,8vw,43px)/.95 'Barlow Condensed',sans-serif;letter-spacing:1.1px;text-shadow:0 0 18px #ff9c2b99,0 3px 7px #000}
+.event-welcome-overlay>b{color:#ffda91;font:900 11px 'Orbitron',sans-serif;letter-spacing:1.5px;text-shadow:0 2px 7px #000}
+.event-welcome-overlay>em{display:flex;align-items:center;gap:8px;margin-top:3px;padding:10px 17px;border:1px solid #ffcf71;border-radius:30px;
+  background:linear-gradient(100deg,#a84b12,#e99a2c);color:#170d05;font:900 9px 'Orbitron',sans-serif;letter-spacing:1px;font-style:normal;box-shadow:0 0 20px #ff8b2e55}
+.event-welcome-overlay>em span{font-size:18px;line-height:10px}
+.event-welcome-banner:active{transform:scale(.992)}
+@keyframes event-welcome-fade{from{opacity:0}to{opacity:1}}
+@keyframes event-welcome-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:370px){
+  .event-welcome-backdrop{padding-left:12px;padding-right:12px}
+  .event-welcome-popup{padding:7px;border-radius:16px}
+  .event-welcome-banner img{min-height:160px}
+  .event-welcome-overlay{gap:7px;padding:18px 8px 15px}
+  .event-welcome-overlay>strong{font-size:clamp(23px,7.2vw,31px)}
+  .event-welcome-overlay>b{font-size:9px}
+  .event-welcome-close{top:13px;right:13px;width:33px;height:33px}
+}
