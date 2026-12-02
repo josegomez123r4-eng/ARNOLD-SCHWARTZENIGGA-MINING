@@ -494,8 +494,11 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const inviteUrl = telegramId
     ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent('ref_' + String(telegramId))
     : ''
-  const shareUrl = inviteUrl
-    ? 'https://t.me/share/url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent('Join ARNOLD and start earning $ARNOLD.')
+  const sharePreviewUrl = telegramId
+    ? 'https://arnold-schwartzenigga-mining.vercel.app/invite/?startapp=' + encodeURIComponent('ref_' + String(telegramId))
+    : ''
+  const shareUrl = sharePreviewUrl
+    ? 'https://t.me/share/url?url=' + encodeURIComponent(sharePreviewUrl) + '&text=' + encodeURIComponent('Join ARNOLD and start earning $ARNOLD.')
     : ''
   useEffect(() => {
     const initData = WebApp.initData
