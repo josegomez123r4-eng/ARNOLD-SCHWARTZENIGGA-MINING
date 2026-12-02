@@ -2091,11 +2091,11 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .arnold-intro-screen{
   position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
   overflow:hidden;padding:calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse at 50% 42%,#182b25 0%,#0b1114 42%,#050709 100%);
+  background:#050709;
   color:#fff;animation:arnold-intro-enter .35s ease-out both;
 }
-.arnold-intro-grid{
-  position:absolute;inset:0;pointer-events:none;opacity:.16;
+ .arnold-intro-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
   background-image:linear-gradient(#77f34b22 1px,transparent 1px),linear-gradient(90deg,#77f34b22 1px,transparent 1px);
   background-size:34px 34px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
 }
@@ -2122,8 +2122,5 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 @media(prefers-reduced-motion:reduce){.arnold-intro-screen,.arnold-intro-ring,.arnold-intro-ring:before,.arnold-intro-ring:after{animation:none}.arnold-intro-loader-track span{animation-duration:.2s}}
 
 
-/* Blend the original workout GIF into the intro so its black canvas disappears */
-.arnold-intro-hero img{
-  background:transparent;
-  mix-blend-mode:screen;
-}
+/* Keep the original GIF's full color; the solid intro background hides its black canvas. */
+.arnold-intro-hero img{mix-blend-mode:normal;}
