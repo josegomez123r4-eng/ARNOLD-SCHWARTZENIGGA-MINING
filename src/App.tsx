@@ -494,12 +494,28 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
   const inviteUrl = telegramId
     ? 'https://t.me/ArnoldMiningOfficialBot?startapp=' + encodeURIComponent('ref_' + String(telegramId))
     : ''
-  const sharePreviewUrl = telegramId
-    ? 'https://arnold-schwartzenigga-mining.vercel.app/invite/?startapp=' + encodeURIComponent('ref_' + String(telegramId))
-    : ''
-  const shareUrl = sharePreviewUrl
-    ? 'https://t.me/share/url?url=' + encodeURIComponent(sharePreviewUrl) + '&text=' + encodeURIComponent('🚀 PLAY ARNOLD — Join the mining community and start earning $ARNOLD!')
-    : ''
+  const shareInvite = async () => {
+    if (!telegramId || !WebApp.initData) return
+    setCopyError('')
+    try {
+      const response = await fetch('https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/referral-service', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'prepare_share', initData: WebApp.initData })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data?.id) {
+        throw new Error(data?.detail || data?.error || t('No se pudo preparar el mensaje para compartir.'))
+      }
+      const shareMessage = (WebApp as unknown as { shareMessage?: (messageId: string) => void }).shareMessage
+      if (typeof shareMessage !== 'function') {
+        throw new Error(t('Actualiza Telegram para compartir la invitación con el botón PLAY ARNOLD.'))
+      }
+      shareMessage.call(WebApp, String(data.id))
+    } catch (error) {
+      setCopyError(error instanceof Error ? error.message : t('No se pudo preparar el mensaje para compartir.'))
+    }
+  }
   useEffect(() => {
     const initData = WebApp.initData
     if (!initData || !telegramId) return
@@ -618,7 +634,7 @@ function ReferralsPage({ t }: { t: (phrase: string) => string }) {
       {inviteUrl ? <>
         <input className="referral-link-input" readOnly value={inviteUrl} onFocus={event => event.currentTarget.select()} aria-label={t('YOUR INVITE LINK')} />
         <button className="primary-btn" type="button" onClick={() => { void copyInvite() }}>{copied ? '✓ ' + t('ENLACE COPIADO') : t('COPIAR ENLACE')}</button>
-        <a className="referral-share-btn" href={shareUrl} target="_blank" rel="noreferrer"><Gift size={16} /> {t('COMPARTIR POR TELEGRAM')}</a>
+        <button className="referral-share-btn" type="button" onClick={() => { void shareInvite() }}><Gift size={16} /> {t('COMPARTIR POR TELEGRAM')}</button>
         {copyError && <p className="balance-error" role="alert">{copyError}</p>}
         <p className="referral-link-help">{t('Cada amigo que abra este enlace desde Telegram quedará asociado a tu invitación.')}</p>
       </> : <>
