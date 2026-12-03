@@ -7,6 +7,7 @@ const SECRET_KEYS = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? SECRET_KEYS.default ?? "";
 const CHANNEL = "@arnoldschwartzenigganews";
 const SUPPORT_CHANNEL = "@arnoldchatsupport";
+const BOOST_GROUP = "@arnoldchatsupport";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -72,7 +73,55 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const telegramUserId = await verifyInitData(String(body.initData ?? ""));
     const action = String(body.action ?? "");
-    if (!["status", "claim_channel", "claim_support", "claim_checkin"].includes(action)) return json(400, { error: "UNKNOWN_ACTION" });
+    if (!["status", "claim_channel", "claim_support", "claim_checkin", "claim_x", "claim_boost"].includes(action)) return json(400, { error: "UNKNOWN_ACTION" });
+
+
+    if (action === "claim_x") {
+      const { data, error } = await db.rpc("claim_arnold_x_task_reward", { p_telegram_user_id: telegramUserId });
+      if (error) throw error;
+      if (!data?.claimed) return json(409, data);
+      return json(200, data);
+    }
+    let boostStatus: { ready: boolean; count: number; error?: string } = { ready: false, count: 0 };
+    if (action === "claim_boost" || action === "status") {
+      const boostsResponse = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/getUserChatBoosts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: BOOST_GROUP, user_id: Number(telegramUserId) }),
+        signal: AbortSignal.timeout(8000),
+      });
+      const boostsResult = await boostsResponse.json().catch(() => ({}));
+      if (boostsResponse.ok && boostsResult?.ok === true) {
+        const { data: config, error: configError } = await db.from("task_boost_reward_config").select("enabled_at").eq("singleton", true).single();
+        if (configError) throw configError;
+        const boosts = Array.isArray(boostsResult?.result?.boosts) ? boostsResult.result.boosts : [];
+        const eligibleBoosts = boosts.filter((boost: any) =>
+          String(boost?.source?.user?.id ?? "") === telegramUserId &&
+          Number(boost?.add_date) * 1000 >= new Date(config.enabled_at).getTime() &&
+          Number(boost?.expiration_date) * 1000 > Date.now()
+        );
+        boostStatus = { ready: true, count: eligibleBoosts.length };
+        if (action === "claim_boost") {
+          let claimed = 0;
+          for (const boost of eligibleBoosts) {
+            const { data, error } = await db.rpc("claim_arnold_boost_task_reward", {
+              p_telegram_user_id: telegramUserId,
+              p_boost_id: String(boost.boost_id),
+              p_add_date: Number(boost.add_date),
+            });
+            if (error) throw error;
+            if (data?.claimed) claimed += Number(data.amount ?? 10);
+          }
+          if (!claimed) return json(409, { claimed: false, error: eligibleBoosts.length ? "BOOST_ALREADY_REWARDED" : "NO_NEW_BOOST_FOUND" });
+          return json(200, { claimed: true, amount: claimed });
+        }
+      } else {
+        const description = String(boostsResult?.description ?? "");
+        const code = description.toLowerCase().includes("not enough rights") || description.toLowerCase().includes("administrator") ? "BOOST_ADMIN_REQUIRED" : "BOOST_VERIFICATION_UNAVAILABLE";
+        boostStatus = { ready: false, count: 0, error: code };
+        if (action === "claim_boost") return json(503, { error: code, detail: description || "Telegram boost verification failed" });
+      }
+    }
 
     const now = new Date();
     const today = now.toISOString().slice(0, 10);
@@ -120,6 +169,15 @@ Deno.serve(async (req: Request) => {
       ? Number(checkinResult.data?.current_streak ?? 0) : 0;
 
     if (action === "status") {
+
+      const { data: xResult, error: xError } = await db.from("task_reward_claims").select("claimed_at")
+        .eq("telegram_user_id", telegramUserId).eq("task_key", "x_follow_48h")
+        .order("claimed_at", { ascending: false }).limit(1).maybeSingle();
+      if (xError) throw xError;
+      const xLast = xResult?.claimed_at ? new Date(xResult.claimed_at) : null;
+      const xNext = xLast ? new Date(xLast.getTime() + 48 * 60 * 60 * 1000) : null;
+      const xAvailableAt = xNext && xNext.getTime() > now.getTime() ? xNext.toISOString() : null;
+
       return json(200, {
         channel_member: membership,
         channel_next_available_at: channelAvailableAt,
@@ -130,6 +188,10 @@ Deno.serve(async (req: Request) => {
         checkin_next_available_at: tomorrow,
         channel_url: "https://t.me/arnoldschwartzenigganews",
         support_channel_url: "https://t.me/arnoldchatsupport",
+        x_next_available_at: xAvailableAt,
+        boost_verification_ready: boostStatus.ready,
+        boosts_available: boostStatus.count,
+        boost_verification_error: boostStatus.error ?? null,
       });
     }
 
@@ -150,7 +212,7 @@ Deno.serve(async (req: Request) => {
     }
     return json(200, data);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "UNKNOWN_ERROR";
+    const message = error instanceof Error ? error.message : (error && typeof error === "object" && "message" in error ? String((error as { message: unknown }).message) : String(error ?? "UNKNOWN_ERROR"));
     const status = message.startsWith("INVALID_") || message.startsWith("EXPIRED_") ? 401
       : message === "TELEGRAM_MEMBERSHIP_CHECK_FAILED" ? 503 : 500;
     return json(status, { error: message });
