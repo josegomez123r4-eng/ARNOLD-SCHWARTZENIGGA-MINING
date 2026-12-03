@@ -397,6 +397,8 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
   const [supportJoinClicked, setSupportJoinClicked] = useState(false)
   const [supportWaitUntil, setSupportWaitUntil] = useState<number | null>(null)
   const [xOpened, setXOpened] = useState(false)
+  const [xWaitUntil, setXWaitUntil] = useState<number | null>(null)
+  const [boostWaitUntil, setBoostWaitUntil] = useState<number | null>(null)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const post = async (action: string) => {
@@ -430,6 +432,8 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
       if (data.claimed) {
         if (kind === 'channel') { setChannelJoinClicked(false); setChannelWaitUntil(null) }
         if (kind === 'support') { setSupportJoinClicked(false); setSupportWaitUntil(null) }
+        if (kind === 'x') { setXOpened(false); setXWaitUntil(null) }
+        if (kind === 'boost') setBoostWaitUntil(null)
       }
       await refresh()
     } catch(e) { setError(e instanceof Error ? t(e.message) : t((e as {message?:string})?.message || 'No se pudo reclamar.')) }
@@ -438,6 +442,11 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
   const openNews = () => { setChannelJoinClicked(true); setChannelWaitUntil(Date.now()+5000); window.setTimeout(()=>{void refresh()},5000) }
   const openSupport = () => { setSupportJoinClicked(true); setSupportWaitUntil(Date.now()+5000); window.setTimeout(()=>{void refresh()},5000) }
   const xReady = !status?.x_next_available_at || new Date(status.x_next_available_at).getTime() <= now
+  const xWaitSeconds = xWaitUntil === null ? 0 : Math.max(0, Math.ceil((xWaitUntil-now)/1000))
+  const boostWaitSeconds = boostWaitUntil === null ? 0 : Math.max(0, Math.ceil((boostWaitUntil-now)/1000))
+  const shortClock = (seconds:number) => '00:00:' + String(seconds).padStart(2,'0')
+  const startXTask = () => { setXOpened(true); setXWaitUntil(Date.now()+10000); WebApp.openLink('https://x.com/arnold_niggtg') }
+  const startBoostTask = () => { setBoostWaitUntil(Date.now()+10000); WebApp.openTelegramLink('https://t.me/boost/arnoldchatsupport') }
   return <section className="inner-page tasks-page">
     <div className="tasks-banner-wrap"><img className="tasks-banner-image" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeih5epoypzce6oidj3w5ucf55b6b2otort2qaglzybs5f4kicpfpg4" alt="ARNOLD Daily Tasks" /></div>
     <article className="checkin-card">
@@ -467,15 +476,14 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
       <div className="task-card-main"><span className="task-card-icon task-x-icon" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.5h-7.406l-5.8-7.584-6.64 7.584h-3.68l8.6-9.83L.999 1.153h7.594l5.243 6.932 6.065-6.932Zm-1.29 19.49h2.039L7.467 3.237H5.28L17.61 20.643Z"/></svg></span><div className="task-card-content">
         <div className="task-card-heading"><h2>{t('Follow ARNOLD on X')}</h2><span className="task-reward-amount">+2 <small>ARNOLD</small></span></div>
         <p>{t('Follow our official X profile, then claim once every 48 hours. Follow status cannot be automatically checked.')}</p>
-        {!xReady?<button className="task-join-link task-cooldown-button" type="button" disabled>{clock(status?.x_next_available_at)}</button>:!xOpened?<button className="task-join-link" type="button" onClick={()=>{setXOpened(true);WebApp.openLink('https://x.com/arnold_niggtg')}}>GO</button>:<button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('x')}>{busy==='x'?t('…'):t('CLAIM')}</button>}
+        {!xReady?<button className="task-join-link task-cooldown-button" type="button" disabled>{clock(status?.x_next_available_at)}</button>:!xOpened?<button className="task-join-link" type="button" onClick={startXTask}>GO</button>:xWaitSeconds>0?<button className="task-join-link task-cooldown-button" type="button" disabled>{shortClock(xWaitSeconds)}</button>:<button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('x')}>{busy==='x'?t('…'):'CLAIM'}</button>}
       </div></div>
     </article>
     <article className="task-reward-card task-reference-card">
       <div className="task-card-main"><span className="task-card-icon"><Zap size={22}/></span><div className="task-card-content">
         <div className="task-card-heading"><h2>{t('Boost the ARNOLD group')}</h2><span className="task-reward-amount">+10 <small>ARNOLD / BOOST</small></span></div>
         <p>{t('Send a boost to the support group. Each new boost is rewarded only once.')}</p>
-        <button className="task-join-link" type="button" onClick={()=>WebApp.openTelegramLink('https://t.me/boost/arnoldchatsupport')}>GO</button>
-        <button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('boost')}>{busy==='boost'?t('CHECKING…'):status?.boost_verification_ready && (status?.boosts_available??0)>0 ? t('CLAIM BOOST') : t('CHECK BOOST')}</button>
+        {boostWaitUntil===null?<button className="task-join-link" type="button" onClick={startBoostTask}>GO</button>:boostWaitSeconds>0?<button className="task-join-link task-cooldown-button" type="button" disabled>{shortClock(boostWaitSeconds)}</button>:<button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('boost')}>{busy==='boost'?t('CHECKING…'):'CLAIM'}</button>}
         {!!status?.boost_verification_error && <p className="task-feedback error">{t(status.boost_verification_error)}</p>}
         {!!status?.boosts_available && <p>{t('Available verified boosts')}: {status.boosts_available}</p>}
       </div></div>
