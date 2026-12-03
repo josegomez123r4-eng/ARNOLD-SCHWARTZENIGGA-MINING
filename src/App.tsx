@@ -389,13 +389,14 @@ function EventsPage({ t, onOpenWallet }: { t: (phrase: string) => string; onOpen
 
 function TasksPage({ t }: { t: (phrase: string) => string }) {
   const endpoint = 'https://vnslzfivilgdqqgdyoxd.supabase.co/functions/v1/task-rewards'
-  const [status, setStatus] = useState<{channel_member:boolean;channel_next_available_at:string|null;support_channel_member:boolean;support_channel_next_available_at:string|null;checkin_streak:number;checkin_claimed_today:boolean;checkin_next_available_at:string;x_next_available_at:string|null;boost_verification_ready:boolean;boosts_available:number} | null>(null)
+  const [status, setStatus] = useState<{channel_member:boolean;channel_next_available_at:string|null;support_channel_member:boolean;support_channel_next_available_at:string|null;checkin_streak:number;checkin_claimed_today:boolean;checkin_next_available_at:string;x_next_available_at:string|null;boost_verification_ready:boolean;boost_verification_error?:string|null;boosts_available:number} | null>(null)
   const [now, setNow] = useState(Date.now())
   const [busy, setBusy] = useState<'channel'|'support'|'checkin'|'x'|'boost'|null>(null)
   const [channelJoinClicked, setChannelJoinClicked] = useState(false)
   const [channelWaitUntil, setChannelWaitUntil] = useState<number | null>(null)
   const [supportJoinClicked, setSupportJoinClicked] = useState(false)
   const [supportWaitUntil, setSupportWaitUntil] = useState<number | null>(null)
+  const [xOpened, setXOpened] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const post = async (action: string) => {
@@ -463,10 +464,10 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
       </div></div>
     </article>
     <article className="task-reward-card task-reference-card">
-      <div className="task-card-main"><span className="task-card-icon"><Zap size={22}/></span><div className="task-card-content">
+      <div className="task-card-main"><span className="task-card-icon task-x-icon" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.5h-7.406l-5.8-7.584-6.64 7.584h-3.68l8.6-9.83L.999 1.153h7.594l5.243 6.932 6.065-6.932Zm-1.29 19.49h2.039L7.467 3.237H5.28L17.61 20.643Z"/></svg></span><div className="task-card-content">
         <div className="task-card-heading"><h2>{t('Follow ARNOLD on X')}</h2><span className="task-reward-amount">+2 <small>ARNOLD</small></span></div>
         <p>{t('Follow our official X profile, then claim once every 48 hours. Follow status cannot be automatically checked.')}</p>
-        {!xReady?<button className="task-join-link task-cooldown-button" type="button" disabled>{clock(status?.x_next_available_at)}</button>:<><a className="task-join-link" href="https://x.com/arnold_niggtg" target="_blank" rel="noreferrer">{t('OPEN X')}</a><button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('x')}>{busy==='x'?t('…'):t('CLAIM')}</button></>}
+        {!xReady?<button className="task-join-link task-cooldown-button" type="button" disabled>{clock(status?.x_next_available_at)}</button>:<><a className="task-join-link" href="https://x.com/arnold_niggtg" target="_blank" rel="noreferrer" onClick={()=>setXOpened(true)}>GO</a><button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('x')}>{busy==='x'?t('…'):t('CLAIM')}</button></>}
       </div></div>
     </article>
     <article className="task-reward-card task-reference-card">
@@ -474,8 +475,8 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
         <div className="task-card-heading"><h2>{t('Boost the ARNOLD group')}</h2><span className="task-reward-amount">+10 <small>ARNOLD / BOOST</small></span></div>
         <p>{t('Send a boost to the support group. Each new boost is rewarded only once.')}</p>
         <a className="task-join-link" href="https://t.me/boost/arnoldchatsupport" target="_blank" rel="noreferrer">{t('BOOST GROUP')}</a>
-        <button className="task-join-link" type="button" disabled={busy!==null || !status?.boost_verification_ready || (status?.boosts_available??0)===0} onClick={()=>void act('boost')}>{busy==='boost'?t('CHECKING…'):status?.boosts_available? t('CLAIM BOOST') : t('CHECK BOOST')}</button>
-        {!status?.boost_verification_ready && <p className="task-feedback error">{t('BOOST_ADMIN_REQUIRED')}</p>}
+        <button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('boost')}>{busy==='boost'?t('CHECKING…'):status?.boost_verification_ready && (status?.boosts_available??0)>0 ? t('CLAIM BOOST') : t('CHECK BOOST')}</button>
+        {!!status?.boost_verification_error && <p className="task-feedback error">{t(status.boost_verification_error)}</p>}
         {!!status?.boosts_available && <p>{t('Available verified boosts')}: {status.boosts_available}</p>}
       </div></div>
     </article>
