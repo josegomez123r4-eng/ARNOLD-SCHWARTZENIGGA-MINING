@@ -474,7 +474,7 @@ function TasksPage({ t }: { t: (phrase: string) => string }) {
       <div className="task-card-main"><span className="task-card-icon"><Zap size={22}/></span><div className="task-card-content">
         <div className="task-card-heading"><h2>{t('Boost the ARNOLD group')}</h2><span className="task-reward-amount">+10 <small>ARNOLD / BOOST</small></span></div>
         <p>{t('Send a boost to the support group. Each new boost is rewarded only once.')}</p>
-        <button className="task-join-link" type="button" onClick={()=>WebApp.openTelegramLink('https://t.me/boost/arnoldchatsupport')}>{t('BOOST GROUP')}</button>
+        <button className="task-join-link" type="button" onClick={()=>WebApp.openTelegramLink('https://t.me/boost/arnoldchatsupport')}>GO</button>
         <button className="task-join-link" type="button" disabled={busy!==null} onClick={()=>void act('boost')}>{busy==='boost'?t('CHECKING…'):status?.boost_verification_ready && (status?.boosts_available??0)>0 ? t('CLAIM BOOST') : t('CHECK BOOST')}</button>
         {!!status?.boost_verification_error && <p className="task-feedback error">{t(status.boost_verification_error)}</p>}
         {!!status?.boosts_available && <p>{t('Available verified boosts')}: {status.boosts_available}</p>}
