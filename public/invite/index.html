@@ -29,14 +29,14 @@
     <img class="banner" src="https://azure-high-cougar-588.mypinata.cloud/ipfs/bafybeicttszx7a5x7uth3nnjnapi2sou6zmhxmhlzbnrsb7xgzjd47p2xa" alt="ARNOLD SCHWARTZENIGGA">
     <h1>JOIN ARNOLD</h1>
     <p>Join ARNOLD SCHWARTZENIGGA, activate mining and start earning $ARNOLD with the community.</p>
-    <a id="join" href="https://t.me/ArnoldMiningOfficialBot">JOIN ARNOLD ON TELEGRAM</a>
+    <a id="join" href="https://t.me/ArnoldMiningOfficialBot">PLAY ARNOLD</a>
     <div class="brand">ARNOLD SCHWARTZENIGGA MINING</div>
   </main>
   <script>
     (function(){
       var params=new URLSearchParams(window.location.search);
       var startapp=params.get('startapp')||'';
-      if(/^ref_\\d{1,20}$/.test(startapp)){
+      if(/^ref_[0-9]{1,20}$/.test(startapp)){
         document.getElementById('join').href='https://t.me/ArnoldMiningOfficialBot?startapp='+encodeURIComponent(startapp);
       }
     })();
