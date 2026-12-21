@@ -278,8 +278,8 @@ function EventsPage({ t, onOpenWallet }: { t: (phrase: string) => string; onOpen
       const timer = window.setInterval(() => setEventNow(Date.now()), 1000)
       return () => window.clearInterval(timer)
     }, [])
-    const eventStartAt = Date.parse('2026-12-02T14:00:00Z')
-    const eventEndAt = Date.parse('2027-01-01T14:00:00Z')
+    const eventStartAt = Date.parse('2026-12-21T14:00:00Z')
+    const eventEndAt = Date.parse('2027-01-20T14:00:00Z')
     const eventStarted = eventNow >= eventStartAt && eventNow < eventEndAt
     const eventEnded = eventNow >= eventEndAt
     const eventRemaining = Math.max(0, (eventStarted ? eventEndAt : eventStartAt) - eventNow)
@@ -345,11 +345,11 @@ function EventsPage({ t, onOpenWallet }: { t: (phrase: string) => string; onOpen
               {!eventEnded && <div className="event-countdown" role="timer" aria-label={t(eventStarted ? 'Countdown to event end' : 'Countdown to event start')}>
                 {eventCountdown.map((value, index) => <div className="event-countdown-unit" key={eventCountdownLabels[index]}><b>{String(value).padStart(2, '0')}</b><span>{eventCountdownLabels[index]}</span></div>)}
               </div>}
-              <div className="event-launch-date">{t(eventStarted ? 'EVENT STARTED' : 'STARTS')} · 2 DEC 2026 · 14:00 UTC</div>
+              <div className="event-launch-date">{t(eventStarted ? 'EVENT STARTED' : 'STARTS')} · 21 DEC 2026 · 14:00 UTC</div>
             </div>
             <button className="event-menu-option" type="button" onClick={openEventLeaderboard}><span>🏆</span><b>{t('Tabla de posiciones')}</b><i>›</i></button>
             <button className="event-menu-option" type="button" onClick={() => setEventView('rules')}><span>📜</span><b>{t('Reglas del evento')}</b><i>›</i></button>
-            <div className="event-mini-date">{t('2 DICIEMBRE 2026 · 2:00 PM UTC — 1 ENERO 2027 · 2:00 PM UTC')}</div>
+            <div className="event-mini-date">{t('21 DICIEMBRE 2026 · 2:00 PM UTC — 20 ENERO 2027 · 2:00 PM UTC')}</div>
           </>}
           {eventView === 'leaderboard' && <>
             <button className="event-back-link" type="button" onClick={() => setEventView('menu')}>{t('‹ VOLVER AL MENÚ')}</button>
