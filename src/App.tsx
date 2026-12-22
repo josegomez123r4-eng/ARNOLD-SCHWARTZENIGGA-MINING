@@ -1010,7 +1010,7 @@ function MarketPage({ t, walletAddress, onConnect, tonConnect }: { t: (phrase: s
         <div className="listing-estimate-label">{t('PRECIO ESTIMADO DE LISTADO')}</div>
         <strong>$0.03 <small>USD</small></strong>
         <b>STON.fi</b>
-        <p>Listed on December 22nd on stonfi</p>
+        <p>Coming soon</p>
       </div>
       <div className="sale-automation-note"><ShieldCheck size={17} /><p>{t('La siguiente fase se activará automáticamente cuando se vendan y confirmen los 50,000 tokens de la fase actual.')}</p></div>
     </>}
