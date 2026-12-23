@@ -2240,3 +2240,44 @@ section.inner-page:has(.wallet-connect-card) .positions-table td{
 .roadmap-step.is-upcoming .roadmap-step-head span{border-color:#8197a055;color:#a6bac4}
 .roadmap-step-content p{margin:6px 0 0;color:#9dbdc5;font-size:9px;line-height:1.5}
 .roadmap-modal-footnote{margin:17px 0 0;text-align:center;color:#7799a2;font-size:8px;line-height:1.5}
+
+/* ARNOLD AI AGENTS */
+.ai-agents-page{padding-bottom:28px}
+.ai-agents-hero{position:relative;overflow:hidden;padding:24px 18px 22px;border:1px solid #b88b3e55;border-radius:18px;background:radial-gradient(circle at 82% 18%,#8e642d55,transparent 34%),linear-gradient(145deg,#15130f,#080a0c 70%);box-shadow:0 14px 35px #0008}
+.ai-agents-orb{width:64px;height:64px;display:grid;place-items:center;border-radius:18px;color:#f5c56c;background:linear-gradient(145deg,#403019,#17120a);border:1px solid #e7b85b88;box-shadow:0 0 28px #d99b3c22;margin-bottom:15px}
+.ai-agents-hero .kicker{color:#e6b95e;letter-spacing:2px;font-weight:900;font-size:10px}
+.ai-agents-hero h1{font-family:Orbitron,sans-serif;font-size:clamp(27px,8vw,39px);line-height:1.05;letter-spacing:-1px;margin:9px 0}
+.ai-agents-hero h1 span{color:#e7b85b}
+.ai-agents-hero p{max-width:420px;color:#c1b9a8;font-size:12px;line-height:1.6}
+.ai-agents-status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border:1px solid #d3a44a55;border-radius:20px;color:#edc778;font-size:9px;font-weight:900;letter-spacing:1px}
+.ai-agents-status span{width:7px;height:7px;border-radius:50%;background:#e5b64d;box-shadow:0 0 10px #e5b64d}
+.ai-agents-section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:23px 1px 11px}
+.ai-agents-section-head small{color:#d6aa58;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.ai-agents-section-head h2{font-family:Orbitron,sans-serif;font-size:14px;margin:5px 0 0;color:#f5f0e5}
+.ai-agents-section-head>span{color:#b6a47f;font-size:9px;font-weight:800}
+.ai-strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ai-strategy-card{min-width:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:13px 12px;border-radius:13px;border:1px solid #ffffff20;background:linear-gradient(145deg,#191a1b,#0d0e10);color:#e9e4d9}
+.ai-strategy-card svg{color:#d9ad5c}
+.ai-strategy-card b{font-size:11px;letter-spacing:.5px}
+.ai-strategy-card>span{min-height:34px;color:#aaa69c;font-size:10px;line-height:1.5}
+.ai-strategy-card i{font-style:normal;color:#9b9588;font-size:8px;font-weight:900;letter-spacing:1px}
+.ai-strategy-card.selected{border-color:#d9a94f;background:linear-gradient(145deg,#332719,#15120e);box-shadow:inset 0 0 0 1px #d9a94f33,0 0 20px #d9a94f16}
+.ai-strategy-card.selected i{color:#f0c56d}
+.ai-agent-builder{margin-top:16px;padding:15px;border:1px solid #b58b4b55;border-radius:15px;background:#111214}
+.ai-agent-builder .ai-agents-section-head{margin:0 0 8px}
+.ai-agent-builder>p{font-size:11px;color:#aaa69c}
+.ai-agent-builder textarea{width:100%;resize:vertical;box-sizing:border-box;padding:12px;border:1px solid #ffffff24;border-radius:10px;background:#08090b;color:#f4eee2;font:12px/1.5 inherit;outline:none}
+.ai-agent-builder textarea:focus{border-color:#d5a64e}
+.ai-create-btn{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:11px;padding:13px;border:0;border-radius:10px;background:linear-gradient(100deg,#b98432,#f0c66d);color:#17120a;font-size:11px;font-weight:950;letter-spacing:.7px}
+.ai-safety-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:#b5a98f;font-size:9px;line-height:1.5}
+.ai-safety-note svg{flex:none;color:#d6ad61}
+.ai-empty-state{display:flex;flex-direction:column;align-items:center;gap:8px;padding:25px 15px;border:1px dashed #ffffff2c;border-radius:13px;color:#c6bca8;text-align:center}
+.ai-empty-state svg{color:#d5a64e}
+.ai-empty-state b{font-size:10px;letter-spacing:1px}
+.ai-empty-state span{font-size:10px;color:#938d82}
+.ai-draft-list{display:grid;gap:8px}
+.ai-draft-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #d2a34a55;border-radius:11px;background:#17140f}
+.ai-draft-item>svg{color:#e0b45f}
+.ai-draft-item div{display:flex;flex:1;flex-direction:column;gap:4px}
+.ai-draft-item b{font-size:10px}
+.ai-draft-item span,.ai-draft-item i{font-size:8px;color:#bda775;font-style:normal}
