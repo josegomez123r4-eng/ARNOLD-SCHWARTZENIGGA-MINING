@@ -20,8 +20,8 @@ declare global {
   }
 }
 import {
-  CalendarDays, Clock3, Coins, Flame, Gift, Handshake, ListChecks, LockKeyhole,
-  Pickaxe, ShoppingBag, ShieldCheck, Wallet, Zap, ArrowDownToLine, Map as MapIcon
+  Bot, BrainCircuit, CalendarDays, Clock3, Coins, Flame, Gift, Handshake, ListChecks, LockKeyhole,
+  Pickaxe, ShoppingBag, ShieldCheck, Wallet, Zap, ArrowDownToLine, Map as MapIcon, TrendingDown
 } from 'lucide-react'
 
 
@@ -43,14 +43,14 @@ function normalizeTonAddress(address: string): string | null {
   } catch { return null }
 }
 
-type Tab = 'mining' | 'tasks' | 'referrals' | 'wallet' | 'market' | 'events'
+type Tab = 'mining' | 'tasks' | 'referrals' | 'wallet' | 'ai-agents' | 'events'
 
 const tabs = [
   { id: 'mining', label: 'MINING', icon: Pickaxe },
   { id: 'tasks', label: 'TASKS', icon: ListChecks },
   { id: 'referrals', label: 'REFERRALS', icon: Gift },
   { id: 'wallet', label: 'WALLET', icon: Wallet },
-  { id: 'market', label: 'MARKET', icon: ShoppingBag },
+  { id: 'ai-agents', label: 'AI AGENTS', icon: Bot },
   { id: 'events', label: 'EVENTS', icon: CalendarDays },
 ] satisfies { id: Tab; label: string; icon: typeof Pickaxe }[]
 
@@ -228,7 +228,7 @@ function MiningPage({ t, language, onOpenReferrals, onOpenWallet, miningStatus, 
         <div className="roadmap-timeline">
           <article className="roadmap-step is-live"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('MINING ECOSYSTEM')}</b><span>{t('LIVE')}</span></div><p>{t('Mining, wallet verification, check-ins and reward tracking.')}</p></div></article>
           <article className="roadmap-step is-live"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('COMMUNITY & REWARDS')}</b><span>{t('LIVE')}</span></div><p>{t('Referral program, Referral Race, events and community competitions.')}</p></div></article>
-          <article className="roadmap-step is-active"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('ARNOLD MARKET')}</b><span>{t('IN DEVELOPMENT')}</span></div><p>{t('Token purchases, market improvements and peer-to-peer trading development.')}</p></div></article>
+          <article className="roadmap-step is-active"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('ARNOLD AI AGENTS')}</b><span>{t('IN DEVELOPMENT')}</span></div><p>{t('Create AI agents, configure strategies and explore market opportunities with risk controls.')}</p></div></article>
           <article className="roadmap-step is-upcoming"><span className="roadmap-step-node"><span /></span><div className="roadmap-step-content"><div className="roadmap-step-head"><b>{t('ARNOLD EXPANSION')}</b><span>{t('FUTURE')}</span></div><p>{t('New community features, events, rewards and ecosystem expansion.')}</p></div></article>
         </div>
         <p className="roadmap-modal-footnote">{t('Roadmap milestones may evolve as the project develops.')}</p>
@@ -1028,6 +1028,46 @@ function P2PPage({ t }: { t: (phrase: string) => string }) {
 }
 
 
+function ArnoldAIAgentsPage({ t }: { t: (phrase: string) => string }) {
+  const [strategy, setStrategy] = useState('SAFE HUNTER')
+  const [instructions, setInstructions] = useState('')
+  const [drafts, setDrafts] = useState<string[]>([])
+  const strategies = [
+    { name: 'SAFE HUNTER', detail: 'Conservative entries with strict risk limits.', icon: ShieldCheck },
+    { name: 'DEGEN HUNTER', detail: 'Scans new and emerging crypto tokens.', icon: Zap },
+    { name: 'SHORT MASTER', detail: 'Looks for bearish trends and short setups.', icon: TrendingDown },
+    { name: 'CUSTOM AI', detail: 'Build an agent from your own instructions.', icon: BrainCircuit },
+  ]
+  const createDraft = () => {
+    setDrafts(current => [strategy, ...current])
+    setInstructions('')
+  }
+  return <section className="inner-page ai-agents-page">
+    <div className="ai-agents-hero">
+      <div className="ai-agents-orb"><Bot size={38} /></div>
+      <div className="kicker">{t('ARNOLD INTELLIGENCE')}</div>
+      <h1>ARNOLD<br /><span>AI AGENTS.</span></h1>
+      <p>{t('Create your AI agent, choose a strategy and explore the market with clear risk controls.')}</p>
+      <div className="ai-agents-status"><span /> {t('AGENT LAB · SIMULATION FIRST')}</div>
+    </div>
+    <div className="ai-agents-section-head"><div><small>{t('STEP 01')}</small><h2>{t('CHOOSE YOUR STRATEGY')}</h2></div><span>{t('4 STRATEGIES')}</span></div>
+    <div className="ai-strategy-grid">
+      {strategies.map(({ name, detail, icon: Icon }) => <button type="button" key={name} className={strategy === name ? 'ai-strategy-card selected' : 'ai-strategy-card'} onClick={() => setStrategy(name)}>
+        <Icon size={22} /><b>{t(name)}</b><span>{t(detail)}</span><i>{strategy === name ? t('SELECTED') : t('SELECT STRATEGY')}</i>
+      </button>)}
+    </div>
+    <div className="ai-agent-builder">
+      <div className="ai-agents-section-head"><div><small>{t('STEP 02')}</small><h2>{t('AGENT INSTRUCTIONS')}</h2></div></div>
+      <p>{t('Optional: describe the rules your agent should follow.')}</p>
+      <textarea value={instructions} onChange={event => setInstructions(event.target.value)} placeholder={t('Example: Only enter after a confirmed downtrend. Never risk more than 1% per trade.')} rows={4} />
+      <button type="button" className="ai-create-btn" onClick={createDraft}><Bot size={18} /> {t('CREATE AGENT DRAFT')}</button>
+      <div className="ai-safety-note"><ShieldCheck size={16} /><span>{t('Drafts are local previews only. Live trading, wallet permissions and automated execution are not connected yet.')}</span></div>
+    </div>
+    <div className="ai-agents-section-head"><div><small>{t('YOUR WORKSPACE')}</small><h2>{t('MY AGENTS')}</h2></div><span>{drafts.length} {t('DRAFTS')}</span></div>
+    {drafts.length === 0 ? <div className="ai-empty-state"><Bot size={25} /><b>{t('NO AGENTS CREATED')}</b><span>{t('Choose a strategy above to create your first agent draft.')}</span></div> : <div className="ai-draft-list">{drafts.map((name, index) => <div className="ai-draft-item" key={index}><Bot size={20} /><div><b>{t(name)}</b><span>{t('CONFIGURATION DRAFT')}</span></div><i>{t('SIMULATION ONLY')}</i></div>)}</div>}
+  </section>
+}
+
 // Preserve the existing P2P implementation while Events replaces its navigation entry.
 void P2PPage;
 
@@ -1352,7 +1392,7 @@ export default function App() {
       {tab === 'tasks' && <TasksPage t={t} />}
       {tab === 'referrals' && <ReferralsPage t={t} />}
       {tab === 'wallet' && <WalletPage t={t} walletAddress={walletAddress} walletReady={walletReady} onConnect={connectWallet} onDisconnect={disconnectWallet} onReconnect={() => { void reconnectWallet() }} onRefreshBalance={refreshBalance} onVerifyPayment={verifyWalletPayment} onOpenMining={() => setTab('mining')} walletAppName={walletAppName} paymentState={paymentState} walletVerified={paymentState === 'verified'} arnoldBalance={arnoldBalance} balanceLoading={balanceLoading} balanceError={balanceError} />}
-      {tab === 'market' && <MarketPage t={t} walletAddress={walletAddress} onConnect={connectWallet} tonConnect={tonConnect.current} />}
+      {tab === 'ai-agents' && <ArnoldAIAgentsPage t={t} />}
       {tab === 'events' && <EventsPage t={t} onOpenWallet={() => setTab('wallet')} />}
     </div>
     <nav className="bottom-nav" aria-label="Main navigation">
